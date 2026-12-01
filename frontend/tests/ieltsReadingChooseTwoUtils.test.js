@@ -71,8 +71,8 @@ test("getChooseTwoBlocks", async (t) => {
 });
 
 test("usesDataDrivenReadingRenderer", async (t) => {
-  await t.test("Cambridge 16–19 use the data-driven renderer", () => {
-    for (const id of ["cambridge-16-test-1", "cambridge-17-test-4", "cambridge-18-test-2", "cambridge-19-test-3"]) {
+  await t.test("Cambridge 15–19 use the data-driven renderer", () => {
+    for (const id of ["cambridge-15-test-1", "cambridge-16-test-1", "cambridge-17-test-4", "cambridge-18-test-2", "cambridge-19-test-3"]) {
       assert.equal(usesDataDrivenReadingRenderer(id), true, id);
     }
   });

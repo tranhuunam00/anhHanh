@@ -1,3 +1,7 @@
+import { cambridge15Test1 } from "./cambridge15Test1Data.js";
+import { cambridge15Test2 } from "./cambridge15Test2Data.js";
+import { cambridge15Test3 } from "./cambridge15Test3Data.js";
+import { cambridge15Test4 } from "./cambridge15Test4Data.js";
 import { cambridge16Test1 } from "./cambridge16Test1Data.js";
 import { cambridge16Test2 } from "./cambridge16Test2Data.js";
 import { cambridge16Test3 } from "./cambridge16Test3Data.js";
@@ -24,6 +28,47 @@ import { cambridge21Test3 } from "./cambridge21Test3Data.js";
 import { cambridge21Test4 } from "./cambridge21Test4Data.js";
 
 export const IELTS_TESTS = [
+  // Cambridge IELTS 15 (Đầy đủ 4 kỹ năng)
+  {
+    id: "cambridge-15-test-1",
+    title: "Cambridge IELTS 15 - Test 1",
+    badge: "Đầy đủ 4 kỹ năng",
+    book: "Cambridge 15",
+    testNumber: 1,
+    pages: "Trang 10 - 30",
+    audioAvailable: true,
+    data: cambridge15Test1
+  },
+  {
+    id: "cambridge-15-test-2",
+    title: "Cambridge IELTS 15 - Test 2",
+    badge: "Đầy đủ 4 kỹ năng",
+    book: "Cambridge 15",
+    testNumber: 2,
+    pages: "Trang 31 - 51",
+    audioAvailable: true,
+    data: cambridge15Test2
+  },
+  {
+    id: "cambridge-15-test-3",
+    title: "Cambridge IELTS 15 - Test 3",
+    badge: "Đầy đủ 4 kỹ năng",
+    book: "Cambridge 15",
+    testNumber: 3,
+    pages: "Trang 52 - 73",
+    audioAvailable: true,
+    data: cambridge15Test3
+  },
+  {
+    id: "cambridge-15-test-4",
+    title: "Cambridge IELTS 15 - Test 4",
+    badge: "Đầy đủ 4 kỹ năng",
+    book: "Cambridge 15",
+    testNumber: 4,
+    pages: "Trang 74 - 95",
+    audioAvailable: true,
+    data: cambridge15Test4
+  },
   // Cambridge IELTS 16 (Đầy đủ 4 kỹ năng)
   {
     id: "cambridge-16-test-1",

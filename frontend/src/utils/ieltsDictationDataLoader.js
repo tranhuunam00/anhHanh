@@ -7,6 +7,7 @@ import { buildIeltsAudioLessonFromSources, hasAuthenticChallenges } from "./ielt
 
 /** book number -> loader returning that book's `{ [presetId]: entry }` map */
 export const DICTATION_DATASET_LOADERS = Object.freeze({
+  15: () => import("../data/ielts/cambridge15DictationData.js").then((m) => m.cambridge15DictationData),
   16: () => import("../data/ielts/cambridge16DictationData.js").then((m) => m.cambridge16DictationData),
   17: () => import("../data/ielts/cambridge17DictationData.js").then((m) => m.cambridge17DictationData),
   18: () => import("../data/ielts/cambridge18DictationData.js").then((m) => m.cambridge18DictationData),

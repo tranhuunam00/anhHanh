@@ -121,7 +121,7 @@ describe("createDictationEntryLoader", () => {
   test("returns null without loading for unsupported books or bad ids", async () => {
     let called = false;
     const loader = createDictationEntryLoader({ 19: async () => { called = true; return {}; } });
-    assert.equal(await loader("cam15-t1-s1"), null);
+    assert.equal(await loader("cam14-t1-s1"), null);
     assert.equal(await loader("all"), null);
     assert.equal(await loader(undefined), null);
     assert.equal(called, false);
@@ -153,8 +153,8 @@ describe("createDictationEntryLoader", () => {
 });
 
 describe("DICTATION_DATASET_LOADERS", () => {
-  test("covers Cambridge 16-21 and is frozen", () => {
-    assert.deepEqual(Object.keys(DICTATION_DATASET_LOADERS).map(Number), [16, 17, 18, 19, 20, 21]);
+  test("covers Cambridge 15-21 and is frozen", () => {
+    assert.deepEqual(Object.keys(DICTATION_DATASET_LOADERS).map(Number), [15, 16, 17, 18, 19, 20, 21]);
     assert.equal(Object.isFrozen(DICTATION_DATASET_LOADERS), true);
   });
 

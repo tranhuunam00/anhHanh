@@ -1,8 +1,12 @@
 /**
  * Cambridge IELTS Practice Lessons Data Index
- * Re-exports modular presets for Cambridge 17, 18, 19, 20 & 21
+ * Re-exports modular presets for Cambridge 15, 16, 17, 18, 19, 20 & 21
  */
 
+import {
+  CAMBRIDGE_15_LESSONS,
+  CAMBRIDGE_15_FULL_LESSONS
+} from "./ieltsCambridge15Presets.js";
 import {
   CAMBRIDGE_16_LESSONS,
   CAMBRIDGE_16_FULL_LESSONS
@@ -29,6 +33,8 @@ import {
 } from "./ieltsCambridge21Presets.js";
 
 export {
+  CAMBRIDGE_15_LESSONS,
+  CAMBRIDGE_15_FULL_LESSONS,
   CAMBRIDGE_16_LESSONS,
   CAMBRIDGE_16_FULL_LESSONS,
   CAMBRIDGE_17_LESSONS,

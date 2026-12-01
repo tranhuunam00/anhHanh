@@ -20,6 +20,7 @@ data/uploads/
 /audio/
 # Cambridge IELTS raw heavy PDFs & duplicates (PDFs > 100MB blocked by GitHub)
 *.pdf
+frontend/public/audio/cambridge15/Cam 15/
 frontend/public/audio/cambridge19/IELTS 19 Audio/
 frontend/public/audio/cambridge20/剑桥20/
 

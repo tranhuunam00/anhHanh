@@ -13,7 +13,7 @@ export function IeltsListeningTableBlock({ tableBlock, answers, onChange, evalua
       return <span style={{ color: "var(--text-muted)" }}>—</span>;
     }
     if (typeof cell === "string") {
-      return <span>{cell}</span>;
+      return <span style={{ whiteSpace: "pre-line" }}>{cell}</span>;
     }
     if (cell.text && !cell.number) {
       return <span>{isReview ? <HighlightedVocabSentence text={cell.text} contextSentence={cell.text} /> : cell.text}</span>;
@@ -21,7 +21,7 @@ export function IeltsListeningTableBlock({ tableBlock, answers, onChange, evalua
     const qNum = cell.number;
     return (
       <div id={`ielts-q-${qNum}`} style={{ lineHeight: "2.3" }}>
-        <span>{isReview ? <HighlightedVocabSentence text={cell.prefix} contextSentence={cell.prefix} /> : cell.prefix}</span>
+        <span style={{ whiteSpace: "pre-line" }}>{isReview ? <HighlightedVocabSentence text={cell.prefix} contextSentence={cell.prefix} /> : cell.prefix}</span>
         <span className="ielts-inline-input-wrapper" style={{ margin: "0 6px", display: "inline-flex", alignItems: "center", verticalAlign: "middle" }}>
           <span className="ielts-q-pill" style={{ fontWeight: 700, fontSize: "0.82rem", background: "var(--primary)", color: "#ffffff", padding: "2px 7px", borderRadius: "4px", marginRight: "6px" }}>
             {qNum}

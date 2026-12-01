@@ -1,0 +1,171 @@
+import { test, describe } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import officialKeys from "../src/data/ielts/cambridge15_official_keys.json" with { type: "json" };
+import { IELTS_TESTS } from "../src/data/ielts/index.js";
+import { cambridge15Test1 } from "../src/data/ielts/cambridge15Test1Data.js";
+import { cambridge15Test2 } from "../src/data/ielts/cambridge15Test2Data.js";
+import { cambridge15Test3 } from "../src/data/ielts/cambridge15Test3Data.js";
+import { cambridge15Test4 } from "../src/data/ielts/cambridge15Test4Data.js";
+import { gradeListeningTest, gradeReadingTest } from "../src/utils/ieltsScoring.js";
+import { usesDataDrivenListeningRenderer } from "../src/utils/ieltsListeningRendererRouting.js";
+import { usesDataDrivenReadingRenderer } from "../src/utils/ieltsReadingRendererRouting.js";
+import { getReadingGroupLayout, parseGapText } from "../src/utils/ieltsReadingLayoutUtils.js";
+import { getPartQuestions } from "../src/utils/ieltsSpeakingUtils.js";
+import { CAMBRIDGE_15_LESSONS, CAMBRIDGE_15_FULL_LESSONS } from "../src/constants/ieltsCambridge15Presets.js";
+import { findIeltsPresetByAudioUrl } from "../src/utils/ieltsPresetResolver.js";
+import { DICTATION_DATASET_LOADERS, loadIeltsAudioLesson } from "../src/utils/ieltsDictationDataLoader.js";
+import { buildIeltsAudioLesson } from "../src/utils/ieltsDictationChallengeBuilder.js";
+
+const TESTS = [
+  { key: "test1", data: cambridge15Test1 },
+  { key: "test2", data: cambridge15Test2 },
+  { key: "test3", data: cambridge15Test3 },
+  { key: "test4", data: cambridge15Test4 },
+];
+
+const PUBLIC_DIR = path.resolve(import.meta.dirname, "../public");
+
+function expandOfficialAnswer(raw) {
+  const withoutParens = String(raw).replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
+  return withoutParens.split("/")[0].trim();
+}
+
+function collectListeningBlockNumbers(part) {
+  const nums = new Set();
+  if (part.noteBlock) {
+    for (const sec of part.noteBlock.sections || []) {
+      for (const l of sec.lines || []) if (l.number) nums.add(l.number);
+    }
+    for (const l of part.noteBlock.lines || []) if (l.number) nums.add(l.number);
+  }
+  if (part.formBlock) {
+    for (const sec of part.formBlock.sections || []) {
+      for (const r of sec.rows || []) if (r.number) nums.add(r.number);
+    }
+  }
+  if (part.tableBlock) {
+    for (const row of part.tableBlock.rows || []) {
+      for (const cell of row) {
+        if (cell && typeof cell === "object" && cell.number) nums.add(cell.number);
+      }
+    }
+  }
+  return nums;
+}
+
+describe("Cambridge IELTS 15 - Full 4-Test Fidelity & Dictation Integration", () => {
+  test("All 4 Cam 15 tests are registered in IELTS_TESTS and routed to data-driven renderers", () => {
+    for (let t = 1; t <= 4; t++) {
+      const id = `cambridge-15-test-${t}`;
+      assert.ok(IELTS_TESTS.some((item) => item.id === id), `Missing ${id} in IELTS_TESTS`);
+      assert.equal(usesDataDrivenListeningRenderer(id), true);
+      assert.equal(usesDataDrivenReadingRenderer(id), true);
+    }
+  });
+
+  for (const { key, data } of TESTS) {
+    describe(`${data.title}`, () => {
+      test("Listening has 4 parts, 40 unique items 1..40, valid media, and grades 40/40 against official keys", () => {
+        const listening = data.skills.listening;
+        assert.equal(listening.parts.length, 4);
+        assert.ok(fs.existsSync(path.join(PUBLIC_DIR, listening.audioUrl)), `Missing audio: ${listening.audioUrl}`);
+
+        const numbers = [];
+        for (const part of listening.parts) {
+          if (part.mapImage) {
+            assert.ok(fs.existsSync(path.join(PUBLIC_DIR, part.mapImage)), `Missing map: ${part.mapImage}`);
+          }
+          const blockNums = collectListeningBlockNumbers(part);
+          for (const it of part.items) {
+            numbers.push(it.number);
+            if (it.type === "fill_notes" || it.type === "fill_table") {
+              assert.ok(
+                blockNums.size === 0 || blockNums.has(it.number),
+                `Part ${part.partNumber} Q${it.number} missing from note/form/table block`
+              );
+            }
+          }
+        }
+        assert.deepEqual(numbers, Array.from({ length: 40 }, (_, i) => i + 1));
+
+        const ans = {};
+        for (const [q, v] of Object.entries(officialKeys[key].listening)) {
+          ans[q] = expandOfficialAnswer(v);
+        }
+        const res = gradeListeningTest(listening, ans);
+        assert.equal(res.correctCount, 40, `Expected 40/40 in ${key} listening, got ${res.correctCount}`);
+        assert.equal(res.bandScore, 9.0);
+      });
+
+      test("Reading has 3 passages, 40 unique items 1..40, all layout gaps match numbers, and grades 40/40", () => {
+        const reading = data.skills.reading;
+        assert.equal(reading.passages.length, 3);
+
+        const numbers = [];
+        for (const passage of reading.passages) {
+          assert.ok(passage.paragraphs.length >= 6);
+          for (const g of passage.groups) {
+            for (const it of g.items) numbers.push(it.number);
+            const layout = getReadingGroupLayout(g);
+            if (layout && layout !== "items") {
+              const texts =
+                layout === "summary"
+                  ? g.summary.paragraphs
+                  : layout === "notes"
+                    ? g.notes.sections.flatMap((s) => s.lines)
+                    : g.table.rows.flat();
+              const gapNums = new Set();
+              for (const t of texts) {
+                for (const seg of parseGapText(String(t ?? ""))) {
+                  if (seg.type === "gap") gapNums.add(seg.number);
+                }
+              }
+              assert.deepEqual([...gapNums].sort((a, b) => a - b), [...g.numbers].sort((a, b) => a - b));
+            }
+          }
+        }
+        assert.deepEqual(numbers, Array.from({ length: 40 }, (_, i) => i + 1));
+
+        const ans = {};
+        for (const [q, v] of Object.entries(officialKeys[key].reading)) {
+          ans[q] = expandOfficialAnswer(v);
+        }
+        const res = gradeReadingTest(reading, ans);
+        assert.equal(res.correctCount, 40, `Expected 40/40 in ${key} reading, got ${res.correctCount}`);
+        assert.equal(res.bandScore, 9.0);
+      });
+
+      test("Writing & Speaking modules have complete tasks, valid Task 1 image, and non-empty Speaking parts", () => {
+        const { writing, speaking } = data.skills;
+        assert.equal(writing.tasks.length, 2);
+        assert.ok(fs.existsSync(path.join(PUBLIC_DIR, writing.tasks[0].image)), `Missing chart: ${writing.tasks[0].image}`);
+        assert.ok(writing.tasks[0].prompt.length > 40);
+        assert.ok(writing.tasks[1].prompt.length > 40);
+
+        assert.equal(speaking.parts.length, 3);
+        assert.ok(getPartQuestions(speaking.parts[0]).length >= 4);
+        assert.ok(speaking.parts[1].prompt.includes("You should say:"));
+        assert.ok(getPartQuestions(speaking.parts[2]).length >= 5);
+      });
+    });
+  }
+
+  test("All 20 Cambridge 15 Dictation/Transcript presets resolve, have MP3s, and load authentic segments", async () => {
+    assert.equal(CAMBRIDGE_15_LESSONS.length, 16);
+    assert.equal(CAMBRIDGE_15_FULL_LESSONS.length, 4);
+    const dataset = await DICTATION_DATASET_LOADERS[15]();
+
+    for (const preset of [...CAMBRIDGE_15_LESSONS, ...CAMBRIDGE_15_FULL_LESSONS]) {
+      assert.ok(fs.existsSync(path.join(PUBLIC_DIR, preset.audioUrl)), `Missing preset MP3: ${preset.audioUrl}`);
+      assert.equal(findIeltsPresetByAudioUrl(preset.audioUrl)?.id, preset.id);
+      assert.ok(dataset[preset.id]?.challenges?.length > 20, `Few segments for ${preset.id}`);
+
+      const lesson = await loadIeltsAudioLesson(preset);
+      assert.ok(lesson.total_challenges > 20);
+      const syncLesson = buildIeltsAudioLesson(preset);
+      assert.equal(syncLesson.total_challenges, lesson.total_challenges);
+    }
+  });
+});
