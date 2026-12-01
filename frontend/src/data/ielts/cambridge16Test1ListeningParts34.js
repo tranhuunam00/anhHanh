@@ -5,6 +5,7 @@ export const listeningParts34 = [
     title: "Part 3: Art projects and personal meanings",
     instructions: "Questions 21 and 22: Choose TWO letters, A–E.\nQuestions 23 and 24: Choose TWO letters, A–E.\nQuestions 25–30: Choose SIX answers from the box and write the correct letter, A–H, next to Questions 25–30.",
     questionsRange: [21, 30],
+    boxTitle: "Personal meanings",
     matchingOptions: [
       { letter: "A", text: "a childhood memory" },
       { letter: "B", text: "hope for the future" },

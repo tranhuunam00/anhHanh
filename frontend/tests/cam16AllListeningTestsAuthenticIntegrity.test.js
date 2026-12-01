@@ -247,6 +247,15 @@ describe("Cambridge IELTS 16 - All 4 Listening Tests Complete 160-Question Integ
       assert.equal(cambridge16Test4.skills.listening.parts[3].noteBlock.sections[2].heading, "Description");
     });
 
+    test("Wording checked word by word against the PDF pages (book p. 14, 59, 80)", () => {
+      assert.equal(cambridge16Test1.skills.listening.parts[2].boxTitle, "Personal meanings");
+      const q27 = cambridge16Test3.skills.listening.parts[2].groups[2].items[2].options;
+      assert.ok(q27.includes("C Women now exercise more than they used to."), "Test 3 Q27 option C");
+      const t4box = cambridge16Test4.skills.listening.parts[2].groups[2].instructions;
+      assert.ok(t4box.includes("D They agree that more investment is required."), "Test 4 Q25-30 option D");
+      assert.equal(t4box.includes("investment is needed"), false);
+    });
+
     test("Speaking Tests 3 & 4 Part 2 & Part 3 match Cambridge 16 PDF", () => {
       assert.ok(cambridge16Test3.skills.speaking.parts[1].cueCard.includes("luxury item"));
       assert.equal(cambridge16Test3.skills.speaking.parts[2].subTopics[0].name, "Expensive items");

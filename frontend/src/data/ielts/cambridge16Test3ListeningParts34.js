@@ -68,7 +68,7 @@ export const listeningParts34 = [
             options: [
               "A The amount recommended is much too low.",
               "B Most people overestimate how much they do.",
-              "C Women now do more than they used to."
+              "C Women now exercise more than they used to."
             ],
             answers: ["B"]
           },

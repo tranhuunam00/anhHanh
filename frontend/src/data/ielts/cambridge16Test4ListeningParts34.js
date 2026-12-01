@@ -39,7 +39,7 @@ export const listeningParts34 = [
       },
       {
         groupType: "matching",
-        instructions: "What is the speakers' opinion of the bike-sharing schemes in each of the following cities?\nChoose SIX answers from the box and write the correct letter, A–G, next to Questions 25–30.\n\nOpinion of bike-sharing scheme\nA They agree it has been disappointing.\nB They think it should be cheaper.\nC They are surprised it has been so successful.\nD They agree that more investment is needed.\nE They think the system has been well designed.\nF They disagree about the reasons for its success.\nG They think it has expanded too quickly.",
+        instructions: "What is the speakers' opinion of the bike-sharing schemes in each of the following cities?\nChoose SIX answers from the box and write the correct letter, A–G, next to Questions 25–30.\n\nOpinion of bike-sharing scheme\nA They agree it has been disappointing.\nB They think it should be cheaper.\nC They are surprised it has been so successful.\nD They agree that more investment is required.\nE They think the system has been well designed.\nF They disagree about the reasons for its success.\nG They think it has expanded too quickly.",
         numbers: [25, 26, 27, 28, 29, 30],
         items: [
           { number: 25, statement: "Amsterdam", answers: ["C"] },
