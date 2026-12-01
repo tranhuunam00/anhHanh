@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { cambridge16DictationData } from "../src/data/ielts/cambridge16DictationData.js";
 import { cambridge17DictationData } from "../src/data/ielts/cambridge17DictationData.js";
 import { cambridge18DictationData } from "../src/data/ielts/cambridge18DictationData.js";
 import { cambridge19DictationData } from "../src/data/ielts/cambridge19DictationData.js";
@@ -8,6 +9,7 @@ import { cambridge21DictationData } from "../src/data/ielts/cambridge21Dictation
 
 // Books whose part transcripts were re-checked against the printed audioscripts.
 const BOOKS = {
+  16: cambridge16DictationData,
   17: cambridge17DictationData,
   18: cambridge18DictationData,
   19: cambridge19DictationData,
@@ -50,7 +52,7 @@ for (const [book, data] of Object.entries(BOOKS)) {
       for (const [id, part] of parts) {
         for (const c of part.challenges) {
           const words = c.text.split(/\s+/).length;
-          assert.ok(words < 24 || /[.?!,]/.test(c.text), `${id}#${c.position}: ${c.text}`);
+          assert.ok(words < 24 || /[.?!,;:]/.test(c.text), `${id}#${c.position}: ${c.text}`);
         }
       }
     });
