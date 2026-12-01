@@ -5,6 +5,8 @@
  */
 
 import { formatGroupLayoutText } from "./ieltsReadingLayoutUtils.js";
+import { normalizeListeningPart } from "./ieltsListeningPartNormalizer.js";
+import { getPartQuestions } from "./ieltsSpeakingUtils.js";
 
 /**
  * Format Reading skill into clean plaintext for clipboard
@@ -117,7 +119,8 @@ export function formatListeningTestForCopy(listeningData, testTitle = "IELTS Lis
 
   const answerKeySummary = [];
 
-  parts.forEach((part, idx) => {
+  parts.forEach((rawPart, idx) => {
+    const part = normalizeListeningPart(rawPart) || rawPart;
     const partNum = part.partNumber || idx + 1;
     lines.push("--------------------------------------------------------------------------------");
     lines.push(`LISTENING PART ${partNum}: ${part.title || `Part ${partNum}`}`);
@@ -145,6 +148,30 @@ export function formatListeningTestForCopy(listeningData, testTitle = "IELTS Lis
       }
     }
 
+    if (part.flowchartBlock) {
+      lines.push(`[Flow chart: ${part.flowchartBlock.title || ""}]`);
+      if (part.flowchartBlock.instructions) lines.push(part.flowchartBlock.instructions.trim());
+      if (Array.isArray(part.flowchartBlock.steps)) {
+        part.flowchartBlock.steps.forEach((step) => {
+          if (step.text && !step.number) {
+            lines.push(`  • ${step.text}`);
+          } else if (step.number) {
+            lines.push(`  • ${step.prefix || ""}[ ${step.number} ]${step.suffix || ""}`);
+            const stepAns = (step.answers && step.answers.join(" / ")) || evaluation?.[step.number]?.accepted?.join(" / ") || "N/A";
+            answerKeySummary.push({ qNum: step.number, answer: stepAns });
+          }
+        });
+      }
+    }
+
+    if (Array.isArray(part.boxOptions) && part.boxOptions.length > 0) {
+      lines.push(`\n[${part.boxTitle || "Options"}]:`);
+      part.boxOptions.forEach((opt) => {
+        const optText = typeof opt === "string" ? opt : `${opt.letter}. ${opt.text}`;
+        lines.push(`  ${optText}`);
+      });
+    }
+
     if (items.length > 0) {
       lines.push(`\n[DANH SÁCH CÂU HỎI & ĐÁP ÁN PART ${partNum}]`);
       items.forEach((item) => {
@@ -155,7 +182,10 @@ export function formatListeningTestForCopy(listeningData, testTitle = "IELTS Lis
 
         lines.push(`\nCâu ${qNum}: ${qText}`);
         if (Array.isArray(item.options) && item.options.length > 0) {
-          item.options.forEach((opt) => lines.push(`   ${opt}`));
+          item.options.forEach((opt) => {
+            const optText = typeof opt === "string" ? opt : `${opt.letter} ${opt.text || ""}`.trim();
+            lines.push(`   ${optText}`);
+          });
         }
 
         let ansLine = `   => Đáp án chuẩn: ${officialAns}`;
@@ -201,7 +231,8 @@ export function formatWritingTestForCopy(writingData, testTitle = "IELTS Writing
     lines.push(`--------------------------------------------------------------------------------`);
     lines.push(`TASK ${t.taskNumber}: ${t.taskNumber === 1 ? "Report / Diagram (Tối thiểu 150 từ - 20 phút)" : "Essay Writing (Tối thiểu 250 từ - 40 phút)"}`);
     lines.push(`--------------------------------------------------------------------------------`);
-    lines.push(`Đề bài (Prompt):\n${t.prompt || ""}\n`);
+    const promptText = t.prompt || (typeof t.instructions === "string" ? t.instructions : "") || "";
+    lines.push(`Đề bài (Prompt):\n${promptText}\n`);
     if (Array.isArray(t.instructions)) {
       lines.push("Hướng dẫn làm bài:");
       t.instructions.forEach((ins) => lines.push(`- ${ins}`));
@@ -225,16 +256,17 @@ export function formatSpeakingTestForCopy(speakingData, testTitle = "IELTS Speak
     lines.push(`PART ${p.partNumber}: ${p.title || `Part ${p.partNumber}`}`);
     lines.push(`--------------------------------------------------------------------------------`);
     if (p.topic) lines.push(`Chủ đề (Topic): ${p.topic}`);
-    if (p.cueCard) {
-      lines.push(`\nCue Card:\n${p.cueCard.topic || ""}`);
-      if (Array.isArray(p.cueCard.bullets)) {
-        p.cueCard.bullets.forEach((b) => lines.push(`• ${b}`));
+    const normalizedQs = getPartQuestions(p);
+    normalizedQs.forEach((q, qIdx) => {
+      if (q.isCueCard) {
+        lines.push(`\nCue Card:\n${q.topic || ""}`);
+        if (Array.isArray(q.prompts)) {
+          q.prompts.forEach((pr) => lines.push(`• ${pr}`));
+        }
+      } else {
+        lines.push(`${qIdx + 1}. ${q.theme ? `[${q.theme}] ` : ""}${q.text || ""}`);
       }
-    }
-    if (Array.isArray(p.questions)) {
-      lines.push("\nCác câu hỏi phỏng vấn:");
-      p.questions.forEach((q, qIdx) => lines.push(`${qIdx + 1}. ${q.text || q}`));
-    }
+    });
     lines.push("\n");
   });
   return lines.join("\n");

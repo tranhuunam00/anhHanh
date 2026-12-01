@@ -93,7 +93,11 @@ export const IeltsWritingModule = ({
           Authorization: `Bearer ${token}`
         },
         body: JSON.stringify({
-          topic: currentTask.prompt,
+          topic:
+            currentTask.prompt ||
+            (typeof currentTask.instructions === "string" ? currentTask.instructions : "") ||
+            currentTask.topic ||
+            "",
           content: currentEssay,
           target_band: 7.5,
           genre: activeTask === 1 ? "ielts_task1" : "ielts_task2",
@@ -162,7 +166,11 @@ export const IeltsWritingModule = ({
     evalData?.evaluation?.detailed_feedback ||
     "";
 
-  const taskImage = currentTask?.image || currentTask?.imageSrc || currentTask?.diagramImage;
+  const taskImage =
+    currentTask?.image ||
+    currentTask?.imageUrl ||
+    currentTask?.imageSrc ||
+    currentTask?.diagramImage;
 
   // Extract clean paragraphs from task
   const promptParagraphs = useMemo(() => {
@@ -170,7 +178,12 @@ export const IeltsWritingModule = ({
     if (Array.isArray(currentTask.instructions) && currentTask.instructions.length > 0) {
       return currentTask.instructions;
     }
-    const raw = currentTask.prompt || currentTask.topic || currentTask.question || "";
+    const raw =
+      currentTask.prompt ||
+      (typeof currentTask.instructions === "string" ? currentTask.instructions : "") ||
+      currentTask.topic ||
+      currentTask.question ||
+      "";
     if (!raw) return [];
     const lines = raw.split(/\n+/).map((l) => l.trim()).filter(Boolean);
 

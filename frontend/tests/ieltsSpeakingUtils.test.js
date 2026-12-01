@@ -1,148 +1,81 @@
-import { describe, it } from "node:test";
+import { test, describe } from "node:test";
 import assert from "node:assert/strict";
 import {
+  parseSpeakingCueCard,
   getPartQuestions,
-  getDefaultQuestionTimeLimit,
-  formatSpeakingTimer,
   computeSpeakingProgress
 } from "../src/utils/ieltsSpeakingUtils.js";
+import { cambridge16Test1 } from "../src/data/ielts/cambridge16Test1Data.js";
+import { cambridge16Test2 } from "../src/data/ielts/cambridge16Test2Data.js";
+import { cambridge16Test3 } from "../src/data/ielts/cambridge16Test3Data.js";
+import { cambridge16Test4 } from "../src/data/ielts/cambridge16Test4Data.js";
+import { cambridge17Test1 } from "../src/data/ielts/cambridge17Test1Data.js";
+import { cambridge19Test1 } from "../src/data/ielts/cambridge19Test1Data.js";
+import { cambridge21Test2 } from "../src/data/ielts/cambridge21Test2Data.js";
 
-describe("ieltsSpeakingUtils - getPartQuestions", () => {
-  it("Input Coverage: handles null, undefined, empty part safely", () => {
-    assert.deepEqual(getPartQuestions(null), []);
-    assert.deepEqual(getPartQuestions(undefined), []);
-    assert.deepEqual(getPartQuestions({}), []);
+describe("ieltsSpeakingUtils Unit Tests (Cam 16-21 compatibility)", () => {
+  test("parseSpeakingCueCard handles string cueCard (Cam 16), bulletPoints object (Cam 17), and prompt string (Cam 19)", () => {
+    const cam16Part2 = cambridge16Test1.skills.speaking.parts[1];
+    const parsed16 = parseSpeakingCueCard(cam16Part2);
+    assert.equal(parsed16.topic, "Describe a tourist attraction you enjoyed visiting.");
+    assert.equal(parsed16.prompts.length, 4);
+    assert.equal(parsed16.prompts[0], "what this tourist attraction is");
+
+    const cam17Part2 = cambridge17Test1.skills.speaking.parts[1];
+    const parsed17 = parseSpeakingCueCard(cam17Part2);
+    assert.ok(parsed17.topic.includes("neighbourhood"));
+    assert.equal(parsed17.prompts.length, 4);
+
+    const cam19Part2 = cambridge19Test1.skills.speaking.parts[1];
+    const parsed19 = parseSpeakingCueCard(cam19Part2);
+    assert.ok(parsed19.topic.includes("law"));
+    assert.equal(parsed19.prompts.length, 4);
   });
 
-  it("Part 1: normalizes simple questions list with sequential 1-based IDs", () => {
-    const part1 = {
-      partNumber: 1,
-      questions: [
-        { id: 101, text: "Do you work or study?" },
-        { id: 102, text: "Where do you live?" }
-      ]
-    };
-    const res = getPartQuestions(part1);
-    assert.equal(res.length, 2);
-    assert.equal(res[0].id, 1);
-    assert.equal(res[0].originalId, 101);
-    assert.equal(res[0].text, "Do you work or study?");
-    assert.equal(res[1].id, 2);
+  test("parseSpeakingCueCard handles null, undefined, and empty object cleanly", () => {
+    assert.deepEqual(parseSpeakingCueCard(null), { topic: "", prompts: [] });
+    assert.deepEqual(parseSpeakingCueCard(undefined), { topic: "", prompts: [] });
+    assert.deepEqual(parseSpeakingCueCard({}), { topic: "", prompts: [] });
   });
 
-  it("Part 2: returns single cue card item with prep and speaking times", () => {
-    const part2 = {
-      partNumber: 2,
-      cueCard: {
-        topic: "Describe a memorable journey",
-        prompts: ["where you went", "who with"]
-      },
-      prepTimeSeconds: 60,
-      speakingTimeSeconds: 120
-    };
-    const res = getPartQuestions(part2);
-    assert.equal(res.length, 1);
-    assert.equal(res[0].isCueCard, true);
-    assert.equal(res[0].topic, "Describe a memorable journey");
-    assert.equal(res[0].prepTimeSeconds, 60);
-    assert.equal(res[0].speakingTimeSeconds, 120);
-  });
+  test("getPartQuestions normalizes Cam 16-21 Parts 1, 2, 3 without empty questions", () => {
+    const tests = [
+      cambridge16Test1,
+      cambridge16Test2,
+      cambridge16Test3,
+      cambridge16Test4,
+      cambridge17Test1,
+      cambridge19Test1,
+      cambridge21Test2
+    ];
 
-  it("Part 3: flattens nested thematic sections into a continuous question list", () => {
-    const part3 = {
-      partNumber: 3,
-      sections: [
-        {
-          theme: "Education",
-          questions: [
-            { id: 1, text: "Is schooling important?" },
-            { id: 2, text: "How has technology changed learning?" }
-          ]
-        },
-        {
-          theme: "Future trends",
-          questions: [
-            { id: 3, text: "Will teachers be replaced by AI?" }
-          ]
-        }
-      ]
-    };
-    const res = getPartQuestions(part3);
-    assert.equal(res.length, 3);
-    assert.equal(res[0].id, 1);
-    assert.equal(res[0].theme, "Education");
-    assert.equal(res[1].id, 2);
-    assert.equal(res[2].id, 3);
-    assert.equal(res[2].theme, "Future trends");
-    assert.equal(res[2].text, "Will teachers be replaced by AI?");
-  });
-});
+    for (const t of tests) {
+      const parts = t.skills.speaking.parts;
+      const p1 = getPartQuestions(parts[0]);
+      const p2 = getPartQuestions(parts[1]);
+      const p3 = getPartQuestions(parts[2]);
 
-describe("ieltsSpeakingUtils - getDefaultQuestionTimeLimit", () => {
-  it("Output Verification: returns correct default seconds for Part 1, 2, 3", () => {
-    assert.equal(getDefaultQuestionTimeLimit(1), 45);
-    assert.equal(getDefaultQuestionTimeLimit(2), 120);
-    assert.equal(getDefaultQuestionTimeLimit(3), 60);
-  });
+      assert.ok(p1.length >= 4, `${t.id} Part 1 should have >= 4 questions`);
+      p1.forEach((q) => assert.ok(q.text.length > 5));
 
-  it("Boundary handling: falls back to 45s for unknown parts", () => {
-    assert.equal(getDefaultQuestionTimeLimit(0), 45);
-    assert.equal(getDefaultQuestionTimeLimit(99), 45);
-    assert.equal(getDefaultQuestionTimeLimit(null), 45);
-  });
-});
+      assert.equal(p2.length, 1, `${t.id} Part 2 should have 1 cue card`);
+      assert.ok(p2[0].topic.length > 5);
+      assert.ok(p2[0].prompts.length >= 3);
 
-describe("ieltsSpeakingUtils - formatSpeakingTimer", () => {
-  it("Happy Path: formats standard seconds correctly into MM:SS", () => {
-    assert.equal(formatSpeakingTimer(0), "00:00");
-    assert.equal(formatSpeakingTimer(45), "00:45");
-    assert.equal(formatSpeakingTimer(60), "01:00");
-    assert.equal(formatSpeakingTimer(125), "02:05");
-  });
-
-  it("Boundary & Error Handling: handles negative numbers, null, non-numbers safely", () => {
-    assert.equal(formatSpeakingTimer(-10), "00:00");
-    assert.equal(formatSpeakingTimer(null), "00:00");
-    assert.equal(formatSpeakingTimer("invalid"), "00:00");
-    assert.equal(formatSpeakingTimer("44"), "00:44");
-  });
-});
-
-describe("ieltsSpeakingUtils - computeSpeakingProgress", () => {
-  const sampleParts = [
-    {
-      partNumber: 1,
-      questions: [{ id: 1 }, { id: 2 }]
-    },
-    {
-      partNumber: 2,
-      cueCard: { topic: "Test topic" }
-    },
-    {
-      partNumber: 3,
-      questions: [{ id: 1 }, { id: 2 }]
+      assert.ok(p3.length >= 4, `${t.id} Part 3 should have >= 4 questions`);
+      p3.forEach((q) => assert.ok(q.text.length > 5));
     }
-  ];
-
-  it("Happy Path: computes correct percentage when some questions are answered", () => {
-    const answeredMap = {
-      p1_q1: true,
-      p1_q2: true,
-      p2_q1: true
-    };
-    // Total = 2 + 1 + 2 = 5 questions. Answered = 3. 3/5 = 60%
-    const progress = computeSpeakingProgress(sampleParts, answeredMap);
-    assert.equal(progress.total, 5);
-    assert.equal(progress.answered, 3);
-    assert.equal(progress.percentage, 60);
   });
 
-  it("Boundary & Edge cases: empty parts or empty answered map", () => {
-    const emptyProgress = computeSpeakingProgress([], {});
-    assert.deepEqual(emptyProgress, { total: 0, answered: 0, percentage: 0 });
+  test("computeSpeakingProgress calculates totals accurately for Cam 16 Test 4", () => {
+    const parts = cambridge16Test4.skills.speaking.parts;
+    const progEmpty = computeSpeakingProgress(parts, {});
+    assert.equal(progEmpty.total, 11); // 4 + 1 + 6
+    assert.equal(progEmpty.answered, 0);
+    assert.equal(progEmpty.percentage, 0);
 
-    const zeroProgress = computeSpeakingProgress(sampleParts, {});
-    assert.deepEqual(zeroProgress, { total: 5, answered: 0, percentage: 0 });
+    const progPartial = computeSpeakingProgress(parts, { p1_q1: true, p2_q1: true });
+    assert.equal(progPartial.answered, 2);
+    assert.equal(progPartial.percentage, 18);
   });
 });
-

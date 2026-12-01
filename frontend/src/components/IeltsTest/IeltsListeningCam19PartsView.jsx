@@ -15,8 +15,10 @@ import {
   extractQuestionNumbersFromBlock,
   extractAllHandledQuestionNumbers
 } from "./IeltsListeningBlockRenderer.jsx";
+import { normalizeListeningPart } from "../../utils/ieltsListeningPartNormalizer.js";
 
-export function renderCam19ListeningPart(part, answers, onChange, onChooseTwoToggle, evaluation, isReview) {
+export function renderCam19ListeningPart(rawPart, answers, onChange, onChooseTwoToggle, evaluation, isReview) {
+  const part = normalizeListeningPart(rawPart);
   if (!part) return null;
 
   const handledQuestionNumbers = extractAllHandledQuestionNumbers(part);
@@ -368,7 +370,8 @@ export function renderCam19ListeningPart(part, answers, onChange, onChooseTwoTog
                       borderBottom: "1px solid var(--border-color)",
                       fontWeight: 700,
                       fontSize: "0.98rem",
-                      color: "var(--text-primary)"
+                      color: "var(--text-primary)",
+                      whiteSpace: "pre-line"
                     }}
                   >
                     {item.groupHeader}
@@ -393,9 +396,11 @@ export function renderCam19ListeningPart(part, answers, onChange, onChooseTwoTog
         <div key="map-items" className="ielts-question-group" style={{ marginTop: "24px" }}>
           <h5 style={{ fontWeight: 700, marginBottom: "8px", color: "var(--text-primary)" }}>
             Questions {mapItems[0]?.number}–{mapItems[mapItems.length - 1]?.number}
+            {part.mapTitle ? `: ${part.mapTitle}` : ""}
           </h5>
-          <p className="ielts-group-instructions" style={{ color: "var(--text-secondary)", marginBottom: "16px" }}>
-            Label the map below. Choose the correct letter, {part.mapLetters ? `${part.mapLetters[0]}–${part.mapLetters[part.mapLetters.length - 1]}` : "A–H"}, next to Questions {mapItems[0]?.number}–{mapItems[mapItems.length - 1]?.number}.
+          <p className="ielts-group-instructions" style={{ color: "var(--text-secondary)", marginBottom: "16px", whiteSpace: "pre-line" }}>
+            {part.mapInstructions ||
+              `Label the map below. Choose the correct letter, ${part.mapLetters ? `${part.mapLetters[0]}–${part.mapLetters[part.mapLetters.length - 1]}` : "A–H"}, next to Questions ${mapItems[0]?.number}–${mapItems[mapItems.length - 1]?.number}.`}
           </p>
 
           <div className="ielts-map-interactive-wrapper" style={{ marginTop: "16px" }}>
@@ -486,9 +491,11 @@ export function renderCam19ListeningPart(part, answers, onChange, onChooseTwoTog
       {/* Header Banner */}
       <div className="ielts-instructions-banner">
         <h4>{part.title}</h4>
-        <p className="ielts-instructions-text" style={{ whiteSpace: "pre-line" }}>
-          {part.instructions}
-        </p>
+        {part.instructions && (
+          <p className="ielts-instructions-text" style={{ whiteSpace: "pre-line" }}>
+            {part.instructions}
+          </p>
+        )}
       </div>
 
       {sectionsToRender.map((s) => s.node)}
