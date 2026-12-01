@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { cambridge14DictationData } from "../src/data/ielts/cambridge14DictationData.js";
 import { cambridge15DictationData } from "../src/data/ielts/cambridge15DictationData.js";
 import { cambridge16DictationData } from "../src/data/ielts/cambridge16DictationData.js";
 import { cambridge17DictationData } from "../src/data/ielts/cambridge17DictationData.js";
@@ -10,6 +11,7 @@ import { cambridge21DictationData } from "../src/data/ielts/cambridge21Dictation
 
 // Books whose part transcripts were re-checked against the printed audioscripts.
 const BOOKS = {
+  14: cambridge14DictationData,
   15: cambridge15DictationData,
   16: cambridge16DictationData,
   17: cambridge17DictationData,
