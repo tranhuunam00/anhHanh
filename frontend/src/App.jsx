@@ -922,6 +922,7 @@ export default function App() {
         onOpenBuddyTab={() => setActiveTab("tab-buddy")}
         onOpenFeedback={() => setIsFeedbackOpen(true)}
         onOpenAdminTab={() => setActiveTab("tab-admin")}
+        hideUrlForm={activeTab === "tab-ielts-test"}
       />
 
       {!isAuthenticated ? (
@@ -1152,7 +1153,11 @@ export default function App() {
           activeTab={activeTab}
           visited={visitedTabs.has("tab-ielts-test")}
           loadingLabel="Đang tải đề thi IELTS..."
-          style={{ height: activeTab === "tab-ielts-test" ? "calc(100vh - 56px)" : "auto", overflow: "hidden" }}
+          style={{
+            height: activeTab === "tab-ielts-test" ? "calc(100vh - 96px)" : "auto",
+            minHeight: activeTab === "tab-ielts-test" ? "500px" : undefined,
+            overflow: "hidden"
+          }}
         >
           <IeltsTestPage
             isActive={activeTab === "tab-ielts-test"}

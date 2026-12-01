@@ -39,6 +39,7 @@ export const Header = React.memo(({
   onOpenFeedback,
   onOpenAdminTab,
   onOpenBuddyTab,
+  hideUrlForm = false,
 }) => {
 
   const { user, token, isAuthenticated, streak, unlearnedWords, logout } = useAuth();
@@ -149,75 +150,77 @@ export const Header = React.memo(({
         </a>
 
         {/* URL Input Form */}
-        <form className="url-input-form" onSubmit={handleSubmit}>
-          <div className="url-input-container">
-            <Link2 className="input-url-icon" size={16} strokeWidth={2.2} />
-            <input
-              type="text"
-              className="url-input"
-              placeholder="Dán link YouTube (ví dụ: https://www.youtube.com/watch?v=qe9QSCF-d88)..."
-              value={urlInput}
-              onChange={(e) => handleUrlChange(e.target.value)}
-              onPaste={handlePasteUrl}
-              disabled={isLoading}
-            />
-          </div>
-
-          <div className="url-form-actions-row">
-            {/* Language Selector Group */}
-            <div className="lang-selector-group" title="Chọn ngôn ngữ bài nghe và ngôn ngữ dịch">
-              <div className="lang-select-wrapper" title="Ngôn ngữ bài nghe">
-                <span className="lang-select-label">Nghe:</span>
-                <select
-                  className="header-lang-select"
-                  value={sourceLang}
-                  onChange={(e) => setSourceLang(e.target.value)}
-                  disabled={isLoading}
-                >
-                  {SOURCE_LANGUAGES.map((lang) => (
-                    <option key={lang.code} value={lang.code}>
-                      {lang.code === "auto" && autoDetectedLang
-                        ? `Tự động (${autoDetectedLang.toUpperCase()})`
-                        : lang.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <ArrowRight size={13} className="lang-arrow-icon" style={{ color: "var(--text-muted, #94a3b8)", flexShrink: 0 }} />
-
-              <div className="lang-select-wrapper" title="Ngôn ngữ dịch">
-                <span className="lang-select-label">Dịch:</span>
-                <select
-                  className="header-lang-select"
-                  value={targetLang}
-                  onChange={(e) => setTargetLang(e.target.value)}
-                  disabled={isLoading}
-                >
-                  {TARGET_LANGUAGES.map((lang) => (
-                    <option key={lang.code} value={lang.code}>
-                      {lang.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
+        {!hideUrlForm && (
+          <form className="url-input-form" onSubmit={handleSubmit}>
+            <div className="url-input-container">
+              <Link2 className="input-url-icon" size={16} strokeWidth={2.2} />
+              <input
+                type="text"
+                className="url-input"
+                placeholder="Dán link YouTube (ví dụ: https://www.youtube.com/watch?v=qe9QSCF-d88)..."
+                value={urlInput}
+                onChange={(e) => handleUrlChange(e.target.value)}
+                onPaste={handlePasteUrl}
+                disabled={isLoading}
+              />
             </div>
 
-            <button type="submit" className="btn btn-primary btn-with-icon btn-load-lesson" disabled={isLoading}>
-              {isLoading ? (
-                <>
-                  <span className="spinner-sm"></span>
-                  <span>Đang tải...</span>
-                </>
-              ) : (
-                <>
-                  <Play size={15} fill="currentColor" />
-                  <span>Tải bài tập</span>
-                </>
-              )}
-            </button>
-          </div>
-        </form>
+            <div className="url-form-actions-row">
+              {/* Language Selector Group */}
+              <div className="lang-selector-group" title="Chọn ngôn ngữ bài nghe và ngôn ngữ dịch">
+                <div className="lang-select-wrapper" title="Ngôn ngữ bài nghe">
+                  <span className="lang-select-label">Nghe:</span>
+                  <select
+                    className="header-lang-select"
+                    value={sourceLang}
+                    onChange={(e) => setSourceLang(e.target.value)}
+                    disabled={isLoading}
+                  >
+                    {SOURCE_LANGUAGES.map((lang) => (
+                      <option key={lang.code} value={lang.code}>
+                        {lang.code === "auto" && autoDetectedLang
+                          ? `Tự động (${autoDetectedLang.toUpperCase()})`
+                          : lang.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <ArrowRight size={13} className="lang-arrow-icon" style={{ color: "var(--text-muted, #94a3b8)", flexShrink: 0 }} />
+
+                <div className="lang-select-wrapper" title="Ngôn ngữ dịch">
+                  <span className="lang-select-label">Dịch:</span>
+                  <select
+                    className="header-lang-select"
+                    value={targetLang}
+                    onChange={(e) => setTargetLang(e.target.value)}
+                    disabled={isLoading}
+                  >
+                    {TARGET_LANGUAGES.map((lang) => (
+                      <option key={lang.code} value={lang.code}>
+                        {lang.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <button type="submit" className="btn btn-primary btn-with-icon btn-load-lesson" disabled={isLoading}>
+                {isLoading ? (
+                  <>
+                    <span className="spinner-sm"></span>
+                    <span>Đang tải...</span>
+                  </>
+                ) : (
+                  <>
+                    <Play size={15} fill="currentColor" />
+                    <span>Tải bài tập</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </form>
+        )}
 
         {/* Right Header Actions */}
         <div className="header-actions">

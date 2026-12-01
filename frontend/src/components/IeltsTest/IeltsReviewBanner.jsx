@@ -28,9 +28,10 @@ export const IeltsReviewBanner = ({
   // Locked Skill Warning Banner during exam
   if (isCurrentSkillLocked && !isReviewMode) {
     return (
-      <div className="ielts-locked-skill-banner">
-        <span>
-          <Lock className="w-3.5 h-3.5 mr-1.5 inline text-amber-600" /> Kỹ năng <strong>{activeSkill.toUpperCase()}</strong> đã nộp bài. Theo quy chế thi thật, bạn không thể quay lại sửa đáp án.
+      <div className="ielts-locked-skill-banner" role="status">
+        <span className="ielts-banner-text" title={`Kỹ năng ${activeSkill.toUpperCase()} đã nộp bài. Theo quy chế thi thật, bạn không thể quay lại sửa đáp án.`}>
+          <Lock className="w-3.5 h-3.5 mr-1.5 inline" />
+          Đã nộp <strong>{activeSkill.toUpperCase()}</strong> (chế độ chỉ đọc).
         </span>
       </div>
     );
@@ -61,50 +62,28 @@ export const IeltsReviewBanner = ({
 
   // Review Mode Banner with Copy Button
   return (
-    <div
-      className="ielts-locked-skill-banner review-mode"
-      style={{
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        flexWrap: "wrap",
-        gap: "10px",
-        padding: "8px 16px"
-      }}
-    >
-      <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-        <BookOpen className="w-4 h-4 text-primary flex-shrink-0" />
+    <div className="ielts-locked-skill-banner review-mode" role="status">
+      <div
+        className="ielts-banner-text"
+        title="Bạn đang ở chế độ Xem lại bài làm (Review Mode). Bạn có thể tự do xem lại tất cả 4 kỹ năng."
+      >
+        <BookOpen className="w-3.5 h-3.5 text-primary flex-shrink-0" />
         <span>
-          Bạn đang ở chế độ <strong>Xem lại bài làm (Review Mode)</strong>. Bạn có thể tự do xem lại tất cả 4 kỹ năng.
+          <strong>Review Mode</strong>
+          <span className="ielts-review-subtitle"> — Tự do xem lại 4 kỹ năng</span>
         </span>
       </div>
 
       <button
         type="button"
-        className="ielts-copy-full-test-btn"
+        className={`ielts-copy-full-test-btn ${isCopied ? "copied" : ""}`}
         onClick={handleCopyFullTest}
         title={`Sao chép toàn bộ đề bài và đáp án ${activeSkill.toUpperCase()} để dán sang nơi khác`}
-        style={{
-          display: "inline-flex",
-          alignItems: "center",
-          gap: "6px",
-          padding: "6px 14px",
-          borderRadius: "6px",
-          background: isCopied ? "var(--success, #10b981)" : "var(--primary, #2563eb)",
-          color: "#ffffff",
-          border: "none",
-          fontSize: "0.84rem",
-          fontWeight: 700,
-          cursor: "pointer",
-          transition: "all 0.2s ease",
-          boxShadow: "0 2px 6px rgba(0,0,0,0.1)"
-        }}
       >
-        {isCopied ? <Check size={15} /> : <Copy size={15} />}
+        {isCopied ? <Check size={14} /> : <Copy size={14} />}
         <span>
-          {isCopied
-            ? "Đã sao chép đề & đáp án!"
-            : `Sao chép toàn bộ đề & đáp án (${activeSkill.toUpperCase()})`}
+          {isCopied ? "Đã sao chép!" : "Sao chép đề & đáp án"}
+          {!isCopied && <span className="ielts-copy-skill-tag"> ({activeSkill.toUpperCase()})</span>}
         </span>
       </button>
     </div>
