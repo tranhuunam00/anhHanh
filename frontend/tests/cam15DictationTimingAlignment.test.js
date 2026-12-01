@@ -6,10 +6,9 @@ import { CAMBRIDGE_15_LESSONS } from "../src/constants/ieltsCambridge15Presets.j
 // Cam 15 lines were raw Whisper segments: whole stretches of dialogue were skipped,
 // "Thank you." was invented over the silent reading pauses and segments ran across
 // those pauses. They are now rebuilt from Whisper word timestamps of the split audio
-// (scratch/realign_cam16_dictation.py --book 15). Tests 1-2 are rebuilt so far; Tests 3-4
-// join REBUILT_TESTS once their Whisper pass is done.
+// (scratch/realign_cam16_dictation.py --book 15).
 
-const REBUILT_TESTS = [1, 2];
+const REBUILT_TESTS = [1, 2, 3, 4];
 const allPartIds = Object.keys(data).filter((id) => /^cam15-t\d-s\d$/.test(id));
 const partIds = allPartIds.filter((id) => REBUILT_TESTS.includes(Number(id[7])));
 const FILLER = /^(thank you|thanks|you|bye)[.!]?$/i;
@@ -74,5 +73,22 @@ describe("Cambridge 15 dictation: timings follow the recording", () => {
 describe("Cambridge 15 dictation: previously skipped dialogue is present", () => {
   test("Test 1 Part 1 has the dialogue at 04:59-05:11", () => {
     assert.ok(linesBetween("cam15-t1-s1", 297, 311).length >= 1);
+  });
+
+  test("Test 3 Part 2 has the speech at 01:11-01:30", () => {
+    assert.ok(linesBetween("cam15-t3-s2", 71, 90).length >= 2);
+  });
+
+  test("Test 4 Part 1 has the dialogue at 01:37-02:00", () => {
+    assert.ok(linesBetween("cam15-t4-s1", 97, 120).length >= 3);
+  });
+});
+
+describe("Cambridge 15 dictation: no word written twice across a Whisper seam", () => {
+  test("'assistant assistant', '£23.70 70', 'choice choice' are gone", () => {
+    const seamRepeat = /\b(assistant|choice)[.,]? \1\b|£23\.70\.? 70\b/i;
+    for (const id of partIds) {
+      for (const c of data[id].challenges) assert.doesNotMatch(c.text, seamRepeat, `${id}#${c.position}: ${c.text}`);
+    }
   });
 });

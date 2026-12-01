@@ -1,6 +1,7 @@
 import React from "react";
 import { HighlightedVocabSentence } from "../Vocab/HighlightedVocabSentence.jsx";
 import { getFeedbackClass, renderFeedback } from "./ieltsFeedbackHelpers.jsx";
+import { getNoteLinePresentation } from "../../utils/ieltsListeningBlockUtils.js";
 
 /**
  * Authentic Cambridge IELTS Note Block Component
@@ -198,10 +199,7 @@ export function IeltsListeningNoteBlock({ noteBlock, answers, onChange, evaluati
 
                 // Question input line
                 const qNum = line.number;
-                const isSubheadingInput = Boolean(line.isSubheading || line.subheading);
-                const isSubDash = !isSubheadingInput && (Boolean(line.isSubItem || line.indent) || /^[–—−\-]/.test((line.prefix || "").trim()));
-                const cleanPrefix = (line.prefix || "").replace(/^[•\-\*–—−]\s*/, "");
-                const padLeft = isSubheadingInput ? "0" : (isSubDash ? "34px" : (hasNoBullets || line.noBullet ? "4px" : "18px"));
+                const { isSubheadingInput, isSubDash, cleanPrefix, padLeft } = getNoteLinePresentation(line, hasNoBullets);
 
                 return (
                   <li
@@ -231,7 +229,7 @@ export function IeltsListeningNoteBlock({ noteBlock, answers, onChange, evaluati
                         –
                       </span>
                     ) : (
-                      !isSubheadingInput && !hasNoBullets && !line.noBullet && (
+                      !isSubheadingInput && !line.noMarker && !hasNoBullets && !line.noBullet && (
                         <span
                           style={{
                             position: "absolute",

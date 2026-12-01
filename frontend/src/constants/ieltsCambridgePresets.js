@@ -4,6 +4,10 @@
  */
 
 import {
+  CAMBRIDGE_14_LESSONS,
+  CAMBRIDGE_14_FULL_LESSONS
+} from "./ieltsCambridge14Presets.js";
+import {
   CAMBRIDGE_15_LESSONS,
   CAMBRIDGE_15_FULL_LESSONS
 } from "./ieltsCambridge15Presets.js";
@@ -33,6 +37,8 @@ import {
 } from "./ieltsCambridge21Presets.js";
 
 export {
+  CAMBRIDGE_14_LESSONS,
+  CAMBRIDGE_14_FULL_LESSONS,
   CAMBRIDGE_15_LESSONS,
   CAMBRIDGE_15_FULL_LESSONS,
   CAMBRIDGE_16_LESSONS,
@@ -50,7 +56,7 @@ export {
 };
 
 export const IELTS_TASK_TABS = [
-  { id: "all", label: "Tất cả", desc: "Toàn bộ bài tập Cambridge 17, 18, 19, 20 & 21 (Audio gốc chính thức)" },
+  { id: "all", label: "Tất cả", desc: "Toàn bộ bài tập Cambridge 14–21 (Audio gốc chính thức)" },
   { id: "task1", label: "Task 1", desc: "Hội thoại Form Completion (Điền thông tin, số đo, ngày tháng)" },
   { id: "task2", label: "Task 2", desc: "Độc thoại Monologue (Hướng dẫn, sơ đồ bản đồ, quy chế)" },
   { id: "task3", label: "Task 3", desc: "Thảo luận Academic Discussion (Nhóm 2-3 người & giảng viên)" },

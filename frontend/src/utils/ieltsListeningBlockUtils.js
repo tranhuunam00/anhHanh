@@ -93,3 +93,38 @@ export function extractAllHandledQuestionNumbers(part) {
   return handled;
 }
 
+/**
+ * Computes layout flags, cleaned prefix, and left padding for a listening note-block question line.
+ * Supports subheadings, en-dash sub-items, and continuation indents (`noMarker` / `indent`).
+ * @param {Object|null|undefined} line - Note line descriptor
+ * @param {boolean} [hasNoBullets=false] - Whether section/block hides outer bullets
+ * @returns {{ isSubheadingInput: boolean, isSubDash: boolean, isContinuationIndent: boolean, cleanPrefix: string, padLeft: string }}
+ */
+export function getNoteLinePresentation(line, hasNoBullets = false) {
+  if (!line || typeof line !== "object") {
+    return {
+      isSubheadingInput: false,
+      isSubDash: false,
+      isContinuationIndent: false,
+      cleanPrefix: "",
+      padLeft: hasNoBullets ? "4px" : "18px"
+    };
+  }
+  const rawPrefix = typeof line.prefix === "string" ? line.prefix : "";
+  const isSubheadingInput = Boolean(line.isSubheading || line.subheading);
+  const isSubDash =
+    !isSubheadingInput &&
+    !line.noMarker &&
+    (Boolean(line.isSubItem || line.indent) || /^[–—−\-]/.test(rawPrefix.trim()));
+  const isContinuationIndent = !isSubheadingInput && !isSubDash && Boolean(line.indent || line.noMarker);
+  const cleanPrefix = rawPrefix.replace(/^[•\-\*–—−]\s*/, "");
+  const padLeft = isSubheadingInput
+    ? "0"
+    : isSubDash || isContinuationIndent
+      ? "34px"
+      : hasNoBullets || line.noBullet
+        ? "4px"
+        : "18px";
+  return { isSubheadingInput, isSubDash, isContinuationIndent, cleanPrefix, padLeft };
+}
+

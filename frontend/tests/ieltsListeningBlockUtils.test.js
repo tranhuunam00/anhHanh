@@ -2,7 +2,8 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import {
   extractQuestionNumbersFromBlock,
-  extractAllHandledQuestionNumbers
+  extractAllHandledQuestionNumbers,
+  getNoteLinePresentation
 } from "../src/utils/ieltsListeningBlockUtils.js";
 
 describe("ieltsListeningBlockUtils - Unit Tests", () => {
@@ -127,6 +128,62 @@ describe("ieltsListeningBlockUtils - Unit Tests", () => {
       assert.equal(set.has(7), true);
       assert.equal(set.has(8), true);
       assert.equal(set.has(9), false);
+    });
+  });
+
+  describe("getNoteLinePresentation", () => {
+    it("handles null, undefined, and non-object inputs safely", () => {
+      assert.deepEqual(getNoteLinePresentation(null), {
+        isSubheadingInput: false,
+        isSubDash: false,
+        isContinuationIndent: false,
+        cleanPrefix: "",
+        padLeft: "18px"
+      });
+      assert.deepEqual(getNoteLinePresentation(undefined, true), {
+        isSubheadingInput: false,
+        isSubDash: false,
+        isContinuationIndent: false,
+        cleanPrefix: "",
+        padLeft: "4px"
+      });
+      assert.deepEqual(getNoteLinePresentation("bad-input", false).padLeft, "18px");
+    });
+
+    it("detects subheading lines and removes outer padding", () => {
+      const res = getNoteLinePresentation({ isSubheading: true, prefix: "Cost: " });
+      assert.equal(res.isSubheadingInput, true);
+      assert.equal(res.isSubDash, false);
+      assert.equal(res.isContinuationIndent, false);
+      assert.equal(res.padLeft, "0");
+      assert.equal(res.cleanPrefix, "Cost: ");
+    });
+
+    it("detects en-dash sub-items via flag or leading dash and strips marker", () => {
+      const byDash = getNoteLinePresentation({ prefix: "– carrying " });
+      assert.equal(byDash.isSubDash, true);
+      assert.equal(byDash.padLeft, "34px");
+      assert.equal(byDash.cleanPrefix, "carrying ");
+
+      const byFlag = getNoteLinePresentation({ isSubItem: true, prefix: "need to wear " });
+      assert.equal(byFlag.isSubDash, true);
+      assert.equal(byFlag.padLeft, "34px");
+      assert.equal(byFlag.cleanPrefix, "need to wear ");
+    });
+
+    it("handles continuation lines with noMarker and indent without rendering dash or bullet", () => {
+      const cont = getNoteLinePresentation({ prefix: "and ", noMarker: true, indent: true });
+      assert.equal(cont.isSubheadingInput, false);
+      assert.equal(cont.isSubDash, false);
+      assert.equal(cont.isContinuationIndent, true);
+      assert.equal(cont.padLeft, "34px");
+      assert.equal(cont.cleanPrefix, "and ");
+    });
+
+    it("respects noBullet and section hasNoBullets for standard lines", () => {
+      assert.equal(getNoteLinePresentation({ prefix: "Item: " }, false).padLeft, "18px");
+      assert.equal(getNoteLinePresentation({ prefix: "Item: ", noBullet: true }, false).padLeft, "4px");
+      assert.equal(getNoteLinePresentation({ prefix: "Item: " }, true).padLeft, "4px");
     });
   });
 });
