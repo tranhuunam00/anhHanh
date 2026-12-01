@@ -82,6 +82,15 @@ describe("Cambridge 16 dictation: reported lines sit where they are spoken", () 
     assert.ok(again && spelling && spelling.time_start > again.time_end - 0.01);
   });
 
+  test("Test 2 Part 1: the basic service costs £195 (OCR read 'El 95')", () => {
+    assert.ok(findLine("cam16-t2-s1", /We charge £195 for 300 to 400 photos for the basic service\./));
+  });
+
+  test("British spellings of the book are kept (Whisper writes US ones)", () => {
+    assert.ok(findLine("cam16-t1-s4", /neighbours/));
+    assert.ok(findLine("cam16-t3-s4", /practised/));
+  });
+
   test("Test 1 Part 1: 'Fradstone' and 'Grasford' keep the book spelling", () => {
     assert.ok(findLine("cam16-t1-s1", /Fradstone Industrial Estate/));
     assert.ok(findLine("cam16-t1-s1", /Grasford/));
@@ -106,7 +115,7 @@ describe("Cambridge 16 dictation: text belongs to its own part", () => {
   });
 
   test("no OCR noise: question markers, page numbers, 0K, E50", () => {
-    const noise = /\bQI\b|\bQIO\b|\bQli\b|\bQ\d{1,2}\b|\b0K\b|\bE ?\d|\biObs\b|\bIow\b|\d{3} Test [I1-4]\b/;
+    const noise = /\bQI\b|\bQIO\b|\bQli\b|\bQ\d{1,2}\b|\b0K\b|\bE ?\d|\bEl \d|\biObs\b|\bIow\b|\d{3} Test [I1-4]\b|\b(maior|iustify|obiectively|mornin)\b/;
     for (const id of partIds) {
       for (const c of data[id].challenges) assert.doesNotMatch(c.text, noise, `${id}#${c.position}: ${c.text}`);
     }

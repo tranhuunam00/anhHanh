@@ -8,10 +8,10 @@ import { DICTATION_DATASET_LOADERS } from "../src/utils/ieltsDictationDataLoader
  * "Thank you." over the silent reading pauses; these tests keep that from coming back.
  */
 
-const BOOKS = [16, 17, 18, 19, 20, 21];
+const BOOKS = [15, 16, 17, 18, 19, 20, 21];
 const FILLER = /^(thank you|thanks|you|bye)[.!]?$/i;
 // Cam21 full-test transcripts come from the full audio file, not from the parts.
-const FULL_BUILT_FROM_PARTS = [16, 17, 18, 19, 20];
+const FULL_BUILT_FROM_PARTS = [15, 16, 17, 18, 19, 20];
 
 const datasets = new Map();
 async function loadBook(book) {

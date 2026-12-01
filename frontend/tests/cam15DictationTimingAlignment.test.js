@@ -84,6 +84,23 @@ describe("Cambridge 15 dictation: previously skipped dialogue is present", () =>
   });
 });
 
+describe("Cambridge 15 dictation: spelt-out answers are written the way they are spelt", () => {
+  test("Test 1 Part 1: Becky Jamieson (J-A-M-I-E-S-O-N)", () => {
+    const text = data["cam15-t1-s1"].challenges.map((c) => c.text).join(" ");
+    assert.match(text, /Becky Jamieson\./);
+    assert.doesNotMatch(text, /Jameson/);
+  });
+
+  test("Test 4 Part 1: Staunfirth is said, then spelt, and the spelling line lasts until it ends", () => {
+    const lines = data["cam15-t4-s1"].challenges;
+    const name = lines.findIndex((c) => c.text === "Staunfirth, where I live.");
+    assert.ok(name > 0, "station name line");
+    const spelling = lines[name + 2];
+    assert.match(spelling.text, /^S-T-A-U-N-F-I-R-T-H\?$/);
+    assert.ok(spelling.time_end > 158.9, `spelling ends at ${spelling.time_end}s`);
+  });
+});
+
 describe("Cambridge 15 dictation: no word written twice across a Whisper seam", () => {
   test("'assistant assistant', '£23.70 70', 'choice choice' are gone", () => {
     const seamRepeat = /\b(assistant|choice)[.,]? \1\b|£23\.70\.? 70\b/i;

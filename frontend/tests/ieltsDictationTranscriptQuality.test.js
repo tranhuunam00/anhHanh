@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { cambridge15DictationData } from "../src/data/ielts/cambridge15DictationData.js";
 import { cambridge16DictationData } from "../src/data/ielts/cambridge16DictationData.js";
 import { cambridge17DictationData } from "../src/data/ielts/cambridge17DictationData.js";
 import { cambridge18DictationData } from "../src/data/ielts/cambridge18DictationData.js";
@@ -9,6 +10,7 @@ import { cambridge21DictationData } from "../src/data/ielts/cambridge21Dictation
 
 // Books whose part transcripts were re-checked against the printed audioscripts.
 const BOOKS = {
+  15: cambridge15DictationData,
   16: cambridge16DictationData,
   17: cambridge17DictationData,
   18: cambridge18DictationData,
@@ -87,6 +89,7 @@ const SENTENCE_BOOKS = { ...BOOKS, 20: cambridge20DictationData };
 const ABBREVIATION = /^(Mr|Mrs|Ms|Dr|St|Prof|Mt|Jr|Sr|vs|approx|dept|fig|no|[a-z])\.$/i;
 
 function endsSentence(text) {
+  if (/^(no|yes)[.!]$/i.test(text.trim())) return true; // a one-word reply, not "No. 5"
   const last = text.trim().split(/\s+/).pop().replace(/["'’”)\]]+$/, "");
   return /[.?!]$/.test(last) && !ABBREVIATION.test(last);
 }
