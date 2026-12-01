@@ -141,7 +141,9 @@ export const cambridge15Test4ReadingPassage1 = {
             "leaves and bark",
             "bark and leaves",
             "leaves & bark",
-            "bark & leaves"
+            "bark & leaves",
+            "leaves bark",
+            "bark leaves"
           ]
         },
         {
