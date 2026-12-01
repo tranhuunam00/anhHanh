@@ -14,27 +14,27 @@ export const cambridge16Test3Speaking = {
     },
     {
       partNumber: 2,
-      topic: "A street market you have enjoyed visiting",
-      cueCard: "Describe a street market you have enjoyed visiting.\nYou should say:\n- where the street market is\n- when you visited it\n- what kind of things were sold there\nand explain why you enjoyed visiting this street market."
+      topic: "A luxury item you would like to own in the future",
+      cueCard: "Describe a luxury item you would like to own in the future.\nYou should say:\n- what item you would like to own\n- what this item looks like\n- why you would like to own this item\nand explain whether you think you will ever own this item."
     },
     {
       partNumber: 3,
-      topic: "Shopping in markets & Food production",
+      topic: "Expensive items & Rich people",
       subTopics: [
         {
-          name: "Shopping in markets",
+          name: "Expensive items",
           questions: [
-            "Do people in your country prefer shopping at street markets or in supermarkets? [Why?]",
-            "What are the advantages of shopping at a street market compared to online shopping?",
-            "Do you think street markets will still exist in the future?"
+            "Which expensive items would many young people (in your country) like to buy?",
+            "How do the expensive items that younger people want to buy differ from those that older people want to buy?",
+            "Do you think that people are more likely to buy expensive items for their friends or for themselves?"
           ]
         },
         {
-          name: "Food production and transport",
+          name: "Rich people",
           questions: [
-            "Why is buying locally produced food considered beneficial?",
-            "How has the transport of food around the world affected people's diets?",
-            "Do you think governments should do more to support local farmers?"
+            "How difficult is it to become very rich in today's world?",
+            "Do you agree that money does not necessarily bring happiness?",
+            "In what ways might rich people use their money to help society?"
           ]
         }
       ]

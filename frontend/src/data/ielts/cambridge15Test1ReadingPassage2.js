@@ -94,7 +94,7 @@ export const cambridge15Test1ReadingPassage2 = {
         {
           number: 23,
           pairNumber: 24,
-          question: "Which TWO benefits of automated vehicles does the writer mention? (First choice)",
+          question: "Which TWO benefits of automated vehicles does the writer mention?",
           options: [
             "A. Car travellers could enjoy considerable cost savings.",
             "B. It would be easier to find parking spaces in urban areas.",
@@ -128,7 +128,7 @@ export const cambridge15Test1ReadingPassage2 = {
         {
           number: 25,
           pairNumber: 26,
-          question: "Which TWO challenges to automated vehicle development does the writer mention? (First choice)",
+          question: "Which TWO challenges to automated vehicle development does the writer mention?",
           options: [
             "A. making sure the general public has confidence in automated vehicles",
             "B. managing the pace of transition from conventional to automated vehicles",

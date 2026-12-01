@@ -136,7 +136,8 @@ export const listeningParts34 = [
       title: "Stoicism",
       sections: [
         {
-          heading: "Introduction",
+          heading: "",
+          noBullets: true,
           lines: [
             { prefix: "Stoicism is still relevant today because of its ", number: 31, suffix: " appeal." }
           ]
@@ -163,21 +164,11 @@ export const listeningParts34 = [
             { prefix: "George Washington organised a ", number: 35, suffix: " about Cato to motivate his men." },
             { text: "The French artist Delacroix was a Stoic." },
             { prefix: "Adam Smith's ideas on ", number: 36, suffix: " were influenced by Stoicism." },
-            { text: "Some of today's political leaders are inspired by the Stoics." }
-          ]
-        },
-        {
-          heading: "Cognitive Behaviour Therapy (CBT)",
-          lines: [
-            { text: "is based on ideas from Stoicism" },
-            { prefix: "the treatment for ", number: 37, suffix: "" },
-            { prefix: "people learn to base their thinking on ", number: 38, suffix: "" }
-          ]
-        },
-        {
-          heading: "In business",
-          lines: [
-            { prefix: "people benefit from Stoicism by identifying obstacles as ", number: 39, suffix: "" }
+            { text: "Some of today's political leaders are inspired by the Stoics." },
+            { text: "Cognitive Behaviour Therapy (CBT)" },
+            { prefix: "the treatment for ", number: 37, suffix: " is based on ideas from Stoicism", isSubItem: true },
+            { prefix: "people learn to base their thinking on ", number: 38, suffix: "", isSubItem: true },
+            { prefix: "In business, people benefit from Stoicism by identifying obstacles as ", number: 39, suffix: "" }
           ]
         },
         {
@@ -196,9 +187,9 @@ export const listeningParts34 = [
       { number: 34, type: "fill_notes", prefix: "A Stoic is someone who has a different view on experiences which others would consider as ", suffix: ".", answer: "negative", answers: ["negative"] },
       { number: 35, type: "fill_notes", prefix: "George Washington organised a ", suffix: " about Cato to motivate his men.", answer: "play", answers: ["play"] },
       { number: 36, type: "fill_notes", prefix: "Adam Smith's ideas on ", suffix: " were influenced by Stoicism.", answer: "capitalism", answers: ["capitalism"] },
-      { number: 37, type: "fill_notes", prefix: "the treatment for ", suffix: "", answer: "depression", answers: ["depression"] },
+      { number: 37, type: "fill_notes", prefix: "the treatment for ", suffix: " is based on ideas from Stoicism", answer: "depression", answers: ["depression"] },
       { number: 38, type: "fill_notes", prefix: "people learn to base their thinking on ", suffix: "", answer: "logic", answers: ["logic"] },
-      { number: 39, type: "fill_notes", prefix: "people benefit from Stoicism by identifying obstacles as ", suffix: "", answer: "opportunity", answers: ["opportunity"] },
+      { number: 39, type: "fill_notes", prefix: "In business, people benefit from Stoicism by identifying obstacles as ", suffix: "", answer: "opportunity", answers: ["opportunity"] },
       { number: 40, type: "fill_notes", prefix: "It requires a lot of ", suffix: " but Stoicism can help people to lead a good life.", answer: "practice / practise", answers: ["practice / practise", "practice", "practise"] }
     ]
   }

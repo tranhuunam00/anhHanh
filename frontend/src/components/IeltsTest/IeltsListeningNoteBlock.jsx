@@ -198,23 +198,27 @@ export function IeltsListeningNoteBlock({ noteBlock, answers, onChange, evaluati
 
                 // Question input line
                 const qNum = line.number;
-                const isSubDash = Boolean(line.isSubItem || line.indent) || /^[–—−\-]/.test((line.prefix || "").trim());
+                const isSubheadingInput = Boolean(line.isSubheading || line.subheading);
+                const isSubDash = !isSubheadingInput && (Boolean(line.isSubItem || line.indent) || /^[–—−\-]/.test((line.prefix || "").trim()));
                 const cleanPrefix = (line.prefix || "").replace(/^[•\-\*–—−]\s*/, "");
-                const padLeft = isSubDash ? "34px" : (hasNoBullets || line.noBullet ? "4px" : "18px");
+                const padLeft = isSubheadingInput ? "0" : (isSubDash ? "34px" : (hasNoBullets || line.noBullet ? "4px" : "18px"));
 
                 return (
                   <li
                     key={lIdx}
                     id={`ielts-q-${qNum}`}
                     style={{
-                      marginBottom: "12px",
+                      marginTop: isSubheadingInput && lIdx > 0 ? "14px" : undefined,
+                      marginBottom: isSubheadingInput ? "8px" : "12px",
                       lineHeight: "2.3",
-                      fontSize: "0.98rem",
+                      fontSize: isSubheadingInput ? "1.02rem" : "0.98rem",
+                      fontWeight: isSubheadingInput ? 700 : undefined,
+                      color: isSubheadingInput ? "var(--text-primary)" : undefined,
                       paddingLeft: padLeft,
                       position: "relative"
                     }}
                   >
-                    {isSubDash ? (
+                    {!isSubheadingInput && isSubDash ? (
                       <span
                         style={{
                           position: "absolute",
@@ -227,7 +231,7 @@ export function IeltsListeningNoteBlock({ noteBlock, answers, onChange, evaluati
                         –
                       </span>
                     ) : (
-                      !hasNoBullets && !line.noBullet && (
+                      !isSubheadingInput && !hasNoBullets && !line.noBullet && (
                         <span
                           style={{
                             position: "absolute",

@@ -14,27 +14,27 @@ export const cambridge16Test4Speaking = {
     },
     {
       partNumber: 2,
-      topic: "Something you did that was new or exciting",
-      cueCard: "Describe something you did that was new or exciting.\nYou should say:\n- what you did\n- where and when you did it\n- who you shared the experience with\nand explain why this activity was new or exciting for you."
+      topic: "Something new you decided to stop using (technology)",
+      cueCard: "Describe some technology (e.g. an app, phone, software program) that you decided to stop using.\nYou should say:\n- when and where you got this technology\n- why you started using this technology\n- why you decided to stop using it\nand explain how you feel about the decision you made."
     },
     {
       partNumber: 3,
-      topic: "Doing new things & Learning new skills",
+      topic: "Computer games & Technology in the classroom",
       subTopics: [
         {
-          name: "Doing new things",
+          name: "Computer games",
           questions: [
-            "Why do some people enjoy doing exciting activities or extreme sports?",
-            "Do you think people in general prefer routine or trying new experiences?",
-            "What can individuals learn about themselves when they try new things?"
+            "What kinds of computer games do people play in your country?",
+            "Why do people enjoy playing computer games?",
+            "Do you think that all computer games should have a minimum age for players?"
           ]
         },
         {
-          name: "Learning new skills",
+          name: "Technology in the classroom",
           questions: [
-            "What new skills are most useful for young people to learn today?",
-            "Do you agree that age makes it harder to learn new skills?",
-            "How has the internet changed the way people acquire new knowledge and skills?"
+            "In what ways can technology in the classroom be helpful?",
+            "Do you agree that students are often better at using technology than their teachers?",
+            "Do you believe that computers will ever replace human teachers?"
           ]
         }
       ]

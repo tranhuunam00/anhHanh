@@ -234,4 +234,24 @@ describe("Cambridge IELTS 16 - All 4 Listening Tests Complete 160-Question Integ
       assert.equal(res.bandScore, 9.0);
     });
   });
+
+  describe("Cambridge 16 PDF Verbatim Regression Guards (Tests 1-4)", () => {
+    test("Listening notes and options match official PDF (no leaks, currency, or rewritten options)", () => {
+      assert.equal(cambridge16Test2.skills.listening.parts[3].noteBlock.sections[2].heading, "Benefits of Zumba:");
+      assert.equal(cambridge16Test3.skills.listening.parts[0].noteBlock.sections[5].lines[0].prefix, "• The course costs $");
+      assert.equal(cambridge16Test3.skills.listening.parts[1].groups[2].items[0].statement, "Fresh food commercial manager");
+      assert.ok(cambridge16Test3.skills.listening.parts[2].groups[1].instructions.includes("fat content of nuts"));
+      const t4p1Json = JSON.stringify(cambridge16Test4.skills.listening.parts[0].noteBlock);
+      assert.equal(t4p1Json.includes("Chervil"), false, "Part 1 noteBlock must not leak Q3 answer Chervil");
+      assert.ok(t4p1Json.includes("deposit: £144"), "Part 1 deposit must match PDF £144");
+      assert.equal(cambridge16Test4.skills.listening.parts[3].noteBlock.sections[2].heading, "Description");
+    });
+
+    test("Speaking Tests 3 & 4 Part 2 & Part 3 match Cambridge 16 PDF", () => {
+      assert.ok(cambridge16Test3.skills.speaking.parts[1].cueCard.includes("luxury item"));
+      assert.equal(cambridge16Test3.skills.speaking.parts[2].subTopics[0].name, "Expensive items");
+      assert.ok(cambridge16Test4.skills.speaking.parts[1].cueCard.includes("stop using"));
+      assert.equal(cambridge16Test4.skills.speaking.parts[2].subTopics[0].name, "Computer games");
+    });
+  });
 });

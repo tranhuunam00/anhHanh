@@ -107,22 +107,24 @@ export const listeningParts34 = [
           ]
         },
         {
-          heading: "Benefits of dance for older people",
+          heading: "Benefits of dance for older people:",
           lines: [
-            { prefix: "• Accessible for people with low levels of ", number: 33, suffix: "." },
-            { text: "• Reduces the risk of heart disease." },
-            { prefix: "• Better ", number: 34, suffix: " reduces the risk of accidents." },
-            { prefix: "• Improves ", number: 35, suffix: " function by making you think about postures and movements." },
-            { prefix: "• Motivate people to take more exercise, helping with ", number: 36, suffix: "." }
+            { prefix: "• accessible for people with low levels of ", number: 33, suffix: "" },
+            { text: "• reduces the risk of heart disease" },
+            { prefix: "• better ", number: 34, suffix: " reduces the risk of accidents" },
+            { prefix: "• improves ", number: 35, suffix: " function by making it work faster" },
+            { text: "• improves participants' general well-being" },
+            { prefix: "• gives people more ", number: 36, suffix: " to take exercise" },
+            { prefix: "• can lessen the feeling of ", number: 37, suffix: ", very common in older people" }
           ]
         },
         {
-          heading: "Benefits of dance for children",
+          heading: "Benefits of Zumba:",
           lines: [
-            { prefix: "• Helps children who are experiencing feelings of ", number: 37, suffix: "." },
-            { prefix: "• Dancing burns about the same number of ", number: 38, suffix: " as other sports like cycling." },
-            { prefix: "• Can be an effective way to help children prevent ", number: 39, suffix: "." },
-            { prefix: "• Children who dance regular classes develop it into a lifelong ", number: 40, suffix: "." }
+            { prefix: "• A study at The University of Wisconsin showed that doing Zumba for 40 minutes uses up as many ", number: 38, suffix: " as other quite intense forms of exercise." },
+            { text: "• The American Journal of Health Behavior study showed that:" },
+            { prefix: "women suffering from ", number: 39, suffix: " benefited from doing Zumba.", isSubItem: true },
+            { prefix: "Zumba became a ", number: 40, suffix: " for the participants.", isSubItem: true }
           ]
         }
       ]

@@ -29,7 +29,7 @@ export const listeningParts12 = [
         {
           heading: "Services included in the price",
           lines: [
-            { prefix: "• Photos can be placed in a folder, e.g. with the name '", number: 4, suffix: "'." },
+            { prefix: "• Photos can be placed in a folder, e.g. with the name ", number: 4, suffix: "." },
             { prefix: "• The ", number: 5, suffix: " and contrast can be improved if necessary." },
             { prefix: "• Photos which are very fragile will be scanned by ", number: 6, suffix: "." }
           ]

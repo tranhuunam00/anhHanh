@@ -12,7 +12,7 @@ export const listeningParts12 = [
           heading: "Tiny Engineers (ages 4–5)",
           lines: [
             { text: "Activities", isSubheading: true },
-            { prefix: "Create a cover for an ", number: 1, suffix: " — so they can drop it from a height without breaking it." },
+            { prefix: "Create a cover for an ", number: 1, suffix: " so they can drop it from a height without breaking it." },
             { prefix: "Take part in a competition to build the tallest ", number: 2, suffix: "." },
             { prefix: "Make a ", number: 3, suffix: " powered by a balloon." }
           ]
@@ -28,26 +28,33 @@ export const listeningParts12 = [
           ]
         },
         {
-          heading: "Workshop details",
+          heading: "",
+          noBullets: true,
           lines: [
             { text: "Cost for a five-week block: £50" },
-            { prefix: "Held on ", number: 8, suffix: " from 10 am to 11 am." },
-            { prefix: "Location: Building 10A, ", number: 9, suffix: " Industrial Estate, Grasford." },
+            { prefix: "Held on ", number: 8, suffix: " from 10 am to 11 am" }
+          ]
+        },
+        {
+          heading: "Location",
+          noBullets: true,
+          lines: [
+            { prefix: "Building 10A, ", number: 9, suffix: " Industrial Estate, Grasford" },
             { prefix: "Plenty of ", number: 10, suffix: " is available." }
           ]
         }
       ]
     },
     items: [
-      { number: 1, type: "fill_notes", prefix: "Create a cover for an ", suffix: " — so they can drop it from a height without breaking it.", answer: "egg", answers: ["egg"] },
+      { number: 1, type: "fill_notes", prefix: "Create a cover for an ", suffix: " so they can drop it from a height without breaking it.", answer: "egg", answers: ["egg"] },
       { number: 2, type: "fill_notes", prefix: "Take part in a competition to build the tallest ", suffix: ".", answer: "tower", answers: ["tower"] },
       { number: 3, type: "fill_notes", prefix: "Make a ", suffix: " powered by a balloon.", answer: "car", answers: ["car"] },
       { number: 4, type: "fill_notes", prefix: "Build model cars, trucks and ", suffix: " and learn how to program them so they can move.", answer: "animals", answers: ["animals"] },
       { number: 5, type: "fill_notes", prefix: "Take part in a competition to build the longest ", suffix: " using card and wood.", answer: "bridge", answers: ["bridge"] },
       { number: 6, type: "fill_notes", prefix: "Create a short ", suffix: " with special software.", answer: "movie / film", answers: ["movie / film", "movie", "film"] },
       { number: 7, type: "fill_notes", prefix: "Build, ", suffix: " and program a humanoid robot.", answer: "decorate", answers: ["decorate"] },
-      { number: 8, type: "fill_notes", prefix: "Held on ", suffix: " from 10 am to 11 am.", answer: "Wednesdays", answers: ["Wednesdays"] },
-      { number: 9, type: "fill_notes", prefix: "Location: Building 10A, ", suffix: " Industrial Estate, Grasford.", answer: "Fradstone", answers: ["Fradstone"] },
+      { number: 8, type: "fill_notes", prefix: "Held on ", suffix: " from 10 am to 11 am", answer: "Wednesdays", answers: ["Wednesdays"] },
+      { number: 9, type: "fill_notes", prefix: "Building 10A, ", suffix: " Industrial Estate, Grasford", answer: "Fradstone", answers: ["Fradstone"] },
       { number: 10, type: "fill_notes", prefix: "Plenty of ", suffix: " is available.", answer: "parking", answers: ["parking"] }
     ]
   },

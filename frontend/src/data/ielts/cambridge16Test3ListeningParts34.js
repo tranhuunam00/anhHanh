@@ -23,18 +23,18 @@ export const listeningParts34 = [
       },
       {
         groupType: "pick_multiple",
-        instructions: "Choose TWO letters, A–E.\nWhich TWO problems did Rosie have with her study on fruit drink consumption?",
+        instructions: "Choose TWO letters, A–E.\nWhich TWO problems did Rosie have when measuring the fat content of nuts?",
         numbers: [23, 24],
         options: [
-          "A Participants forgot to complete the dairy entries.",
-          "B People miscalculated their serving sizes.",
-          "C Some people dropped out of the study.",
-          "D The drink was too expensive to provide.",
-          "E The nutritional information on labels was inaccurate."
+          "A She used the wrong sort of nuts.",
+          "B She used an unsuitable chemical.",
+          "C She did not grind the nuts finely enough.",
+          "D The information on the nut package was incorrect.",
+          "E The weighing scales may have been unsuitable."
         ],
         items: [
-          { number: 23, question: "Problems Rosie had with her study (1 of 2)", answers: ["C", "E"] },
-          { number: 24, question: "Problems Rosie had with her study (2 of 2)", answers: ["C", "E"] }
+          { number: 23, question: "TWO problems Rosie had when measuring the fat content of nuts (1 of 2)", answers: ["C", "E"] },
+          { number: 24, question: "TWO problems Rosie had when measuring the fat content of nuts (2 of 2)", answers: ["C", "E"] }
         ]
       },
       {
@@ -64,41 +64,41 @@ export const listeningParts34 = [
           },
           {
             number: 27,
-            question: "What does Rosie say about levels of exercise among teenagers?",
+            question: "What does Rosie say about levels of exercise in England?",
             options: [
-              "A They do less exercise than previous generations.",
-              "B Many teenagers get enough exercise through daily activities.",
-              "C School sports programmes are not appealing enough."
+              "A The amount recommended is much too low.",
+              "B Most people overestimate how much they do.",
+              "C Women now do more than they used to."
             ],
             answers: ["B"]
           },
           {
             number: 28,
-            question: "What point does Adam make about government food campaigns?",
+            question: "Adam refers to the location and width of stairs in a train station to illustrate",
             options: [
-              "A They focus on the wrong target audience.",
-              "B They underestimate the influence of advertising.",
-              "C They do not produce long-term changes in behaviour."
+              "A practical changes that can influence people's behaviour.",
+              "B methods of helping people who have mobility problems.",
+              "C ways of preventing accidents by controlling crowd movement."
             ],
             answers: ["A"]
           },
           {
             number: 29,
-            question: "Rosie was surprised that in a study of university students,",
+            question: "What do the students agree about including reference to exercise in their presentation?",
             options: [
-              "A cooking skills had little influence on diet quality.",
-              "B fast food consumption was lower than expected.",
-              "C male students ate more healthily than female students."
+              "A They should probably leave it out.",
+              "B They need to do more research on it.",
+              "C They should discuss this with their tutor."
             ],
             answers: ["A"]
           },
           {
             number: 30,
-            question: "What advice do the students give about starting a healthy eating plan?",
+            question: "What are the students going to do next for their presentation?",
             options: [
-              "A Make changes very gradually.",
-              "B Keep a detailed food diary.",
-              "C Find someone to diet with."
+              "A prepare some slides for it",
+              "B find out how long they have for it",
+              "C decide on its content and organisation"
             ],
             answers: ["C"]
           }
@@ -121,30 +121,27 @@ export const listeningParts34 = [
             { prefix: "• We imagine someone like a ", number: 31, suffix: " knitting." },
             { prefix: "• A ", number: 32, suffix: " ago, knitting was expected to disappear." },
             { text: "• The number of knitting classes is now increasing." },
-            { prefix: "• People are buying more ", number: 33, suffix: "." }
+            { prefix: "• People are buying more ", number: 33, suffix: " for knitting nowadays." }
           ]
         },
         {
           heading: "Benefits of knitting",
           lines: [
-            { prefix: "• Gives support in times of ", number: 34, suffix: " difficulty." },
-            { prefix: "• Requires only ", number: 35, suffix: " skills." },
-            { text: "• Reduces stress in a busy life." }
+            { prefix: "• gives support in times of ", number: 34, suffix: " difficulty" },
+            { prefix: "• requires only ", number: 35, suffix: " skills and little money to start" },
+            { text: "• reduces stress in a busy life" }
           ]
         },
         {
           heading: "Early knitting",
           lines: [
-            { prefix: "• The first needles were ", number: 36, suffix: " in shape." },
-            { prefix: "• Knitting needles were made of wood or ", number: 37, suffix: "." },
-            { prefix: "• Knitters used yarn with a ", number: 38, suffix: " texture." }
-          ]
-        },
-        {
-          heading: "Later developments",
-          lines: [
-            { prefix: "• Knitted items were often a symbol of ", number: 39, suffix: "." },
-            { prefix: "• Knitters supplied garments to people who tended ", number: 40, suffix: "." }
+            { text: "• The origins are not known." },
+            { prefix: "• Findings show early knitted items to be ", number: 36, suffix: " in shape." },
+            { prefix: "• The first needles were made of natural materials such as wood and ", number: 37, suffix: "." },
+            { prefix: "• Early yarns felt ", number: 38, suffix: " to touch." },
+            { text: "• Wool became the most popular yarn for spinning." },
+            { prefix: "• Geographical areas had their own ", number: 39, suffix: " of knitting." },
+            { prefix: "• Everyday tasks like looking after ", number: 40, suffix: " were done while knitting." }
           ]
         }
       ]

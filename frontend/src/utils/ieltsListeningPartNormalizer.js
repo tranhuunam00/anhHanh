@@ -99,7 +99,13 @@ export function extractMatchingBoxFromInstructions(instructions) {
       headerCutIdx = i;
       continue;
     }
-    if (/^[A-Za-z][^.\n]{0,40}:$/.test(prev)) {
+    const isShortColonHeader = /^[A-Za-z][^.\n]{0,60}:$/.test(prev);
+    const isStandaloneBoxHeader =
+      i > 0 &&
+      !lines[i - 1].trim() &&
+      /^[A-Za-z][^.\n?!]{0,60}$/.test(prev) &&
+      !/^(?:Write|Choose)\b/i.test(prev);
+    if (isShortColonHeader || isStandaloneBoxHeader) {
       boxTitle = prev.replace(/:$/, "").trim();
       headerCutIdx = i;
     }

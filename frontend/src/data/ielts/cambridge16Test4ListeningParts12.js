@@ -15,29 +15,29 @@ export const listeningParts12 = [
         {
           heading: "Granary Cottage",
           lines: [
-            { prefix: "• Available for week beginning ", number: 1, suffix: " May" },
-            { prefix: "• Cost for the week: £", number: 2, suffix: "" }
+            { prefix: "• available for week beginning ", number: 1, suffix: " May" },
+            { prefix: "• cost for the week: £", number: 2, suffix: "" }
           ]
         },
         {
-          heading: "Chervil Cottage",
+          heading: "",
           lines: [
-            { prefix: "• Name of cottage: ", number: 3, suffix: " Cottage" },
-            { text: "• Cost for the week: £480" },
-            { prefix: "• Building was originally a ", number: 4, suffix: "" },
-            { prefix: "• Walk through doors from living room into a ", number: 5, suffix: "" },
-            { prefix: "• Several ", number: 6, suffix: " spaces at the front" },
-            { text: "• Bathroom has a shower" },
-            { prefix: "• Central heating and stove that burns ", number: 7, suffix: "" },
-            { prefix: "• Views of old stone ", number: 8, suffix: " from terrace" },
-            { prefix: "• View of hilltop ", number: 9, suffix: " from the dining room" }
+            { prefix: "", number: 3, suffix: " Cottage", isSubheading: true },
+            { text: "• cost for the week: £480" },
+            { prefix: "• building was originally a ", number: 4, suffix: "" },
+            { prefix: "• walk through doors from living room into a ", number: 5, suffix: "" },
+            { prefix: "• several ", number: 6, suffix: " spaces at the front" },
+            { text: "• bathroom has a shower" },
+            { prefix: "• central heating and stove that burns ", number: 7, suffix: "" },
+            { prefix: "• views of old ", number: 8, suffix: " from living room" },
+            { prefix: "• view of hilltop ", number: 9, suffix: " from the bedroom" }
           ]
         },
         {
           heading: "Payment",
           lines: [
-            { text: "• Deposit: £100" },
-            { prefix: "• Deadline for final payment: end of ", number: 10, suffix: "" }
+            { text: "• deposit: £144" },
+            { prefix: "• deadline for final payment: end of ", number: 10, suffix: "" }
           ]
         }
       ]
@@ -87,21 +87,21 @@ export const listeningParts12 = [
           },
           {
             number: 13,
-            question: "Plans for a pedestrian crossing near the railway station have been put on hold because",
+            question: "Plans for a pedestrian crossing have been postponed because",
             options: [
-              "A residents preferred an alternative location.",
-              "B the council has other spending priorities.",
-              "C there were concerns about pedestrian safety."
+              "A the Post Office has moved.",
+              "B the proposed location is unsafe.",
+              "C funding is not available at present."
             ],
             answers: ["B"]
           },
           {
             number: 14,
-            question: "What will happen to the bus service next year?",
+            question: "On Station Road, notices have been erected",
             options: [
-              "A Buses will run more frequently.",
-              "B A new route will be introduced.",
-              "C Fares will be reduced during off-peak hours."
+              "A telling cyclists not to leave their bikes outside the station ticket office.",
+              "B asking motorists to switch off engines when waiting at the level crossing.",
+              "C warning pedestrians to leave enough time when crossing the railway line."
             ],
             answers: ["B"]
           }

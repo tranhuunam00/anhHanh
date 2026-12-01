@@ -9,11 +9,12 @@ export const listeningParts12 = [
       title: "JUNIOR CYCLE CAMP",
       sections: [
         {
-          heading: "Course details",
+          heading: "",
+          noBullets: true,
           lines: [
-            { text: "• The course focuses on skills and safety." },
-            { text: "• Charlie would be placed in Level 5." },
-            { prefix: "• First of all, children at this level are taken to practise in a ", number: 1, suffix: "." }
+            { text: "The course focuses on skills and safety." },
+            { text: "Charlie would be placed in Level 5." },
+            { prefix: "First of all, children at this level are taken to practise in a ", number: 1, suffix: "." }
           ]
         },
         {
@@ -27,7 +28,7 @@ export const listeningParts12 = [
           heading: "Classes",
           lines: [
             { text: "• The size of the classes is limited." },
-            { prefix: "• There are quiet times during the morning for a ", number: 4, suffix: "." },
+            { prefix: "• There are quiet times during the morning for a ", number: 4, suffix: " or a game." },
             { prefix: "• Classes are held even if there is ", number: 5, suffix: "." }
           ]
         },
@@ -43,14 +44,15 @@ export const listeningParts12 = [
         {
           heading: "Day 1",
           lines: [
-            { prefix: "• Charlie should arrive with a bike in good condition and a ", number: 8, suffix: "." },
-            { prefix: "• Meet at the ", number: 9, suffix: "." }
+            { text: "• Charlie should arrive at 9.20 am on the first day." },
+            { prefix: "• Before the class, his ", number: 8, suffix: " will be checked." },
+            { prefix: "• He should then go to the ", number: 9, suffix: " to meet his class instructor." }
           ]
         },
         {
           heading: "Cost",
           lines: [
-            { prefix: "• Cost of course: £", number: 10, suffix: "" }
+            { prefix: "• The course costs $", number: 10, suffix: " per week." }
           ]
         }
       ]
@@ -65,7 +67,7 @@ export const listeningParts12 = [
       { number: 7, answers: ["medication"] },
       { number: 8, answers: ["helmet"] },
       { number: 9, answers: ["tent"] },
-      { number: 10, answers: ["199", "£199"] }
+      { number: 10, answers: ["199", "$199"] }
     ]
   },
   {
@@ -91,18 +93,18 @@ export const listeningParts12 = [
       },
       {
         groupType: "pick_multiple",
-        instructions: "Choose TWO letters, A–E.\nWhich TWO of the following are likely to be disadvantages of the employment relations sector?",
+        instructions: "Choose TWO letters, A–E.\nWhich TWO of the following are likely to be disadvantages for people working outdoors?",
         numbers: [13, 14],
         options: [
-          "A poor job security",
-          "B long working hours",
-          "C lack of career progression",
-          "D low starting pay",
-          "E limited variety of work"
+          "A the increasing risk of accidents",
+          "B being in a very quiet location",
+          "C difficult weather conditions at times",
+          "D the cost of housing",
+          "E the level of physical fitness required"
         ],
         items: [
-          { number: 13, question: "TWO disadvantages of employment relations sector (1 of 2)", answers: ["B", "C"] },
-          { number: 14, question: "TWO disadvantages of employment relations sector (2 of 2)", answers: ["B", "C"] }
+          { number: 13, question: "TWO disadvantages for people working outdoors (1 of 2)", answers: ["B", "C"] },
+          { number: 14, question: "TWO disadvantages for people working outdoors (2 of 2)", answers: ["B", "C"] }
         ]
       },
       {
@@ -110,12 +112,12 @@ export const listeningParts12 = [
         instructions: "What information does Megan give about each of the following job opportunities?\nChoose SIX answers from the box and write the correct letter, A–H, next to Questions 15–20.\n\nInformation:\nA not a permanent job\nB involves leading a team\nC experience not essential\nD intensive work but also fun\nE chance to earn more through overtime\nF chance for rapid promotion\nG accommodation available\nH local travel involved",
         numbers: [15, 16, 17, 18, 19, 20],
         items: [
-          { number: 15, statement: "Fresh produce manager", answers: ["D"] },
-          { number: 16, statement: "Tree surgeon", answers: ["F"] },
-          { number: 17, statement: "Farm worker", answers: ["A"] },
-          { number: 18, statement: "Landscape gardener", answers: ["H"] },
-          { number: 19, statement: "Machinery operator", answers: ["C"] },
-          { number: 20, statement: "Agricultural engineer", answers: ["G"] }
+          { number: 15, statement: "Fresh food commercial manager", answers: ["D"] },
+          { number: 16, statement: "Agronomist", answers: ["F"] },
+          { number: 17, statement: "Fresh produce buyer", answers: ["A"] },
+          { number: 18, statement: "Garden centre sales manager", answers: ["H"] },
+          { number: 19, statement: "Tree technician", answers: ["C"] },
+          { number: 20, statement: "Farm worker", answers: ["G"] }
         ]
       }
     ]

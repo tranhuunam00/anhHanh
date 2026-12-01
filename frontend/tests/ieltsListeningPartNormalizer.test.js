@@ -53,6 +53,22 @@ describe("ieltsListeningPartNormalizer Unit Tests", () => {
       assert.equal(parsed.cleanInstructions, "What is the speakers' opinion?\nChoose SIX answers from the box.");
     });
 
+    test("splits standalone box header without trailing colon when blank-line separated", () => {
+      const raw =
+        "What is the speakers' opinion?\nChoose SIX answers from the box.\n\nOpinion of bike-sharing scheme\nA Disappointing\nB Too expensive";
+      const parsed = extractMatchingBoxFromInstructions(raw);
+      assert.equal(parsed.boxTitle, "Opinion of bike-sharing scheme");
+      assert.deepEqual(parsed.boxOptions, ["A Disappointing", "B Too expensive"]);
+      assert.equal(parsed.cleanInstructions, "What is the speakers' opinion?\nChoose SIX answers from the box.");
+    });
+
+    test("does not mistake adjacent Write/Choose instruction sentence for boxTitle", () => {
+      const raw = "Question?\n\nWrite the correct letter\nA Option 1\nB Option 2";
+      const parsed = extractMatchingBoxFromInstructions(raw);
+      assert.equal(parsed.boxTitle, "");
+      assert.deepEqual(parsed.boxOptions, ["A Option 1", "B Option 2"]);
+    });
+
     test("returns empty boxOptions when instructions have no embedded list", () => {
       const parsed = extractMatchingBoxFromInstructions("Choose the correct letter A, B or C.");
       assert.deepEqual(parsed.boxOptions, []);
@@ -93,7 +109,7 @@ describe("ieltsListeningPartNormalizer Unit Tests", () => {
       assert.equal(normalized.items[2].pairNumber, 24);
       assert.equal(normalized.items[4].type, "matching");
       assert.equal(normalized.items[4].question, "Amsterdam");
-      assert.equal(normalized.boxTitle, "Opinions");
+      assert.equal(normalized.boxTitle, "Opinion of bike-sharing scheme");
       assert.equal(normalized.boxOptions.length, 7);
     });
 
