@@ -43,11 +43,10 @@ export const cambridge15Test3ReadingPassage3 = {
     {
       "id": "P10",
       "text": "Mathias Clasen at Aarhus University in Denmark isn't surprised by Tehrani's findings. 'Habits and morals change, but the things that scare us, and the fact that we seek out entertainment that's designed to scare us — those are constant,' he says. Clasen believes that scary stories teach us what it feels like to be afraid without having to experience real danger, and so build up resistance to negative emotions."
-    },
-    {
-      "id": "Note",
-      "text": "*Folklorists: those who study traditional stories"
     }
+  ],
+  "footnotes": [
+    "*Folklorists: those who study traditional stories"
   ],
   "groups": [
     {

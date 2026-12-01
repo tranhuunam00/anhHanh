@@ -47,11 +47,10 @@ export const cambridge15Test3ReadingPassage1 = {
     {
       "id": "P11",
       "text": "In his final years, Moore created the Henry Moore Foundation to promote art appreciation and to display his work. Moore was the first modern English sculptor to achieve international critical acclaim and he is still regarded as one of the most important sculptors of the 20th century."
-    },
-    {
-      "id": "Note",
-      "text": "*Mayan: belonging to an ancient civilisation that inhabited parts of current-day Mexico, Guatemala, Belize, El Salvador and Honduras."
     }
+  ],
+  "footnotes": [
+    "*Mayan: belonging to an ancient civilisation that inhabited parts of current-day Mexico, Guatemala, Belize, El Salvador and Honduras."
   ],
   "groups": [
     {

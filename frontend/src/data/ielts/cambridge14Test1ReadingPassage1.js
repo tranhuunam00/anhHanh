@@ -63,9 +63,12 @@ export const cambridge14Test1ReadingPassage1 = {
       "text": "Whitebread, who directs PEDAL, trained as a primary school teacher in the early 1970s, when, as he describes, 'the teaching of young children was largely a quiet backwater, untroubled by any serious intellectual debate or controversy.' Now, the landscape is very different, with hotly debated topics such as school starting age."
     },
     {
-      "id": "Note",
+      "id": "P16",
       "text": "'Somehow the importance of play has been lost in recent decades. It's regarded as something trivial, or even as something negative that contrasts with \"work\". Let's not lose sight of its benefits, and the fundamental contributions it makes to human achievements in the arts, sciences and technology. Let's make sure children have a rich diet of play experiences.'"
     }
+  ],
+  "footnotes": [
+    "* Lego: coloured plastic building blocks and other pieces that can be joined together"
   ],
   "groups": [
     {

@@ -40,6 +40,9 @@ export const cambridge14Test2ReadingPassage1 = {
       "text": "When Henderson died in 1913, his huge collection of glass negatives was stored in the basement of his house. Today collections of his work are held at the National Archives of Canada, Ottawa, and the McCord Museum of Canadian History, Montreal."
     }
   ],
+  "footnotes": [
+    "This text is taken, for the most part, verbatim from the Dictionary of Canadian Biography Volume XIV (1911–1920). For design purposes, quotation marks have been omitted. Source: http://www.biographi.ca/en/bio/henderson_alexander_1831_1913_14E.html. Reproduced with permission."
+  ],
   "groups": [
     {
       "groupType": "true_false_not_given",

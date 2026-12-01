@@ -37,12 +37,11 @@ export const cambridge14Test2ReadingPassage2 = {
     },
     {
       "id": "I",
-      "text": "He is convinced that sufficiently cooled skyscrapers using the natural environment can be produced in almost any climate. He and his team have worked on hybrid buildings in the harsh climates of Beijing and Chicago — built with natural ventilation assisted by back-up air conditioning — which, surprisingly perhaps, can be switched off more than half the time on milder days and during the spring and autumn.\n\nShort looks at how we might reimagine the cities, offices and homes of the future."
-    },
-    {
-      "id": "Note",
-      "text": "* pathogens: microorganisms that can cause disease"
+      "text": "He is convinced that sufficiently cooled skyscrapers using the natural environment can be produced in almost any climate. He and his team have worked on hybrid buildings in the harsh climates of Beijing and Chicago — built with natural ventilation assisted by back-up air conditioning — which, surprisingly perhaps, can be switched off more than half the time on milder days and during the spring and autumn.\n\nShort looks at how we might reimagine the cities, offices and homes of the future. Maybe it's time we changed our outlook."
     }
+  ],
+  "footnotes": [
+    "* pathogens: microorganisms that can cause disease"
   ],
   "groups": [
     {
