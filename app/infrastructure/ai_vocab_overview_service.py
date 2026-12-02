@@ -143,7 +143,7 @@ def build_fallback_word_overview(word: str, source_lang: str = "en") -> Dict[str
     if not clean:
         raise ValueError("Word cannot be empty")
 
-    query_param = urllib.parse.quote(f"{clean} là gì và gốc, họ của nó")
+    query_param = urllib.parse.quote(f"{clean} là gì và gốc, họ của nó, từ đồng nghĩa, trái nghĩa và ví dụ")
     google_search_url = f"https://www.google.com/search?q={query_param}"
 
     lower = clean.lower()
@@ -207,7 +207,7 @@ async def fetch_google_ai_word_overview(
     if cache_key in _overview_cache:
         return _overview_cache[cache_key]
 
-    query_param = urllib.parse.quote(f"{clean} là gì và gốc, họ của nó")
+    query_param = urllib.parse.quote(f"{clean} là gì và gốc, họ của nó, từ đồng nghĩa, trái nghĩa và ví dụ")
     google_search_url = f"https://www.google.com/search?q={query_param}"
 
     api_key = get_gemini_api_key()

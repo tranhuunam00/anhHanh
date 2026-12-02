@@ -90,7 +90,7 @@ export const GoogleAiWordModal = ({
 
   const googleUrl =
     data?.google_search_url ||
-    `https://www.google.com/search?q=${encodeURIComponent(cleanWord + " là gì và gốc, họ của nó")}`;
+    `https://www.google.com/search?q=${encodeURIComponent(cleanWord + " là gì và gốc, họ của nó, từ đồng nghĩa, trái nghĩa và ví dụ")}`;
 
   // Show real Google inside the app (one-tap close) instead of switching tabs.
   const handleOpenGoogle = (e) => {
@@ -127,8 +127,8 @@ export const GoogleAiWordModal = ({
               <Google size={16} />
               <span>Google</span>
             </span>
-            <span className="google-ai-search-query" title={`${cleanWord} là gì và gốc, họ của nó`}>
-              {cleanWord} là gì và gốc, họ của nó
+            <span className="google-ai-search-query" title={`${cleanWord} là gì và gốc, họ của nó, từ đồng nghĩa, trái nghĩa và ví dụ`}>
+              {cleanWord} là gì và gốc, họ của nó, từ đồng nghĩa, trái nghĩa và ví dụ
             </span>
           </div>
 

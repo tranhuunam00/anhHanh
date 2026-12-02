@@ -13,7 +13,7 @@ export function shouldShowGoogleAiModal(isOpen, word) {
   return isOpen === true && cleanGoogleAiWord(word).length > 0;
 }
 
-export const GOOGLE_QUERY_SUFFIX = " là gì và gốc, họ của nó";
+export const GOOGLE_QUERY_SUFFIX = " là gì và gốc, họ của nó, từ đồng nghĩa, trái nghĩa và ví dụ";
 
 /** Normal Google Search URL for a word (opens in a browser tab). Returns "" for empty words. */
 export function buildGoogleSearchUrl(word) {
