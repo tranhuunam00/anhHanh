@@ -103,7 +103,7 @@ export const listeningParts12 = [
         number: 15,
         type: "map_labeling",
         groupHeader: "Questions 15–20: Label the map below. Write the correct letter, A–J, next to Questions 15–20.",
-        statement: "coffee room",
+        question: "coffee room",
         options: ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"],
         answer: "H",
         answers: ["H"]
@@ -111,7 +111,7 @@ export const listeningParts12 = [
       {
         number: 16,
         type: "map_labeling",
-        statement: "warehouse",
+        question: "warehouse",
         options: ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"],
         answer: "C",
         answers: ["C"]
@@ -119,7 +119,7 @@ export const listeningParts12 = [
       {
         number: 17,
         type: "map_labeling",
-        statement: "staff canteen",
+        question: "staff canteen",
         options: ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"],
         answer: "G",
         answers: ["G"]
@@ -127,7 +127,7 @@ export const listeningParts12 = [
       {
         number: 18,
         type: "map_labeling",
-        statement: "meeting room",
+        question: "meeting room",
         options: ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"],
         answer: "B",
         answers: ["B"]
@@ -135,7 +135,7 @@ export const listeningParts12 = [
       {
         number: 19,
         type: "map_labeling",
-        statement: "human resources",
+        question: "human resources",
         options: ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"],
         answer: "I",
         answers: ["I"]
@@ -143,7 +143,7 @@ export const listeningParts12 = [
       {
         number: 20,
         type: "map_labeling",
-        statement: "boardroom",
+        question: "boardroom",
         options: ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"],
         answer: "A",
         answers: ["A"]
