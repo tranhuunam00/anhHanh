@@ -5,40 +5,41 @@ export const listeningParts12 = [
     title: "Part 1: Customer Satisfaction Survey",
     instructions: "Complete the form below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
     questionsRange: [1, 10],
-    formBlock: {
+    noteBlock: {
       title: "Customer Satisfaction Survey",
+      noBullets: true,
       sections: [
         {
           heading: "Customer details",
-          rows: [
-            { label: "Name:", value: "Sophie Bird" },
-            { label: "Occupation:", number: 1, prefix: "", suffix: "" },
-            { label: "Reason for travel today:", number: 2, prefix: "", suffix: "" }
+          lines: [
+            { text: "Name: Sophie Bird" },
+            { prefix: "Occupation: ", number: 1, suffix: "" },
+            { prefix: "Reason for travel today: ", number: 2, suffix: "" }
           ]
         },
         {
           heading: "Journey information",
-          rows: [
-            { label: "Name of station returning to:", number: 3, prefix: "", suffix: "" },
-            { label: "Type of ticket purchased:", number: 4, prefix: "standard ", suffix: " ticket" },
-            { label: "Cost of ticket:", number: 5, prefix: "£", suffix: "" },
-            { label: "When ticket was purchased:", value: "yesterday" },
-            { label: "Where ticket was bought:", number: 6, prefix: "", suffix: "" }
+          lines: [
+            { prefix: "Name of station returning to: ", number: 3, suffix: "" },
+            { prefix: "Type of ticket purchased: standard ", number: 4, suffix: " ticket" },
+            { prefix: "Cost of ticket: £", number: 5, suffix: "" },
+            { text: "When ticket was purchased: yesterday" },
+            { prefix: "Where ticket was bought: ", number: 6, suffix: "" }
           ]
         },
         {
           heading: "Satisfaction with journey",
-          rows: [
-            { label: "Most satisfied with:", value: "the wifi" },
-            { label: "Least satisfied with:", number: 7, prefix: "the ", suffix: " this morning" }
+          lines: [
+            { text: "Most satisfied with: the wifi" },
+            { prefix: "Least satisfied with: the ", number: 7, suffix: " this morning" }
           ]
         },
         {
           heading: "Satisfaction with station facilities",
-          rows: [
-            { label: "Most satisfied with:", number: 8, prefix: "how much ", suffix: " was provided" },
-            { label: "Least satisfied with:", number: 9, prefix: "lack of seats, particularly on the ", suffix: "" },
-            { label: "Neither satisfied nor dissatisfied with:", number: 10, prefix: "the ", suffix: " available" }
+          lines: [
+            { prefix: "Most satisfied with: how much ", number: 8, suffix: " was provided" },
+            { prefix: "Least satisfied with: lack of seats, particularly on the ", number: 9, suffix: "" },
+            { prefix: "Neither satisfied nor dissatisfied with: the ", number: 10, suffix: " available" }
           ]
         }
       ]
@@ -47,13 +48,13 @@ export const listeningParts12 = [
       { number: 1, type: "fill_notes", prefix: "Occupation: ", suffix: "", answer: "journalist", answers: ["journalist"] },
       { number: 2, type: "fill_notes", prefix: "Reason for travel today: ", suffix: "", answer: "shopping", answers: ["shopping"] },
       { number: 3, type: "fill_notes", prefix: "Name of station returning to: ", suffix: "", answer: "Staunfirth", answers: ["Staunfirth"] },
-      { number: 4, type: "fill_notes", prefix: "standard ", suffix: " ticket", answer: "return", answers: ["return"] },
+      { number: 4, type: "fill_notes", prefix: "Type of ticket purchased: standard ", suffix: " ticket", answer: "return", answers: ["return"] },
       { number: 5, type: "fill_notes", prefix: "Cost of ticket: £", suffix: "", answer: "23.70", answers: ["23.70"] },
       { number: 6, type: "fill_notes", prefix: "Where ticket was bought: ", suffix: "", answer: "online", answers: ["online"] },
-      { number: 7, type: "fill_notes", prefix: "the ", suffix: " this morning", answer: "delay", answers: ["delay"] },
-      { number: 8, type: "fill_notes", prefix: "how much ", suffix: " was provided", answer: "information", answers: ["information"] },
-      { number: 9, type: "fill_notes", prefix: "lack of seats, particularly on the ", suffix: "", answer: "platform", answers: ["platform", "platforms"] },
-      { number: 10, type: "fill_notes", prefix: "the ", suffix: " available", answer: "parking", answers: ["parking"] }
+      { number: 7, type: "fill_notes", prefix: "Least satisfied with: the ", suffix: " this morning", answer: "delay", answers: ["delay"] },
+      { number: 8, type: "fill_notes", prefix: "Most satisfied with: how much ", suffix: " was provided", answer: "information", answers: ["information"] },
+      { number: 9, type: "fill_notes", prefix: "Least satisfied with: lack of seats, particularly on the ", suffix: "", answer: "platform", answers: ["platform", "platforms"] },
+      { number: 10, type: "fill_notes", prefix: "Neither satisfied nor dissatisfied with: the ", suffix: " available", answer: "parking", answers: ["parking"] }
     ]
   },
   {
