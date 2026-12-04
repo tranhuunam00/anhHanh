@@ -19,6 +19,7 @@ export const listeningParts34 = [
     items: [
       {
         number: 21,
+        groupHeader: "Questions 21 and 22\nChoose TWO letters, A–E.",
         type: "choose_two",
         pairNumber: 22,
         question: "Which TWO groups of people is the display primarily intended for?",
@@ -51,6 +52,7 @@ export const listeningParts34 = [
       },
       {
         number: 23,
+        groupHeader: "Questions 23 and 24\nChoose TWO letters, A–E.",
         type: "choose_two",
         pairNumber: 24,
         question: "What are Cathy and Graham's TWO reasons for choosing the novelist Charles Dickens?",
@@ -81,7 +83,7 @@ export const listeningParts34 = [
         acceptedAnswers: ["B", "C"],
         answers: ["B", "C"]
       },
-      { number: 25, type: "matching", sectionTitle: "Novels by Dickens", question: "The Pickwick Papers", options: ["A", "B", "C", "D", "E", "F", "G", "H"], answer: "G", answers: ["G"] },
+      { number: 25, groupHeader: "Questions 25–30\nWhat topic do Cathy and Graham choose to illustrate with each novel?\nChoose SIX answers from the box and write the correct letter, A–H, next to Questions 25–30.\nNovels by Dickens", type: "matching", sectionTitle: "Novels by Dickens", question: "The Pickwick Papers", options: ["A", "B", "C", "D", "E", "F", "G", "H"], answer: "G", answers: ["G"] },
       { number: 26, type: "matching", question: "Oliver Twist", options: ["A", "B", "C", "D", "E", "F", "G", "H"], answer: "B", answers: ["B"] },
       { number: 27, type: "matching", question: "Nicholas Nickleby", options: ["A", "B", "C", "D", "E", "F", "G", "H"], answer: "D", answers: ["D"] },
       { number: 28, type: "matching", question: "Martin Chuzzlewit", options: ["A", "B", "C", "D", "E", "F", "G", "H"], answer: "C", answers: ["C"] },

@@ -19,6 +19,7 @@ export const listeningParts34 = [
     items: [
       {
         number: 21,
+        groupHeader: "Questions 21–26\nWhat did findings of previous research claim about the personality traits a child is likely to have because of their position in the family?\nChoose SIX answers from the box and write the correct letter, A–H, next to Questions 21–26.\nPosition in family",
         type: "matching",
         sectionTitle: "Position in family",
         question: "the eldest child",
@@ -68,6 +69,7 @@ export const listeningParts34 = [
       },
       {
         number: 27,
+        groupHeader: "Questions 27 and 28\nChoose the correct letter, A, B or C.",
         type: "multiple_choice",
         question: "What do the speakers say about the evidence relating to birth order and academic success?",
         options: [
@@ -92,6 +94,7 @@ export const listeningParts34 = [
       },
       {
         number: 29,
+        groupHeader: "Questions 29 and 30\nChoose TWO letters, A–E.",
         type: "choose_two",
         pairNumber: 30,
         question: "Which TWO experiences of sibling rivalry do the speakers agree has been valuable for them?",

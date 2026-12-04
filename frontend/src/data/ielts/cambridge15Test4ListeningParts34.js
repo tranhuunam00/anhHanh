@@ -14,6 +14,7 @@ export const listeningParts34 = [
     items: [
       {
         number: 21,
+        groupHeader: "Questions 21–24\nChoose the correct letter, A, B or C.\nPresentation about refrigeration",
         type: "multiple_choice",
         sectionTitle: "Presentation about refrigeration",
         question: "What did Annie discover from reading about icehouses?",
@@ -61,7 +62,7 @@ export const listeningParts34 = [
         answer: "A",
         answers: ["A"]
       },
-      { number: 25, type: "matching", sectionTitle: "Topics", question: "the goods that are refrigerated", options: ["A", "B", "C"], answer: "A", answers: ["A"] },
+      { number: 25, groupHeader: "Questions 25–30\nWho is going to do research into each topic?\nWrite the correct letter, A, B or C, next to Questions 25–30.\nTopics", type: "matching", sectionTitle: "Topics", question: "the goods that are refrigerated", options: ["A", "B", "C"], answer: "A", answers: ["A"] },
       { number: 26, type: "matching", question: "the effects on health", options: ["A", "B", "C"], answer: "A", answers: ["A"] },
       { number: 27, type: "matching", question: "the impact on food producers", options: ["A", "B", "C"], answer: "B", answers: ["B"] },
       { number: 28, type: "matching", question: "the impact on cities", options: ["A", "B", "C"], answer: "B", answers: ["B"] },

@@ -68,6 +68,7 @@ export const listeningParts12 = [
     items: [
       {
         number: 11,
+        groupHeader: "Questions 11–16\nChoose the correct letter, A, B or C.\nStreet Play Scheme",
         type: "multiple_choice",
         sectionTitle: "Street Play Scheme",
         question: "When did the Street Play Scheme first take place?",
@@ -129,6 +130,7 @@ export const listeningParts12 = [
       },
       {
         number: 17,
+        groupHeader: "Questions 17 and 18\nChoose TWO letters, A–E.",
         type: "choose_two",
         pairNumber: 18,
         question: "Which TWO benefits for children does Alice think are the most important?",
@@ -161,6 +163,7 @@ export const listeningParts12 = [
       },
       {
         number: 19,
+        groupHeader: "Questions 19 and 20\nChoose TWO letters, A–E.",
         type: "choose_two",
         pairNumber: 20,
         question: "Which TWO results of the King Street experiment surprised Alice?",

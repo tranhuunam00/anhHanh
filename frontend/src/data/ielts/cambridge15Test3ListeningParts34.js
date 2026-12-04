@@ -8,14 +8,18 @@ export const listeningParts34 = [
     noteBlock: {
       groupTitle: "Questions 21–26",
       instructions: "Complete the notes below.\nWrite ONE WORD ONLY for each answer.",
-      lines: [
-        { text: "What Hazel should analyse about items in newspapers:", noBullet: true },
-        { prefix: "what ", number: 21, suffix: " the item is on" },
-        { prefix: "the ", number: 22, suffix: " of the item, including the headline" },
-        { prefix: "any ", number: 23, suffix: " accompanying the item" },
-        { prefix: "the ", number: 24, suffix: " of the item, e.g. what's made prominent" },
-        { prefix: "the writer's main ", number: 25, suffix: "" },
-        { prefix: "the ", number: 26, suffix: " the writer may make about the reader" }
+      sections: [
+        {
+          lines: [
+            { text: "What Hazel should analyse about items in newspapers:", noBullet: true },
+            { prefix: "what ", number: 21, suffix: " the item is on" },
+            { prefix: "the ", number: 22, suffix: " of the item, including the headline" },
+            { prefix: "any ", number: 23, suffix: " accompanying the item" },
+            { prefix: "the ", number: 24, suffix: " of the item, e.g. what's made prominent" },
+            { prefix: "the writer's main ", number: 25, suffix: "" },
+            { prefix: "the ", number: 26, suffix: " the writer may make about the reader" }
+          ]
+        }
       ]
     },
     boxTitle: "What Hazel decides to do",
@@ -31,7 +35,7 @@ export const listeningParts34 = [
       { number: 24, type: "fill_notes", prefix: "the ", suffix: " of the item, e.g. what's made prominent", answer: "structure", answers: ["structure"] },
       { number: 25, type: "fill_notes", prefix: "the writer's main ", suffix: "", answer: "purpose", answers: ["purpose"] },
       { number: 26, type: "fill_notes", prefix: "the ", suffix: " the writer may make about the reader", answer: "assumption", answers: ["assumption", "assumptions"] },
-      { number: 27, type: "matching", sectionTitle: "Types of articles", question: "national news item", options: ["A", "B", "C"], answer: "A", answers: ["A"] },
+      { number: 27, groupHeader: "Questions 27–30\nWhat does Hazel decide to do about each of the following types of articles?\nWrite the correct letter, A, B or C, next to Questions 27–30.\nTypes of articles", type: "matching", sectionTitle: "Types of articles", question: "national news item", options: ["A", "B", "C"], answer: "A", answers: ["A"] },
       { number: 28, type: "matching", question: "editorial", options: ["A", "B", "C"], answer: "C", answers: ["C"] },
       { number: 29, type: "matching", question: "human interest", options: ["A", "B", "C"], answer: "C", answers: ["C"] },
       { number: 30, type: "matching", question: "arts", options: ["A", "B", "C"], answer: "B", answers: ["B"] }

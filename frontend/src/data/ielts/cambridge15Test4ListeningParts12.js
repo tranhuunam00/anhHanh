@@ -74,6 +74,7 @@ export const listeningParts12 = [
       { number: 16, type: "map_labeling", question: "wild flowers", options: ["A", "B", "C", "D", "E", "F", "G", "H"], answer: "E", answers: ["E"] },
       {
         number: 17,
+        groupHeader: "Questions 17 and 18\nChoose TWO letters, A–E.",
         type: "choose_two",
         pairNumber: 18,
         question: "What does the speaker say about the adventure playground?",
@@ -106,6 +107,7 @@ export const listeningParts12 = [
       },
       {
         number: 19,
+        groupHeader: "Questions 19 and 20\nChoose TWO letters, A–E.",
         type: "choose_two",
         pairNumber: 20,
         question: "What does the speaker say about the glass houses?",

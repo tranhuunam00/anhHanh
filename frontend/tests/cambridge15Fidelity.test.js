@@ -12,6 +12,8 @@ import { gradeListeningTest, gradeReadingTest } from "../src/utils/ieltsScoring.
 import { usesDataDrivenListeningRenderer } from "../src/utils/ieltsListeningRendererRouting.js";
 import { usesDataDrivenReadingRenderer } from "../src/utils/ieltsReadingRendererRouting.js";
 import { getReadingGroupLayout, parseGapText } from "../src/utils/ieltsReadingLayoutUtils.js";
+import { extractAllHandledQuestionNumbers } from "../src/utils/ieltsListeningBlockUtils.js";
+import { normalizeListeningPart } from "../src/utils/ieltsListeningPartNormalizer.js";
 import { getPartQuestions } from "../src/utils/ieltsSpeakingUtils.js";
 import { CAMBRIDGE_15_LESSONS, CAMBRIDGE_15_FULL_LESSONS } from "../src/constants/ieltsCambridge15Presets.js";
 import { findIeltsPresetByAudioUrl } from "../src/utils/ieltsPresetResolver.js";
@@ -32,27 +34,9 @@ function expandOfficialAnswer(raw) {
   return withoutParens.split("/")[0].trim();
 }
 
+// The numbers the listening screen really draws inside its note/form/table/flow-chart blocks.
 function collectListeningBlockNumbers(part) {
-  const nums = new Set();
-  if (part.noteBlock) {
-    for (const sec of part.noteBlock.sections || []) {
-      for (const l of sec.lines || []) if (l.number) nums.add(l.number);
-    }
-    for (const l of part.noteBlock.lines || []) if (l.number) nums.add(l.number);
-  }
-  if (part.formBlock) {
-    for (const sec of part.formBlock.sections || []) {
-      for (const r of sec.rows || []) if (r.number) nums.add(r.number);
-    }
-  }
-  if (part.tableBlock) {
-    for (const row of part.tableBlock.rows || []) {
-      for (const cell of row) {
-        if (cell && typeof cell === "object" && cell.number) nums.add(cell.number);
-      }
-    }
-  }
-  return nums;
+  return extractAllHandledQuestionNumbers(normalizeListeningPart(part));
 }
 
 describe("Cambridge IELTS 15 - Full 4-Test Fidelity & Dictation Integration", () => {
@@ -82,8 +66,8 @@ describe("Cambridge IELTS 15 - Full 4-Test Fidelity & Dictation Integration", ()
             numbers.push(it.number);
             if (it.type === "fill_notes" || it.type === "fill_table") {
               assert.ok(
-                blockNums.size === 0 || blockNums.has(it.number),
-                `Part ${part.partNumber} Q${it.number} missing from note/form/table block`
+                blockNums.has(it.number),
+                `Part ${part.partNumber} Q${it.number} is not drawn inside a note/form/table block`
               );
             }
           }
@@ -97,6 +81,21 @@ describe("Cambridge IELTS 15 - Full 4-Test Fidelity & Dictation Integration", ()
         const res = gradeListeningTest(listening, ans);
         assert.equal(res.correctCount, 40, `Expected 40/40 in ${key} listening, got ${res.correctCount}`);
         assert.equal(res.bandScore, 9.0);
+      });
+
+      test("Every question group drawn as plain items opens with its Questions header, question and instructions", () => {
+        for (const part of data.skills.listening.parts) {
+          const blockNums = collectListeningBlockNumbers(part);
+          const groupStarts = [...String(part.instructions || "").matchAll(/Questions?\s+(\d+)/g)].map((m) => Number(m[1]));
+          for (const q of new Set(groupStarts)) {
+            const item = part.items.find((it) => it.number === q);
+            if (!item || blockNums.has(q) || (part.mapImage && item.type === "map_labeling")) continue;
+            assert.ok(
+              typeof item.groupHeader === "string" && item.groupHeader.startsWith(`Questions ${q}`),
+              `Part ${part.partNumber} Q${q} starts a question group but has no "Questions ${q}..." groupHeader`
+            );
+          }
+        }
       });
 
       test("Reading has 3 passages, 40 unique items 1..40, all layout gaps match numbers, and grades 40/40", () => {
