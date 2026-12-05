@@ -1,3 +1,7 @@
+import { cambridge12Test1 } from "./cambridge12Test1Data.js";
+import { cambridge12Test2 } from "./cambridge12Test2Data.js";
+import { cambridge12Test3 } from "./cambridge12Test3Data.js";
+import { cambridge12Test4 } from "./cambridge12Test4Data.js";
 import { cambridge13Test1 } from "./cambridge13Test1Data.js";
 import { cambridge13Test2 } from "./cambridge13Test2Data.js";
 import { cambridge13Test3 } from "./cambridge13Test3Data.js";
@@ -36,6 +40,47 @@ import { cambridge21Test3 } from "./cambridge21Test3Data.js";
 import { cambridge21Test4 } from "./cambridge21Test4Data.js";
 
 export const IELTS_TESTS = [
+  // Cambridge IELTS 12 (Đầy đủ 4 kỹ năng)
+  {
+    id: "cambridge-12-test-1",
+    title: "Cambridge IELTS 12 - Test 1",
+    badge: "Đầy đủ 4 kỹ năng",
+    book: "Cambridge 12",
+    testNumber: 1,
+    pages: "Trang 10 - 29",
+    audioAvailable: true,
+    data: cambridge12Test1
+  },
+  {
+    id: "cambridge-12-test-2",
+    title: "Cambridge IELTS 12 - Test 2",
+    badge: "Đầy đủ 4 kỹ năng",
+    book: "Cambridge 12",
+    testNumber: 2,
+    pages: "Trang 30 - 52",
+    audioAvailable: true,
+    data: cambridge12Test2
+  },
+  {
+    id: "cambridge-12-test-3",
+    title: "Cambridge IELTS 12 - Test 3",
+    badge: "Đầy đủ 4 kỹ năng",
+    book: "Cambridge 12",
+    testNumber: 3,
+    pages: "Trang 53 - 73",
+    audioAvailable: true,
+    data: cambridge12Test3
+  },
+  {
+    id: "cambridge-12-test-4",
+    title: "Cambridge IELTS 12 - Test 4",
+    badge: "Đầy đủ 4 kỹ năng",
+    book: "Cambridge 12",
+    testNumber: 4,
+    pages: "Trang 74 - 93",
+    audioAvailable: true,
+    data: cambridge12Test4
+  },
   // Cambridge IELTS 13 (Đầy đủ 4 kỹ năng)
   {
     id: "cambridge-13-test-1",

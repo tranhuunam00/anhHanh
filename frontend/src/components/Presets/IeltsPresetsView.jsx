@@ -1,6 +1,8 @@
 import React, { useState, useMemo } from "react";
 import {
   IELTS_TASK_TABS,
+  CAMBRIDGE_12_LESSONS,
+  CAMBRIDGE_12_FULL_LESSONS,
   CAMBRIDGE_13_LESSONS,
   CAMBRIDGE_13_FULL_LESSONS,
   CAMBRIDGE_14_LESSONS,
@@ -34,6 +36,7 @@ import {
 } from "../Icons";
 
 const CAMBRIDGE_BOOKS = [
+  { id: "cam12", title: "Cambridge IELTS 12", split: CAMBRIDGE_12_LESSONS, full: CAMBRIDGE_12_FULL_LESSONS },
   { id: "cam13", title: "Cambridge IELTS 13", split: CAMBRIDGE_13_LESSONS, full: CAMBRIDGE_13_FULL_LESSONS },
   { id: "cam14", title: "Cambridge IELTS 14", split: CAMBRIDGE_14_LESSONS, full: CAMBRIDGE_14_FULL_LESSONS },
   { id: "cam15", title: "Cambridge IELTS 15", split: CAMBRIDGE_15_LESSONS, full: CAMBRIDGE_15_FULL_LESSONS },

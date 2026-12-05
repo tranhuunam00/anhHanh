@@ -153,8 +153,8 @@ describe("createDictationEntryLoader", () => {
 });
 
 describe("DICTATION_DATASET_LOADERS", () => {
-  test("covers Cambridge 13-21 and is frozen", () => {
-    assert.deepEqual(Object.keys(DICTATION_DATASET_LOADERS).map(Number), [13, 14, 15, 16, 17, 18, 19, 20, 21]);
+  test("covers Cambridge 12-21 and is frozen", () => {
+    assert.deepEqual(Object.keys(DICTATION_DATASET_LOADERS).map(Number), [12, 13, 14, 15, 16, 17, 18, 19, 20, 21]);
     assert.equal(Object.isFrozen(DICTATION_DATASET_LOADERS), true);
   });
 

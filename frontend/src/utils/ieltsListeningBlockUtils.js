@@ -3,6 +3,28 @@
  */
 
 /**
+ * Extract question numbers from a single note/flowchart line descriptor,
+ * supporting either a single `{ number }` or inline multi-gap `{ segments }`.
+ * @param {Object} line
+ * @returns {number[]}
+ */
+export function extractLineQuestionNumbers(line) {
+  const nums = [];
+  if (!line || typeof line !== "object") return nums;
+  if (typeof line.number === "number") {
+    nums.push(line.number);
+  }
+  if (Array.isArray(line.segments)) {
+    for (const seg of line.segments) {
+      if (seg && typeof seg === "object" && typeof seg.number === "number") {
+        nums.push(seg.number);
+      }
+    }
+  }
+  return nums;
+}
+
+/**
  * Extract all question numbers handled inside a single block
  * @param {Object} block - noteBlock, formBlock, or tableBlock
  * @returns {number[]} Array of question numbers
@@ -15,9 +37,7 @@ export function extractQuestionNumbersFromBlock(block) {
     for (const sec of block.sections) {
       if (Array.isArray(sec.lines)) {
         for (const line of sec.lines) {
-          if (line && typeof line.number === "number") {
-            nums.push(line.number);
-          }
+          nums.push(...extractLineQuestionNumbers(line));
         }
       }
     }
@@ -47,14 +67,10 @@ export function extractQuestionNumbersFromBlock(block) {
 
   if (Array.isArray(block.steps)) {
     for (const s of block.steps) {
-      if (s && typeof s.number === "number") {
-        nums.push(s.number);
-      }
+      nums.push(...extractLineQuestionNumbers(s));
       if (Array.isArray(s?.lines)) {
         for (const ln of s.lines) {
-          if (ln && typeof ln.number === "number") {
-            nums.push(ln.number);
-          }
+          nums.push(...extractLineQuestionNumbers(ln));
         }
       }
     }

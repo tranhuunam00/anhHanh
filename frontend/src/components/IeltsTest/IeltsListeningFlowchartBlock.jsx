@@ -137,6 +137,20 @@ export function IeltsListeningFlowchartBlock({ flowchartBlock, answers, onChange
                   color: "var(--text-primary)"
                 }}
               >
+                {step.heading && (
+                  <div
+                    style={{
+                      fontWeight: 800,
+                      fontSize: "0.98rem",
+                      textAlign: "center",
+                      color: "var(--text-primary)",
+                      marginBottom: "8px",
+                      letterSpacing: "0.4px"
+                    }}
+                  >
+                    {step.heading}
+                  </div>
+                )}
                 {step.lines ? (
                   step.lines.map((ln, lIdx) => (
                     <div key={lIdx} style={{ marginBottom: lIdx < step.lines.length - 1 ? "6px" : 0 }}>
@@ -171,19 +185,10 @@ export function IeltsListeningFlowchartBlock({ flowchartBlock, answers, onChange
   );
 }
 
-function renderStepLine(line, answers, onChange, evaluation, isReview) {
-  if (line.text && !line.number) {
-    return (
-      <span>
-        {isReview ? <HighlightedVocabSentence text={line.text} contextSentence={line.text} /> : line.text}
-      </span>
-    );
-  }
-
-  const qNum = line.number;
-  const cleanPrefix = line.prefix || "";
-  const cleanSuffix = line.suffix || "";
-
+function renderSingleGap(seg, answers, onChange, evaluation, isReview) {
+  const qNum = seg.number;
+  const cleanPrefix = seg.prefix || "";
+  const cleanSuffix = seg.suffix || "";
   return (
     <span id={`ielts-q-${qNum}`}>
       <span>{isReview ? <HighlightedVocabSentence text={cleanPrefix} contextSentence={cleanPrefix} /> : cleanPrefix}</span>
@@ -203,5 +208,35 @@ function renderStepLine(line, answers, onChange, evaluation, isReview) {
       {renderFeedback(evaluation, qNum, isReview)}
     </span>
   );
+}
+
+function renderStepLine(line, answers, onChange, evaluation, isReview) {
+  if (Array.isArray(line.segments) && line.segments.length > 0) {
+    return (
+      <span>
+        {line.segments.map((seg, idx) =>
+          typeof seg.number === "number" ? (
+            <React.Fragment key={`seg-${seg.number}-${idx}`}>
+              {renderSingleGap(seg, answers, onChange, evaluation, isReview)}
+            </React.Fragment>
+          ) : (
+            <span key={`txt-${idx}`}>
+              {isReview ? <HighlightedVocabSentence text={seg.text} contextSentence={seg.text} /> : seg.text}
+            </span>
+          )
+        )}
+      </span>
+    );
+  }
+
+  if (line.text && !line.number) {
+    return (
+      <span>
+        {isReview ? <HighlightedVocabSentence text={line.text} contextSentence={line.text} /> : line.text}
+      </span>
+    );
+  }
+
+  return renderSingleGap(line, answers, onChange, evaluation, isReview);
 }
 

@@ -1,6 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import {
+  extractLineQuestionNumbers,
   extractQuestionNumbersFromBlock,
   extractAllHandledQuestionNumbers,
   getNoteLinePresentation,
@@ -223,6 +224,39 @@ describe("ieltsListeningBlockUtils - Unit Tests", () => {
         ]
       });
       assert.deepEqual(nums, [1, 2, 3, 4, 5]);
+    });
+  });
+
+  describe("extractLineQuestionNumbers & multi-gap segments", () => {
+    it("handles null, undefined, and plain text objects safely", () => {
+      assert.deepEqual(extractLineQuestionNumbers(null), []);
+      assert.deepEqual(extractLineQuestionNumbers(undefined), []);
+      assert.deepEqual(extractLineQuestionNumbers({ text: "Static line" }), []);
+    });
+
+    it("extracts single numbers and multiple inline segment numbers", () => {
+      assert.deepEqual(extractLineQuestionNumbers({ prefix: "A ", number: 1 }), [1]);
+      assert.deepEqual(
+        extractLineQuestionNumbers({
+          segments: [
+            { prefix: "Performance of a ", number: 3, suffix: " about Helen (" },
+            { prefix: "a ", number: 4, suffix: ")" },
+            { text: " trailing" }
+          ]
+        }),
+        [3, 4]
+      );
+    });
+
+    it("collects multi-gap segments across noteBlock and flowchartBlock steps", () => {
+      const noteNums = extractQuestionNumbersFromBlock({
+        sections: [{ lines: [{ segments: [{ number: 3 }, { number: 4 }] }] }]
+      });
+      const flowNums = extractQuestionNumbersFromBlock({
+        steps: [{ heading: "RESEARCH", lines: [{ number: 21 }, { segments: [{ number: 22 }, { number: 23 }] }] }]
+      });
+      assert.deepEqual(noteNums, [3, 4]);
+      assert.deepEqual(flowNums, [21, 22, 23]);
     });
   });
 });

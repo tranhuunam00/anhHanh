@@ -197,14 +197,20 @@ export function IeltsListeningNoteBlock({ noteBlock, answers, onChange, evaluati
                   );
                 }
 
-                // Question input line
-                const qNum = line.number;
-                const { isSubheadingInput, isSubDash, cleanPrefix, padLeft } = getNoteLinePresentation(line, hasNoBullets);
+                // Multi-gap or single-gap question line
+                const segments = Array.isArray(line.segments) && line.segments.length > 0
+                  ? line.segments
+                  : [{ prefix: line.prefix, number: line.number, suffix: line.suffix }];
+                const firstQ = segments.find((s) => typeof s.number === "number")?.number ?? line.number;
+                const { isSubheadingInput, isSubDash, cleanPrefix, padLeft } = getNoteLinePresentation(
+                  { ...line, prefix: segments[0]?.prefix ?? line.prefix ?? "" },
+                  hasNoBullets
+                );
 
                 return (
                   <li
                     key={lIdx}
-                    id={`ielts-q-${qNum}`}
+                    id={firstQ ? `ielts-q-${firstQ}` : undefined}
                     style={{
                       marginTop: isSubheadingInput && lIdx > 0 ? "14px" : undefined,
                       marginBottom: isSubheadingInput ? "8px" : "12px",
@@ -244,21 +250,36 @@ export function IeltsListeningNoteBlock({ noteBlock, answers, onChange, evaluati
                       )
                     )}
 
-                    <span>{isReview ? <HighlightedVocabSentence text={cleanPrefix} contextSentence={cleanPrefix} /> : cleanPrefix}</span>
-                    <span className="ielts-inline-input-wrapper" style={{ margin: "0 6px", display: "inline-flex", alignItems: "center", verticalAlign: "middle" }}>
-                      <span className="ielts-q-pill" style={{ fontWeight: 700, fontSize: "0.82rem", background: "var(--primary)", color: "#ffffff", padding: "2px 7px", borderRadius: "4px", marginRight: "6px" }}>
-                        {qNum}
-                      </span>
-                      <input
-                        type="text"
-                        value={answers[qNum] || ""}
-                        onChange={(e) => onChange(qNum, e.target.value)}
-                        className={`ielts-real-input ${getFeedbackClass(evaluation, qNum, isReview)}`}
-                        style={{ minWidth: "120px", padding: "4px 8px", borderRadius: "6px", border: "1px solid var(--border-color)", background: "var(--bg-primary)", color: "var(--text-primary)" }}
-                      />
-                    </span>
-                    <span>{isReview ? <HighlightedVocabSentence text={line.suffix} contextSentence={line.suffix} /> : line.suffix}</span>
-                    {renderFeedback(evaluation, qNum, isReview)}
+                    {segments.map((seg, sIdx) => {
+                      if (seg.text && typeof seg.number !== "number") {
+                        return (
+                          <span key={`t-${sIdx}`}>
+                            {isReview ? <HighlightedVocabSentence text={seg.text} contextSentence={seg.text} /> : seg.text}
+                          </span>
+                        );
+                      }
+                      const qNum = seg.number;
+                      const segPrefix = sIdx === 0 ? cleanPrefix : (seg.prefix || "");
+                      return (
+                        <React.Fragment key={`q-${qNum}-${sIdx}`}>
+                          {segPrefix && <span>{isReview ? <HighlightedVocabSentence text={segPrefix} contextSentence={segPrefix} /> : segPrefix}</span>}
+                          <span id={sIdx > 0 ? `ielts-q-${qNum}` : undefined} className="ielts-inline-input-wrapper" style={{ margin: "0 6px", display: "inline-flex", alignItems: "center", verticalAlign: "middle" }}>
+                            <span className="ielts-q-pill" style={{ fontWeight: 700, fontSize: "0.82rem", background: "var(--primary)", color: "#ffffff", padding: "2px 7px", borderRadius: "4px", marginRight: "6px" }}>
+                              {qNum}
+                            </span>
+                            <input
+                              type="text"
+                              value={answers[qNum] || ""}
+                              onChange={(e) => onChange(qNum, e.target.value)}
+                              className={`ielts-real-input ${getFeedbackClass(evaluation, qNum, isReview)}`}
+                              style={{ minWidth: "120px", padding: "4px 8px", borderRadius: "6px", border: "1px solid var(--border-color)", background: "var(--bg-primary)", color: "var(--text-primary)" }}
+                            />
+                          </span>
+                          {seg.suffix && <span>{isReview ? <HighlightedVocabSentence text={seg.suffix} contextSentence={seg.suffix} /> : seg.suffix}</span>}
+                          {renderFeedback(evaluation, qNum, isReview)}
+                        </React.Fragment>
+                      );
+                    })}
                   </li>
                 );
               })}
