@@ -167,6 +167,17 @@ describe("Cambridge IELTS 13 - Full 4-Test Fidelity & Dictation Integration", ()
     });
   }
 
+  test("Reading passages keep the book's titles and paragraph breaks", () => {
+    const [t2p3] = cambridge13Test2.skills.reading.passages.slice(2);
+    assert.equal(t2p3.paragraphs.length, 8);
+    assert.match(t2p3.paragraphs[6].text, /by reaffirming the core values of your category\.$/);
+    assert.match(t2p3.paragraphs[7].text, /^Trends – technological, economic, environmental, social, or political – that affect/);
+
+    const [t4p3] = cambridge13Test4.skills.reading.passages.slice(2);
+    assert.equal(t4p3.title, "Book Review");
+    assert.match(t4p3.subtitle, /^The Happiness Industry: How the Government and Big Business Sold Us Well-Being\nBy William Davies$/);
+  });
+
   test("All 20 Cambridge 13 Dictation/Transcript presets resolve, have MP3s, and load valid segments", async () => {
     assert.equal(CAMBRIDGE_13_LESSONS.length, 16);
     assert.equal(CAMBRIDGE_13_FULL_LESSONS.length, 4);

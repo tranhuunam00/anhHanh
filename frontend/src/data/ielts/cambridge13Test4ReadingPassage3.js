@@ -1,6 +1,6 @@
 export const cambridge13Test4ReadingPassage3 = {
   "passageNumber": 3,
-  "title": "Book Review — The Happiness Industry",
+  "title": "Book Review",
   "subtitle": "The Happiness Industry: How the Government and Big Business Sold Us Well-Being\nBy William Davies",
   "paragraphs": [
     {
