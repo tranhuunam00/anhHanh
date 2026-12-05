@@ -73,7 +73,7 @@ export const cambridge13Test3ReadingPassage3 = {
       "groupType": "matching_features",
       "instructions": "Look at the following statements (Questions 37–40) and the list of researchers below.\nMatch each statement with the correct researcher, A, B, C or D.\nWrite the correct letter, A, B, C or D, in boxes 37–40 on your answer sheet.\nNB You may use any letter more than once.",
       "boxTitle": "List of Researchers",
-      "options": [
+      "boxOptions": [
         "A Cameron Petrie",
         "B Ravindanath Singh",
         "C Yama Dixit",

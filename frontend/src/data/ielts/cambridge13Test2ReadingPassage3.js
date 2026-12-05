@@ -99,7 +99,7 @@ export const cambridge13Test2ReadingPassage3 = {
       "groupType": "matching_features",
       "instructions": "Look at the following statements (Questions 32–37) and the list of companies below.\nMatch each statement with the correct company, A, B, C or D.\nWrite the correct letter, A, B, C or D, in boxes 32–37 on your answer sheet.\nNB You may use any letter more than once.",
       "boxTitle": "List of companies",
-      "options": [
+      "boxOptions": [
         "A Coach",
         "B Tesco",
         "C Nike",
@@ -116,9 +116,9 @@ export const cambridge13Test2ReadingPassage3 = {
       ]
     },
     {
-      "groupType": "matching_features",
+      "groupType": "sentence_completion_endings",
       "instructions": "Complete each sentence with the correct ending, A, B, C or D below.\nWrite the correct letter, A, B, C or D, in boxes 38–40 on your answer sheet.",
-      "options": [
+      "boxOptions": [
         "A employ a combination of strategies to maintain your consumer base.",
         "B identify the most appropriate innovation strategy to use.",
         "C emphasise your brand's traditional values with the counteract-and-affirm strategy.",

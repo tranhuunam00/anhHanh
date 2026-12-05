@@ -45,7 +45,7 @@ export const cambridge13Test2ReadingPassage2 = {
       "groupType": "matching_features",
       "instructions": "Look at the following research findings (Questions 18–20) and the list of researchers below.\nMatch each research finding with the correct researcher, A–F.\nWrite the correct letter, A–F, in boxes 18–20 on your answer sheet.",
       "boxTitle": "List of Researchers",
-      "options": [
+      "boxOptions": [
         "A Markus Heinrichs",
         "B Simone Shamay-Tsoory",
         "C Jennifer Bartz",

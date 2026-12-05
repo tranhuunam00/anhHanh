@@ -32,7 +32,7 @@ export const cambridge13Test3ReadingPassage2 = {
       "groupType": "matching_features",
       "instructions": "Look at the following ideas (Questions 14–17) and the list of researchers below.\nMatch each idea with the correct researcher, A, B or C.\nWrite the correct letter, A, B or C, in boxes 14–17 on your answer sheet.\nNB You may use any letter more than once.",
       "boxTitle": "List of Researchers",
-      "options": [
+      "boxOptions": [
         "A Mark VanDam",
         "B Nairán Ramírez-Esparza",
         "C Patricia Kuhl"

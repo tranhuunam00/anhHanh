@@ -52,9 +52,9 @@ export const cambridge13Test4ReadingPassage2 = {
       ]
     },
     {
-      "groupType": "matching_features",
+      "groupType": "sentence_completion_endings",
       "instructions": "Complete each sentence with the correct ending, A–F, below.\nWrite the correct letter, A–F, in boxes 18–21 on your answer sheet.",
-      "options": [
+      "boxOptions": [
         "A may improve the number and quality of plants growing there.",
         "B may contain data from up to nine countries.",
         "C may not be put back into the soil.",

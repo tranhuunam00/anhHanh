@@ -57,7 +57,7 @@ export const cambridge13Test1ReadingPassage2 = {
       "groupType": "matching_features",
       "instructions": "Look at the following people (Questions 20–23) and the list of ideas below.\nMatch each person with the correct idea, A–E.\nWrite the correct letter, A–E, in boxes 20–23 on your answer sheet.",
       "boxTitle": "List of Ideas",
-      "options": [
+      "boxOptions": [
         "A The way we live today may encourage boredom.",
         "B One sort of boredom is worse than all the others.",
         "C Levels of boredom may fall in the future.",

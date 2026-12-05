@@ -11,7 +11,7 @@ import { cambridge13Test4 } from "../src/data/ielts/cambridge13Test4Data.js";
 import { gradeListeningTest, gradeReadingTest } from "../src/utils/ieltsScoring.js";
 import { usesDataDrivenListeningRenderer } from "../src/utils/ieltsListeningRendererRouting.js";
 import { usesDataDrivenReadingRenderer } from "../src/utils/ieltsReadingRendererRouting.js";
-import { getReadingGroupLayout, parseGapText } from "../src/utils/ieltsReadingLayoutUtils.js";
+import { getReadingGroupLayout, parseGapText, getReferenceOptions, isLetterChoiceGroup } from "../src/utils/ieltsReadingLayoutUtils.js";
 import { extractAllHandledQuestionNumbers } from "../src/utils/ieltsListeningBlockUtils.js";
 import { normalizeListeningPart } from "../src/utils/ieltsListeningPartNormalizer.js";
 import { getPartQuestions } from "../src/utils/ieltsSpeakingUtils.js";
@@ -116,6 +116,16 @@ describe("Cambridge IELTS 13 - Full 4-Test Fidelity & Dictation Integration", ()
           assert.ok(passage.paragraphs.length >= 6);
           for (const g of passage.groups) {
             for (const it of g.items) numbers.push(it.number);
+            if (["matching_headings", "matching_features", "sentence_completion_endings"].includes(g.groupType)) {
+              assert.ok(
+                getReferenceOptions(g).length > 0,
+                `${key} P${passage.passageNumber} (${g.groupType}) missing boxOptions for ReferenceBox`
+              );
+            }
+            if (g.groupType === "summary_completion" && /list of words/i.test(g.instructions || "")) {
+              assert.ok(getReferenceOptions(g).length > 0, `${key} P${passage.passageNumber} word-bank summary missing boxOptions`);
+              assert.equal(isLetterChoiceGroup(g), true, `${key} P${passage.passageNumber} word-bank summary must enable letter select`);
+            }
             const layout = getReadingGroupLayout(g);
             if (layout && layout !== "items") {
               const texts =

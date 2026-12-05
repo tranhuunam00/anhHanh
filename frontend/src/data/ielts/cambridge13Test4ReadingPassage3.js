@@ -75,7 +75,7 @@ export const cambridge13Test4ReadingPassage3 = {
     {
       "groupType": "summary_completion",
       "instructions": "Complete the summary using the list of words A–G below.\nWrite the correct letter, A–G, in boxes 30–34 on your answer sheet.",
-      "options": [
+      "boxOptions": [
         "A measurement",
         "B security",
         "C implementation",

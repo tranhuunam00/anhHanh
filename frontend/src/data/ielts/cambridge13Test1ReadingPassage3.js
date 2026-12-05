@@ -96,10 +96,10 @@ export const cambridge13Test1ReadingPassage3 = {
       ]
     },
     {
-      "groupType": "matching_features",
+      "groupType": "sentence_completion_endings",
       "instructions": "Complete each sentence with the correct ending, A–G below.\nWrite the correct letter, A–G, in boxes 32–37 on your answer sheet.",
       "boxTitle": "List of Ideas",
-      "options": [
+      "boxOptions": [
         "A generating work that was virtually indistinguishable from that of humans.",
         "B knowing whether it was the work of humans or software.",
         "C producing work entirely dependent on the imagination of its creator.",
