@@ -183,6 +183,15 @@ describe("Cambridge IELTS 12 - Full 4-Test Fidelity & Dictation Integration", ()
     assert.equal(t4p3.paragraphs.map((p) => p.id).join(""), "ABCDEFG");
   });
 
+  test("Test 4 Reading Passage 1 keeps every word of the 1887 paragraph", () => {
+    const [t4p1] = cambridge12Test4.skills.reading.passages;
+    const text = t4p1.paragraphs.find((p) => p.text.startsWith("From 1887 onwards")).text;
+    assert.match(text, /in Castleford, Yorkshire, England – more than three times quicker/);
+    assert.match(text, /it was not until the First World War, when Britain became cut off from essential glass suppliers, that glass became part of the scientific sector\./);
+    assert.match(text, /seen as a craft rather than a precise science\.$/);
+    assert.doesNotMatch(text, /First Britain| J /);
+  });
+
   test("Special inline multi-gap segments and flowchart stage headings are intact", () => {
     const t2p1Block = cambridge12Test2.skills.listening.parts[0].noteBlock;
     const numsT2P1 = collectListeningBlockNumbers({ noteBlock: t2p1Block });
