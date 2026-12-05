@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import {
   extractQuestionNumbersFromBlock,
   extractAllHandledQuestionNumbers,
-  getNoteLinePresentation
+  getNoteLinePresentation,
+  normalizeTableCellLines
 } from "../src/utils/ieltsListeningBlockUtils.js";
 
 describe("ieltsListeningBlockUtils - Unit Tests", () => {
@@ -184,6 +185,44 @@ describe("ieltsListeningBlockUtils - Unit Tests", () => {
       assert.equal(getNoteLinePresentation({ prefix: "Item: " }, false).padLeft, "18px");
       assert.equal(getNoteLinePresentation({ prefix: "Item: ", noBullet: true }, false).padLeft, "4px");
       assert.equal(getNoteLinePresentation({ prefix: "Item: " }, true).padLeft, "4px");
+    });
+  });
+
+  describe("normalizeTableCellLines & multi-line tableBlock extraction", () => {
+    it("returns empty array for null, undefined, or dash placeholder", () => {
+      assert.deepEqual(normalizeTableCellLines(null), []);
+      assert.deepEqual(normalizeTableCellLines(undefined), []);
+      assert.deepEqual(normalizeTableCellLines("-"), []);
+    });
+
+    it("normalizes arrays, { lines } descriptors, strings, and single objects uniformly", () => {
+      assert.deepEqual(normalizeTableCellLines("Static text"), ["Static text"]);
+      assert.deepEqual(normalizeTableCellLines({ prefix: "• ", number: 1 }), [{ prefix: "• ", number: 1 }]);
+      assert.deepEqual(
+        normalizeTableCellLines([{ text: "• line A" }, null, { prefix: "• ", number: 2 }]),
+        [{ text: "• line A" }, { prefix: "• ", number: 2 }]
+      );
+      assert.deepEqual(
+        normalizeTableCellLines({ lines: [{ text: "top" }, { number: 3 }] }),
+        [{ text: "top" }, { number: 3 }]
+      );
+    });
+
+    it("extracts all question numbers from multi-line table cells", () => {
+      const nums = extractQuestionNumbersFromBlock({
+        rows: [
+          [
+            { text: "Example" },
+            { prefix: "how to ", number: 1, suffix: "" },
+            [{ text: "• small classes" }, { prefix: "• also offers ", number: 2, suffix: "" }, { prefix: "• a ", number: 3, suffix: " discount" }]
+          ],
+          [
+            "Row 2",
+            { lines: [{ prefix: "info ", number: 4 }, { prefix: "more ", number: 5 }] }
+          ]
+        ]
+      });
+      assert.deepEqual(nums, [1, 2, 3, 4, 5]);
     });
   });
 });

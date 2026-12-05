@@ -35,8 +35,11 @@ export function extractQuestionNumbersFromBlock(block) {
     for (const r of block.rows) {
       const cells = Array.isArray(r) ? r : Array.isArray(r?.cols) ? r.cols : [];
       for (const cell of cells) {
-        if (cell && typeof cell === "object" && typeof cell.number === "number") {
-          nums.push(cell.number);
+        const subCells = Array.isArray(cell) ? cell : Array.isArray(cell?.lines) ? cell.lines : [cell];
+        for (const item of subCells) {
+          if (item && typeof item === "object" && typeof item.number === "number") {
+            nums.push(item.number);
+          }
         }
       }
     }
@@ -126,5 +129,24 @@ export function getNoteLinePresentation(line, hasNoBullets = false) {
         ? "4px"
         : "18px";
   return { isSubheadingInput, isSubDash, isContinuationIndent, cleanPrefix, padLeft };
+}
+
+/**
+ * Normalizes a tableBlock cell into a flat array of renderable line descriptors
+ * so single-entry cells and multi-bullet cells share one uniform rendering path.
+ * @param {string|object|Array|null|undefined} cell
+ * @returns {Array<object|string>}
+ */
+export function normalizeTableCellLines(cell) {
+  if (cell === null || cell === undefined || cell === "-") {
+    return [];
+  }
+  if (Array.isArray(cell)) {
+    return cell.filter((entry) => entry !== null && entry !== undefined);
+  }
+  if (typeof cell === "object" && Array.isArray(cell.lines)) {
+    return cell.lines.filter((entry) => entry !== null && entry !== undefined);
+  }
+  return [cell];
 }
 
