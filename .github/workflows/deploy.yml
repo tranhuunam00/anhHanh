@@ -47,8 +47,10 @@ jobs:
             
             echo "📂 Đang làm việc tại thư mục: $(pwd)"
             
-            # Kéo code mới nhất từ nhánh main
-            git pull origin main
+            # Đồng bộ code với nhánh main (fetch + reset để không bị chặn bởi file untracked trùng tên, VD: audio copy tay lên VPS)
+            # Lưu ý: không chạy git clean nên các file untracked khác (.env, data/...) vẫn được giữ nguyên
+            git fetch origin main
+            git reset --hard origin/main
             
             # Build lại image và cập nhật containers
             docker compose up -d --build
