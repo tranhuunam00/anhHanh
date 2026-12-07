@@ -1,19 +1,21 @@
 import React from "react";
-import { Code2, PhoneCall, Keyboard, HelpCircle, MessageSquareHeart } from "../Icons";
+import { Code2, PhoneCall, HelpCircle, MessageSquareHeart } from "../Icons";
+import { useLanguage } from "../../context/LanguageContext";
 import "./footer.css";
 
 export const Footer = React.memo(function Footer({ onOpenShortcuts, onOpenFeedback }) {
+  const { t } = useLanguage();
   const currentYear = new Date().getFullYear();
   return (
     <footer className="shotlang-footer">
       <div className="footer-invite-banner">
-        <span>Cần mở rộng tính năng riêng hoặc tìm &quot;cạ cứng&quot; học cùng? Cứ liên hệ tác giả nhé!</span>
+        <span>{t("footer.inviteBanner")}</span>
         <a
           href="https://zalo.me/0961766816"
           target="_blank"
           rel="noopener noreferrer"
           className="footer-invite-contact-link"
-          title="Nhắn Zalo hoặc gọi tác giả (Namth: 0961.766.816)"
+          title={t("footer.inviteTitle")}
         >
           <PhoneCall size={14} style={{ verticalAlign: 'middle', marginRight: 4 }} />
           <span>Zalo/Call: 0961.766.816</span>
@@ -42,7 +44,7 @@ export const Footer = React.memo(function Footer({ onOpenShortcuts, onOpenFeedba
             </span>
           </a>
           <p className="shotlang-footer-desc">
-            Smart YouTube Dictation & Multi-Language Mastery Platform
+            {t("footer.slogan")}
           </p>
         </div>
 
@@ -51,7 +53,7 @@ export const Footer = React.memo(function Footer({ onOpenShortcuts, onOpenFeedba
           <div className="footer-author-card">
             <div className="author-row">
               <Code2 className="footer-icon-dev" size={15} strokeWidth={2.2} />
-              <span className="author-title">Developed by</span>
+              <span className="author-title">{t("footer.developedBy")}</span>
               <span className="author-badge-name">Namth</span>
             </div>
             
@@ -70,10 +72,10 @@ export const Footer = React.memo(function Footer({ onOpenShortcuts, onOpenFeedba
                 type="button"
                 className="footer-action-btn"
                 onClick={onOpenShortcuts}
-                title="Hướng dẫn sử dụng & Phím tắt"
+                title={t("footer.guideTitle")}
               >
                 <HelpCircle size={14} strokeWidth={2} />
-                <span>Hướng dẫn</span>
+                <span>{t("footer.guide")}</span>
               </button>
             )}
 
@@ -82,16 +84,16 @@ export const Footer = React.memo(function Footer({ onOpenShortcuts, onOpenFeedba
                 type="button"
                 className="footer-action-btn"
                 onClick={onOpenFeedback}
-                title="Send Feedback"
+                title={t("footer.feedbackTitle")}
               >
                 <MessageSquareHeart size={14} strokeWidth={2} />
-                <span>Feedback</span>
+                <span>{t("footer.feedback")}</span>
               </button>
             )}
           </div>
 
           <div className="footer-copyright-text">
-            © {currentYear} ShotLang. All rights reserved.
+            {t("footer.copyright", { year: currentYear })}
           </div>
         </div>
       </div>

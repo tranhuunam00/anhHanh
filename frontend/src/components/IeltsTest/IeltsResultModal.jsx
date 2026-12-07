@@ -1,5 +1,6 @@
 import React from "react";
 import { CheckCircle, RotateCcw, X } from "../../constants/icons.js";
+import { useLanguage } from "../../context/LanguageContext.jsx";
 
 /**
  * Result & Score Modal for IELTS Test
@@ -18,16 +19,17 @@ export const IeltsResultModal = ({
   onRetakeTest,
   onGoToNextSkill
 }) => {
+  const { t } = useLanguage();
   if (!isOpen) return null;
 
   const percentage = Math.round((rawScore / totalQuestions) * 100);
 
   const getBandComment = (band) => {
-    if (band >= 8.5) return "Xuất sắc! Trình độ Chuyên gia (Expert User) thành thạo hoàn toàn.";
-    if (band >= 7.5) return "Rất tốt! Khả năng ngôn ngữ vững vàng, đáp ứng chuẩn đầu ra đại học quốc tế.";
-    if (band >= 6.5) return "Khá! Đạt chuẩn thông thạo hiệu quả, chỉ mắc một số lỗi nhỏ.";
-    if (band >= 5.5) return "Trung bình khá! Nắm được ý nghĩa tổng quát, cần luyện tập thêm từ vựng.";
-    return "Cần tiếp tục ôn tập và làm quen với cấu trúc bài thi IELTS.";
+    if (band >= 8.5) return t("ieltsTest.commentBand85");
+    if (band >= 7.5) return t("ieltsTest.commentBand75");
+    if (band >= 6.5) return t("ieltsTest.commentBand65");
+    if (band >= 5.5) return t("ieltsTest.commentBand55");
+    return t("ieltsTest.commentBandLow");
   };
 
   const getSkillLabel = (s) => {
@@ -43,9 +45,9 @@ export const IeltsResultModal = ({
       <div className="ielts-result-modal-dialog">
         <header className="ielts-modal-header">
           <h3 className="ielts-modal-title">
-            Kết Quả Bài Thi IELTS {getSkillLabel(skill)}
+            {t("ieltsTest.resultTitle", { skill: getSkillLabel(skill) })}
           </h3>
-          <button type="button" className="ielts-modal-close-btn" onClick={onClose} title="Đóng">
+          <button type="button" className="ielts-modal-close-btn" onClick={onClose} title={t("ieltsTest.closeTitle")}>
             <X className="w-4 h-4" />
           </button>
         </header>
@@ -61,15 +63,15 @@ export const IeltsResultModal = ({
           {/* Stats Grid */}
           <div className="ielts-result-stats-grid">
             <div className="ielts-stat-card">
-              <span className="ielts-stat-label">Số câu đúng</span>
+              <span className="ielts-stat-label">{t("ieltsTest.correctCountLabel")}</span>
               <strong className="ielts-stat-val text-success">{rawScore} / {totalQuestions}</strong>
             </div>
             <div className="ielts-stat-card">
-              <span className="ielts-stat-label">Tỷ lệ chính xác</span>
+              <span className="ielts-stat-label">{t("ieltsTest.accuracyLabel")}</span>
               <strong className="ielts-stat-val">{percentage}%</strong>
             </div>
             <div className="ielts-stat-card">
-              <span className="ielts-stat-label">Số câu sai/chưa làm</span>
+              <span className="ielts-stat-label">{t("ieltsTest.wrongCountLabel")}</span>
               <strong className="ielts-stat-val text-danger">{totalQuestions - rawScore}</strong>
             </div>
           </div>
@@ -81,7 +83,7 @@ export const IeltsResultModal = ({
             className="ielts-btn ielts-btn-outline"
             onClick={onRetakeTest}
           >
-            <RotateCcw className="w-4 h-4 mr-1.5 inline" /> Làm lại kỹ năng này
+            <RotateCcw className="w-4 h-4 mr-1.5 inline" /> {t("ieltsTest.retakeSkillBtn")}
           </button>
 
           <button
@@ -89,7 +91,7 @@ export const IeltsResultModal = ({
             className="ielts-btn ielts-btn-primary"
             onClick={onReviewAnswers}
           >
-            <CheckCircle className="w-4 h-4 mr-1.5 inline" /> Xem đáp án chi tiết
+            <CheckCircle className="w-4 h-4 mr-1.5 inline" /> {t("ieltsTest.reviewAnswersBtn")}
           </button>
 
           {nextSkill && onGoToNextSkill && (
@@ -98,7 +100,7 @@ export const IeltsResultModal = ({
               className="ielts-btn ielts-btn-success"
               onClick={onGoToNextSkill}
             >
-              Tiếp tục thi {getSkillLabel(nextSkill)} ➔
+              {t("ieltsTest.nextSkillBtn", { skill: getSkillLabel(nextSkill) })} ➔
             </button>
           )}
         </footer>

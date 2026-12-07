@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
-import { SlidersHorizontal, X, RefreshCw, Bell, Volume2, ShieldCheck, AlertCircle, PlayCircle } from "../Icons";
+import { SlidersHorizontal, X, RefreshCw, Bell, ShieldCheck, AlertCircle, PlayCircle, Globe } from "../Icons";
+import { useLanguage } from "../../context/LanguageContext";
 import {
   getReminderSettings,
   saveReminderSettings,
@@ -9,6 +10,7 @@ import {
 } from "../../utils/dailyReminderManager";
 
 export const SettingsModal = ({ isOpen, onClose, settings, onUpdateSetting, onResetSettings }) => {
+  const { language, setLanguage, options: uiLanguageOptions, t } = useLanguage();
   const [activeTab, setActiveTab] = useState("player"); // "player" | "reminder"
   const [reminderConfig, setReminderConfig] = useState(getReminderSettings);
   const [permStatus, setPermStatus] = useState(getNotificationPermissionStatus);
@@ -47,7 +49,7 @@ export const SettingsModal = ({ isOpen, onClose, settings, onUpdateSetting, onRe
         <div className="modal-header">
           <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
             <SlidersHorizontal size={20} strokeWidth={2} />
-            <h3 className="modal-title" style={{ margin: 0 }}>Cài đặt hệ thống</h3>
+            <h3 className="modal-title" style={{ margin: 0 }}>{t("settings.title")}</h3>
           </div>
           <button className="btn btn-secondary btn-icon" onClick={onClose}>
             <X size={18} strokeWidth={2} />
@@ -79,7 +81,7 @@ export const SettingsModal = ({ isOpen, onClose, settings, onUpdateSetting, onRe
             onClick={() => setActiveTab("player")}
           >
             <SlidersHorizontal size={15} />
-            <span>Luyện nghe & Phím tắt</span>
+            <span>{t("settings.tabPlayer")}</span>
           </button>
           <button
             style={{
@@ -98,7 +100,7 @@ export const SettingsModal = ({ isOpen, onClose, settings, onUpdateSetting, onRe
             onClick={() => setActiveTab("reminder")}
           >
             <Bell size={15} />
-            <span>Nhắc nhở học từ vựng (0đ)</span>
+            <span>{t("settings.tabReminder")}</span>
           </button>
         </div>
 
@@ -108,7 +110,31 @@ export const SettingsModal = ({ isOpen, onClose, settings, onUpdateSetting, onRe
               <table className="settings-table">
                 <tbody>
                   <tr>
-                    <td className="settings-label">Phím tua lại câu (Replay)</td>
+                    <td className="settings-label">
+                      <strong style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                        <Globe size={14} style={{ color: "var(--primary)" }} />
+                        <span>{t("languageSelector.label")}</span>
+                      </strong>
+                      <div style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>{t("languageSelector.description")}</div>
+                    </td>
+                    <td>
+                      <select
+                        className="settings-select"
+                        aria-label={t("languageSelector.label")}
+                        value={language}
+                        onChange={(e) => setLanguage(e.target.value)}
+                      >
+                        {uiLanguageOptions.map((opt) => (
+                          <option key={opt.code} value={opt.code}>
+                            {opt.label}
+                          </option>
+                        ))}
+                      </select>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td className="settings-label">{t("settings.replayKeyLabel")}</td>
                     <td>
                       <select
                         className="settings-select"
@@ -124,14 +150,14 @@ export const SettingsModal = ({ isOpen, onClose, settings, onUpdateSetting, onRe
                   </tr>
 
                   <tr>
-                    <td className="settings-label">Phím tạm dừng / phát (Play/Pause)</td>
+                    <td className="settings-label">{t("settings.playPauseKeyLabel")}</td>
                     <td>
                       <select
                         className="settings-select"
                         value={settings.playPauseKey}
                         onChange={(e) => onUpdateSetting("playPauseKey", e.target.value)}
                       >
-                        <option value="Backquote">` (dấu huyền)</option>
+                        <option value="Backquote">{t("settings.playPauseBackquote")}</option>
                         <option value="Escape">Escape</option>
                         <option value="Space">Alt + Space</option>
                       </select>
@@ -140,8 +166,8 @@ export const SettingsModal = ({ isOpen, onClose, settings, onUpdateSetting, onRe
 
                   <tr>
                     <td className="settings-label">
-                      <strong>Auto Replay (Tự lặp câu)</strong>
-                      <div style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>Tự động phát lại câu khi phát hết</div>
+                      <strong>{t("settings.autoReplayTitle")}</strong>
+                      <div style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>{t("settings.autoReplayDesc")}</div>
                     </td>
                     <td>
                       <select
@@ -149,16 +175,16 @@ export const SettingsModal = ({ isOpen, onClose, settings, onUpdateSetting, onRe
                         value={settings.autoReplay}
                         onChange={(e) => onUpdateSetting("autoReplay", e.target.value)}
                       >
-                        <option value="yes">Bật lặp câu (Yes)</option>
-                        <option value="no">Dừng ở cuối câu (No)</option>
+                        <option value="yes">{t("settings.autoReplayYes")}</option>
+                        <option value="no">{t("settings.autoReplayNo")}</option>
                       </select>
                     </td>
                   </tr>
 
                   <tr>
                     <td className="settings-label">
-                      <strong>Khoảng nghỉ giữa các lần lặp</strong>
-                      <div style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>Thời gian dừng trước khi tua lại</div>
+                      <strong>{t("settings.replayIntervalTitle")}</strong>
+                      <div style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>{t("settings.replayIntervalDesc")}</div>
                     </td>
                     <td>
                       <select
@@ -176,8 +202,8 @@ export const SettingsModal = ({ isOpen, onClose, settings, onUpdateSetting, onRe
 
                   <tr>
                     <td className="settings-label">
-                      <strong>Tự chuyển câu (Auto Advance)</strong>
-                      <div style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>Hành vi sau khi gõ đúng 100% và hiện kết quả</div>
+                      <strong>{t("settings.autoAdvanceTitle")}</strong>
+                      <div style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>{t("settings.autoAdvanceDesc")}</div>
                     </td>
                     <td>
                       <select
@@ -185,16 +211,16 @@ export const SettingsModal = ({ isOpen, onClose, settings, onUpdateSetting, onRe
                         value={settings.autoAdvance}
                         onChange={(e) => onUpdateSetting("autoAdvance", e.target.value)}
                       >
-                        <option value="no">Không (Mặc định) - Hiện kết quả & dịch, ấn Enter lần nữa để sang câu</option>
-                        <option value="yes">Có - Tự động nhảy sang câu tiếp theo</option>
+                        <option value="no">{t("settings.autoAdvanceNo")}</option>
+                        <option value="yes">{t("settings.autoAdvanceYes")}</option>
                       </select>
                     </td>
                   </tr>
 
                   <tr>
                     <td className="settings-label">
-                      <strong>Độ đệm audio (Audio Padding)</strong>
-                      <div style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>Độ đệm câu (chặn tràn sang câu trước/sau)</div>
+                      <strong>{t("settings.audioPaddingTitle")}</strong>
+                      <div style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>{t("settings.audioPaddingDesc")}</div>
                     </td>
                     <td>
                       <select
@@ -202,25 +228,25 @@ export const SettingsModal = ({ isOpen, onClose, settings, onUpdateSetting, onRe
                         value={settings.audioPadding}
                         onChange={(e) => onUpdateSetting("audioPadding", parseFloat(e.target.value))}
                       >
-                        <option value="0.0">0.0s (Cắt sát nút)</option>
+                        <option value="0.0">{t("settings.paddingTight")}</option>
                         <option value="0.05">0.05s</option>
-                        <option value="0.1">0.1s (Khuyên dùng - Chuẩn)</option>
+                        <option value="0.1">{t("settings.paddingRecommended")}</option>
                         <option value="0.15">0.15s</option>
-                        <option value="0.2">0.2s (Rộng)</option>
+                        <option value="0.2">{t("settings.paddingWide")}</option>
                       </select>
                     </td>
                   </tr>
 
                   <tr>
-                    <td className="settings-label">Kiểm tra nghiêm ngặt dấu câu</td>
+                    <td className="settings-label">{t("settings.strictPunctLabel")}</td>
                     <td>
                       <select
                         className="settings-select"
                         value={settings.strictPunctuation ? "yes" : "no"}
                         onChange={(e) => onUpdateSetting("strictPunctuation", e.target.value === "yes")}
                       >
-                        <option value="no">Không (bỏ qua dấu phẩy, chấm)</option>
-                        <option value="yes">Có (bắt buộc đúng từng dấu câu)</option>
+                        <option value="no">{t("settings.strictPunctNo")}</option>
+                        <option value="yes">{t("settings.strictPunctYes")}</option>
                       </select>
                     </td>
                   </tr>
@@ -234,12 +260,12 @@ export const SettingsModal = ({ isOpen, onClose, settings, onUpdateSetting, onRe
                   onClick={() => {
                     if (onResetSettings) {
                       onResetSettings();
-                      alert("Đã khôi phục tất cả cài đặt về mặc định chuẩn!");
+                      alert(t("settings.resetAlert"));
                     }
                   }}
                 >
                   <RefreshCw size={14} strokeWidth={2} />
-                  <span>Khôi phục mặc định</span>
+                  <span>{t("settings.resetBtn")}</span>
                 </button>
               </div>
             </>
@@ -259,17 +285,25 @@ export const SettingsModal = ({ isOpen, onClose, settings, onUpdateSetting, onRe
               }}>
                 <div style={{ fontWeight: 600, color: "var(--text-primary)", marginBottom: "4px", display: "flex", alignItems: "center", gap: "6px" }}>
                   <Bell size={16} style={{ color: "var(--primary)" }} />
-                  <span>Hệ thống nhắc nhở Web Background (Hoàn toàn miễn phí)</span>
+                  <span>{t("settings.reminderBannerTitle")}</span>
                 </div>
-                Chạy hoàn toàn trên trình duyệt bằng <strong>Web Notification & Service Worker</strong>. Tự động kiểm tra và nhắc nhở ôn luyện từ vựng mỗi ngày để giữ vững chuỗi Streak mà không tốn bất kỳ chi phí nào.
+                {language === "en" ? (
+                  <>
+                    Runs locally in your browser using <strong>Web Notification & Service Worker</strong> to check daily practice progress and help maintain your study streak at zero cost.
+                  </>
+                ) : (
+                  <>
+                    Chạy hoàn toàn trên trình duyệt bằng <strong>Web Notification & Service Worker</strong>. Tự động kiểm tra và nhắc nhở ôn luyện từ vựng mỗi ngày để giữ vững chuỗi Streak mà không tốn bất kỳ chi phí nào.
+                  </>
+                )}
               </div>
 
               <table className="settings-table">
                 <tbody>
                   <tr>
                     <td className="settings-label">
-                      <strong>Bật nhắc nhở hàng ngày</strong>
-                      <div style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>Nhắc luyện từ vựng nếu hôm nay chưa học</div>
+                      <strong>{t("settings.reminderEnableTitle")}</strong>
+                      <div style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>{t("settings.reminderEnableDesc")}</div>
                     </td>
                     <td>
                       <select
@@ -277,16 +311,16 @@ export const SettingsModal = ({ isOpen, onClose, settings, onUpdateSetting, onRe
                         value={reminderConfig.enabled ? "yes" : "no"}
                         onChange={(e) => handleUpdateReminder("enabled", e.target.value === "yes")}
                       >
-                        <option value="yes">Bật nhắc nhở (Khuyên dùng)</option>
-                        <option value="no">Tắt nhắc nhở</option>
+                        <option value="yes">{t("settings.reminderEnableYes")}</option>
+                        <option value="no">{t("settings.reminderEnableNo")}</option>
                       </select>
                     </td>
                   </tr>
 
                   <tr>
                     <td className="settings-label">
-                      <strong>Thời gian nhắc nhở mỗi ngày</strong>
-                      <div style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>Hẹn giờ thông báo (mặc định 20:00 tối)</div>
+                      <strong>{t("settings.reminderTimeTitle")}</strong>
+                      <div style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>{t("settings.reminderTimeDesc")}</div>
                     </td>
                     <td>
                       <input
@@ -301,8 +335,8 @@ export const SettingsModal = ({ isOpen, onClose, settings, onUpdateSetting, onRe
 
                   <tr>
                     <td className="settings-label">
-                      <strong>Âm thanh chuông báo (Chime)</strong>
-                      <div style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>Phát hợp âm nhẹ nhàng khi có thông báo</div>
+                      <strong>{t("settings.reminderSoundTitle")}</strong>
+                      <div style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>{t("settings.reminderSoundDesc")}</div>
                     </td>
                     <td>
                       <select
@@ -310,23 +344,23 @@ export const SettingsModal = ({ isOpen, onClose, settings, onUpdateSetting, onRe
                         value={reminderConfig.sound ? "yes" : "no"}
                         onChange={(e) => handleUpdateReminder("sound", e.target.value === "yes")}
                       >
-                        <option value="yes">Có âm thanh (Bật)</option>
-                        <option value="no">Không âm thanh (Yên lặng)</option>
+                        <option value="yes">{t("settings.reminderSoundYes")}</option>
+                        <option value="no">{t("settings.reminderSoundNo")}</option>
                       </select>
                     </td>
                   </tr>
 
                   <tr>
                     <td className="settings-label">
-                      <strong>Quyền thông báo trình duyệt</strong>
-                      <div style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>Trạng thái cấp phép của hệ điều hành / trình duyệt</div>
+                      <strong>{t("settings.reminderPermTitle")}</strong>
+                      <div style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>{t("settings.reminderPermDesc")}</div>
                     </td>
                     <td>
                       <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
                         {permStatus === "granted" && (
                           <div style={{ display: "flex", alignItems: "center", gap: "6px", color: "var(--success)", fontSize: "0.85rem", fontWeight: 600 }}>
                             <ShieldCheck size={16} />
-                            <span>Đã cấp quyền (Sẵn sàng)</span>
+                            <span>{t("settings.permGranted")}</span>
                           </div>
                         )}
                         {permStatus === "default" && (
@@ -336,13 +370,13 @@ export const SettingsModal = ({ isOpen, onClose, settings, onUpdateSetting, onRe
                             style={{ fontSize: "0.8rem", padding: "6px 12px" }}
                             onClick={handleRequestPermission}
                           >
-                            Cấp quyền thông báo
+                            {t("settings.permGrantBtn")}
                           </button>
                         )}
                         {permStatus === "denied" && (
                           <div style={{ display: "flex", alignItems: "center", gap: "6px", color: "#ef4444", fontSize: "0.8rem" }}>
                             <AlertCircle size={15} />
-                            <span>Bị chặn (Nhấp biểu tượng 🔒 ở URL để mở)</span>
+                            <span>{t("settings.permDenied")}</span>
                           </div>
                         )}
                       </div>
@@ -353,7 +387,7 @@ export const SettingsModal = ({ isOpen, onClose, settings, onUpdateSetting, onRe
 
               <div style={{ marginTop: "20px", paddingTop: "15px", borderTop: "1px solid var(--border-color)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <span style={{ fontSize: "0.8rem", color: "var(--text-muted)" }}>
-                  Mẹo: Click nút thử nghiệm để kiểm tra chuông & thông báo
+                  {t("settings.reminderTip")}
                 </span>
                 <button
                   type="button"
@@ -363,7 +397,7 @@ export const SettingsModal = ({ isOpen, onClose, settings, onUpdateSetting, onRe
                   disabled={testSent}
                 >
                   <PlayCircle size={15} />
-                  <span>{testSent ? "Đang gửi..." : "Thử nghiệm thông báo ngay"}</span>
+                  <span>{testSent ? t("settings.testNotifSending") : t("settings.testNotifBtn")}</span>
                 </button>
               </div>
             </div>

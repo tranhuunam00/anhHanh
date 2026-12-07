@@ -10,6 +10,7 @@ import {
   ArrowRight
 } from "../Icons";
 import { IeltsPresetsView } from "./IeltsPresetsView.jsx";
+import { useLanguage } from "../../context/LanguageContext";
 import {
   getIeltsSpotlightLessons,
   computeIeltsExpandState
@@ -28,6 +29,7 @@ export const IeltsSpotlightSection = React.memo(({
   onSelectPreset,
   onGoToIeltsExam
 }) => {
+  const { t } = useLanguage();
   const [isExpanded, setIsExpanded] = useState(false);
   const sectionRef = useRef(null);
 
@@ -98,21 +100,21 @@ export const IeltsSpotlightSection = React.memo(({
             type="button"
             className="ielts-btn-transcript"
             disabled={isLoading}
-            title="Nghe toàn bộ audio bài thi kèm transcript song ngữ"
+            title={t("ieltsPresets.listenFullTitle")}
             onClick={(e) => handleSelectMode(lesson, "transcript", e)}
           >
             <Headphones size={13} />
-            <span>Nghe cả bài</span>
+            <span>{t("ieltsPresets.listenFull")}</span>
           </button>
           <button
             type="button"
             className="ielts-btn-dictation"
             disabled={isLoading}
-            title="Luyện gõ chép chính tả từng câu từ audio chính thức"
+            title={t("ieltsPresets.dictationTitle")}
             onClick={(e) => handleSelectMode(lesson, "dictation", e)}
           >
             <Edit3 size={13} />
-            <span>Chép chính tả</span>
+            <span>{t("ieltsPresets.dictation")}</span>
           </button>
         </div>
       </div>
@@ -126,9 +128,9 @@ export const IeltsSpotlightSection = React.memo(({
         <div className="ielts-spotlight-title-row">
           <div className="ielts-spotlight-title">
             <BookOpen size={22} className="ielts-spotlight-icon" />
-            <span>Luyện đề thi IELTS Cambridge</span>
-            <span className="ielts-spotlight-badge">Cam 17 • 18 • 19 • 20 • 21</span>
-            <span className="ielts-spotlight-badge-sub">Đã tách 4 Task & Trọn bộ</span>
+            <span>{t("ieltsSpotlight.title")}</span>
+            <span className="ielts-spotlight-badge">Cam 12 – 21</span>
+            <span className="ielts-spotlight-badge-sub">{t("ieltsSpotlight.subBadge")}</span>
           </div>
 
           {onGoToIeltsExam && (
@@ -136,9 +138,9 @@ export const IeltsSpotlightSection = React.memo(({
               type="button"
               className="ielts-btn-goto-exam"
               onClick={onGoToIeltsExam}
-              title="Chuyển sang phòng thi thật IELTS Academic 4 kỹ năng"
+              title={t("ieltsSpotlight.goToExamTitle")}
             >
-              <span>Vào phòng thi IELTS (4 Kỹ năng)</span>
+              <span>{t("ieltsSpotlight.goToExamBtn")}</span>
               <ArrowRight size={13} />
             </button>
           )}
@@ -146,7 +148,11 @@ export const IeltsSpotlightSection = React.memo(({
 
         <p className="ielts-spotlight-subtitle">
           <Sparkles size={14} color="var(--primary)" style={{ verticalAlign: "middle", marginRight: 4 }} />
-          Kho đề luyện nghe chép chính tả IELTS chính thức với file âm thanh gốc chuẩn Cambridge University Press. Hỗ trợ 2 chế độ: <strong>Nghe cả bài</strong> (kèm transcript song ngữ) & <strong>Chép chính tả</strong> (gõ từng câu).
+          {t("ieltsSpotlight.subtitleLead")}
+          <strong>{t("ieltsSpotlight.modeFullStrong")}</strong>
+          {t("ieltsSpotlight.modeFullNote")}
+          <strong>{t("ieltsSpotlight.modeDictationStrong")}</strong>
+          {t("ieltsSpotlight.modeDictationNote")}
         </p>
       </div>
 
@@ -162,9 +168,9 @@ export const IeltsSpotlightSection = React.memo(({
               type="button"
               className="ielts-btn-expand-more"
               onClick={handleToggleExpand}
-              title="Mở rộng toàn bộ danh sách hơn 80 bài luyện thi Cambridge 17, 18, 19, 20 & 21"
+              title={t("ieltsSpotlight.expandTitle")}
             >
-              <span>Xem thêm toàn bộ đề thi IELTS (80+ bài luyện Cam 17–21)</span>
+              <span>{t("ieltsSpotlight.expandBtn")}</span>
               <ChevronDown size={16} />
             </button>
           </div>
@@ -182,9 +188,9 @@ export const IeltsSpotlightSection = React.memo(({
               type="button"
               className="ielts-btn-collapse"
               onClick={handleToggleExpand}
-              title="Thu gọn lại danh sách tiêu biểu"
+              title={t("ieltsSpotlight.collapseTitle")}
             >
-              <span>Thu gọn đề thi IELTS</span>
+              <span>{t("ieltsSpotlight.collapseBtn")}</span>
               <ChevronUp size={16} />
             </button>
           </div>

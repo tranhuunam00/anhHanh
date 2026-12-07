@@ -1,6 +1,7 @@
 import React from "react";
 import { CheckCircle, Clock, RotateCcw, Play, X, Check } from "../../constants/icons.js";
 import { formatCountdownTime } from "../../utils/ieltsExamTimer.js";
+import { useLanguage } from "../../context/LanguageContext.jsx";
 
 /**
  * IELTS Official Exam Start Confirmation Modal
@@ -18,6 +19,7 @@ export const IeltsStartConfirmModal = ({
   onResetExam,
   onClose
 }) => {
+  const { t } = useLanguage();
   if (!isOpen) return null;
 
   const isAlreadyStarted = Boolean(
@@ -30,10 +32,10 @@ export const IeltsStartConfirmModal = ({
   );
 
   const skillsSummary = [
-    { key: "listening", name: "Listening", time: "33 phút", detail: "4 Parts • 40 câu hỏi" },
-    { key: "reading", name: "Reading", time: "60 phút", detail: "3 Passages • 40 câu hỏi" },
-    { key: "writing", name: "Writing", time: "60 phút", detail: "Task 1 (150 từ) & Task 2 (250 từ)" },
-    { key: "speaking", name: "Speaking", time: "14 phút", detail: "Part 1, 2, 3 • Thu âm trực tiếp" }
+    { key: "listening", name: "Listening", time: t("ieltsTest.minutesUnit", { mins: 33 }), detail: t("ieltsTest.listeningDetail") },
+    { key: "reading", name: "Reading", time: t("ieltsTest.minutesUnit", { mins: 60 }), detail: t("ieltsTest.readingDetail") },
+    { key: "writing", name: "Writing", time: t("ieltsTest.minutesUnit", { mins: 60 }), detail: t("ieltsTest.writingDetail") },
+    { key: "speaking", name: "Speaking", time: t("ieltsTest.minutesUnit", { mins: 14 }), detail: t("ieltsTest.speakingDetail") }
   ];
 
   return (
@@ -42,17 +44,17 @@ export const IeltsStartConfirmModal = ({
       <div className="ielts-confirm-modal-dialog">
         <header className="ielts-modal-header">
           <div>
-            <span className="ielts-exam-mode-badge mr-2">Chuẩn phòng thi IDP / BC</span>
-            <h3 className="ielts-modal-title mt-1">Xác Nhận Bắt Đầu Làm Bài Thi Thật</h3>
+            <span className="ielts-exam-mode-badge mr-2">{t("ieltsTest.confirmBadge")}</span>
+            <h3 className="ielts-modal-title mt-1">{t("ieltsTest.confirmTitle")}</h3>
           </div>
-          <button type="button" className="ielts-modal-close-btn" onClick={onClose} title="Đóng">
+          <button type="button" className="ielts-modal-close-btn" onClick={onClose} title={t("ieltsTest.closeTitle")}>
             <X className="w-4 h-4" />
           </button>
         </header>
 
         <div className="ielts-confirm-modal-body">
           <div className="ielts-confirm-test-banner">
-            <span className="ielts-banner-label">Đề thi đã chọn:</span>
+            <span className="ielts-banner-label">{t("ieltsTest.selectedTest")}</span>
             <h4 className="ielts-banner-name">{testTitle}</h4>
           </div>
 
@@ -78,15 +80,15 @@ export const IeltsStartConfirmModal = ({
                     {isDone ? (
                       <span className="ielts-tag-done">
                         <Check className="w-3 h-3 inline mr-1" />
-                        Đã nộp bài
+                        {t("ieltsTest.statusDone")}
                       </span>
                     ) : isInProgress ? (
                       <span className="ielts-tag-running">
                         <Clock className="w-3 h-3 inline mr-1" />
-                        Còn {formatCountdownTime(rem)}
+                        {t("ieltsTest.statusRemaining", { time: formatCountdownTime(rem) })}
                       </span>
                     ) : (
-                      <span className="ielts-tag-ready">Sẵn sàng</span>
+                      <span className="ielts-tag-ready">{t("ieltsTest.statusReady")}</span>
                     )}
                   </div>
                 </div>
@@ -96,11 +98,11 @@ export const IeltsStartConfirmModal = ({
 
           {/* Exam Rules Alert Box */}
           <div className="ielts-confirm-rules-box">
-            <h6>Quy chế làm bài chuẩn quốc tế:</h6>
+            <h6>{t("ieltsTest.rulesHeading")}</h6>
             <ul>
-              <li><strong>Tự động đếm ngược</strong>: Hệ thống tính giờ chuẩn theo từng kỹ năng ngay khi bắt đầu.</li>
-              <li><strong>Tự động thu bài khi hết giờ</strong>: Hệ thống lập tức chấm điểm và hiển thị kết quả.</li>
-              <li><strong>Không được quay lại làm lại kỹ năng đã kết thúc</strong>: Sau khi nộp bài hoặc hết thời gian, kỹ năng đó sẽ bị khóa theo đúng quy chế thi thật.</li>
+              <li><strong>{t("ieltsTest.rule1Title")}</strong>{t("ieltsTest.rule1Desc")}</li>
+              <li><strong>{t("ieltsTest.rule2Title")}</strong>{t("ieltsTest.rule2Desc")}</li>
+              <li><strong>{t("ieltsTest.rule3Title")}</strong>{t("ieltsTest.rule3Desc")}</li>
             </ul>
           </div>
         </div>
@@ -112,16 +114,16 @@ export const IeltsStartConfirmModal = ({
                 type="button"
                 className="ielts-btn ielts-btn-outline"
                 onClick={onResetExam}
-                title="Xóa toàn bộ câu trả lời và làm lại từ đầu"
+                title={t("ieltsTest.resetExamTitle")}
               >
-                <RotateCcw className="w-4 h-4 mr-1.5 inline" /> Làm lại từ đầu (Reset)
+                <RotateCcw className="w-4 h-4 mr-1.5 inline" /> {t("ieltsTest.resetExamBtn")}
               </button>
               <button
                 type="button"
                 className="ielts-btn ielts-btn-primary"
                 onClick={onResumeExam}
               >
-                <Play className="w-4 h-4 mr-1.5 inline fill-current" /> Tiếp tục làm bài thi
+                <Play className="w-4 h-4 mr-1.5 inline fill-current" /> {t("ieltsTest.resumeExamBtn")}
               </button>
             </>
           ) : (
@@ -130,7 +132,7 @@ export const IeltsStartConfirmModal = ({
               className="ielts-btn ielts-btn-primary w-full"
               onClick={onStartExam}
             >
-              <CheckCircle className="w-4 h-4 mr-1.5 inline" /> Xác nhận & Bắt đầu làm bài thi ngay
+              <CheckCircle className="w-4 h-4 mr-1.5 inline" /> {t("ieltsTest.startExamBtn")}
             </button>
           )}
         </footer>

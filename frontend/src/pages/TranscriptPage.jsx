@@ -1,12 +1,13 @@
 import React, { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import { Headphones, ChevronsDown, Play, Pause, ArrowRight, Sparkles, Search } from "../components/Icons";
 import { HighlightedVocabSentence } from "../components/Vocab/HighlightedVocabSentence";
+import { useLanguage } from "../context/LanguageContext";
 
 const BATCH_SIZE = 60;
 
 // Sub-component for individual transcript item (Memoized to prevent 2000+ re-renders every 300ms)
 const TranscriptItem = React.memo(
-  React.forwardRef(({ challenge, idx, isActive, formatTime, onGoToChallenge, onPlayFull, videoId }, ref) => {
+  React.forwardRef(({ challenge, idx, isActive, formatTime, onGoToChallenge, onPlayFull, videoId, practiceBtnLabel, practiceBtnTitle }, ref) => {
     return (
       <div
         ref={ref}
@@ -20,13 +21,13 @@ const TranscriptItem = React.memo(
           <button
             className="btn btn-secondary btn-with-icon"
             style={{ padding: "4px 10px", fontSize: "0.8rem" }}
-            title="Luyện chép câu này"
+            title={practiceBtnTitle}
             onClick={(e) => {
               e.stopPropagation();
               onGoToChallenge(idx + 1);
             }}
           >
-            <span>Luyện câu này</span>
+            <span>{practiceBtnLabel}</span>
             <ArrowRight size={13} />
           </button>
         </div>
@@ -46,6 +47,7 @@ const TranscriptItem = React.memo(
 );
 
 export const TranscriptPage = React.memo(({ lesson, playerController, onGoToChallenge, isActive = true }) => {
+  const { t } = useLanguage();
   const [isPlayingFull, setIsPlayingFull] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -247,7 +249,7 @@ export const TranscriptPage = React.memo(({ lesson, playerController, onGoToChal
   if (!lesson || !lesson.challenges) {
     return (
       <div className="card" style={{ padding: "40px", textAlign: "center", color: "var(--text-muted)" }}>
-        Vui lòng tải một bài học YouTube để xem toàn bộ bài nghe và bản dịch transcript song ngữ.
+        {t("transcript.emptyState")}
       </div>
     );
   }
@@ -264,7 +266,7 @@ export const TranscriptPage = React.memo(({ lesson, playerController, onGoToChal
             <div className="hero-title-text-group">
               <h3 className="hero-lesson-title" title={lesson.title}>{lesson.title}</h3>
               <div className="hero-lesson-subtitle">
-                Toàn bộ audio bài nghe ({totalChallengesCount} câu)
+                {t("transcript.subtitleCount", { count: totalChallengesCount })}
               </div>
             </div>
           </div>
@@ -273,10 +275,10 @@ export const TranscriptPage = React.memo(({ lesson, playerController, onGoToChal
             <button
               className={`btn ${isAutoScroll ? "btn-primary" : "btn-secondary"} btn-with-icon btn-autoscroll`}
               onClick={() => setIsAutoScroll(!isAutoScroll)}
-              title="Bật/Tắt tự động cuộn danh sách câu theo thời gian audio"
+              title={t("transcript.autoScrollTitle")}
             >
               <ChevronsDown size={14} />
-              <span>{isAutoScroll ? "Tự cuộn: BẬT" : "Tự cuộn: TẮT"}</span>
+              <span>{isAutoScroll ? t("transcript.autoScrollOn") : t("transcript.autoScrollOff")}</span>
             </button>
           </div>
         </div>
@@ -285,7 +287,7 @@ export const TranscriptPage = React.memo(({ lesson, playerController, onGoToChal
           <button
             className="full-audio-play-btn"
             onClick={toggleFullPlay}
-            title={isPlayingFull ? "Tạm dừng" : "Phát toàn bộ audio"}
+            title={isPlayingFull ? t("transcript.pauseTitle") : t("transcript.playFullTitle")}
           >
             {isPlayingFull ? (
               <Pause size={16} fill="currentColor" />
@@ -302,7 +304,7 @@ export const TranscriptPage = React.memo(({ lesson, playerController, onGoToChal
             value={currentTime}
             onInput={handleSeek}
             onChange={handleSeek}
-            title="Kéo để tua thời gian audio"
+            title={t("transcript.seekBarTitle")}
           />
           <span className="full-audio-time">
             {formatTime(currentTime)} / {formatTime(effectiveDuration)}
@@ -316,7 +318,7 @@ export const TranscriptPage = React.memo(({ lesson, playerController, onGoToChal
           <Search size={15} style={{ position: "absolute", left: "10px", top: "50%", transform: "translateY(-50%)", color: "var(--text-muted)" }} />
           <input
             type="text"
-            placeholder="Tìm kiếm từ hoặc cụm từ trong transcript..."
+            placeholder={t("transcript.searchPlaceholder")}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="dictation-input"
@@ -326,7 +328,7 @@ export const TranscriptPage = React.memo(({ lesson, playerController, onGoToChal
 
         <div className="vocab-save-hint-card" style={{ margin: 0, flexShrink: 0 }}>
           <Sparkles size={13} color="#6366f1" style={{ flexShrink: 0 }} />
-          <span>💡 Bôi đen từ bất kỳ để tra nghĩa & lưu</span>
+          <span>{t("transcript.lookupTip")}</span>
         </div>
       </div>
 
@@ -348,6 +350,8 @@ export const TranscriptPage = React.memo(({ lesson, playerController, onGoToChal
               onGoToChallenge={onGoToChallenge}
               onPlayFull={handlePlayFullTime}
               videoId={lesson?.video_id || ""}
+              practiceBtnLabel={t("transcript.practiceLineBtn")}
+              practiceBtnTitle={t("transcript.practiceLineTitle")}
             />
           );
         })}
@@ -363,7 +367,7 @@ export const TranscriptPage = React.memo(({ lesson, playerController, onGoToChal
               fontSize: "0.85rem",
             }}
           >
-            Đang tải thêm câu... ({displayedChallenges.length} / {totalChallengesCount})
+            {t("transcript.loadingMore", { shown: displayedChallenges.length, total: totalChallengesCount })}
           </div>
         )}
       </div>

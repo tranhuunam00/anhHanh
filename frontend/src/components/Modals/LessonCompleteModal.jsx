@@ -10,6 +10,7 @@ import {
   X,
   ArrowRight,
 } from "../Icons";
+import { useLanguage } from "../../context/LanguageContext";
 
 export const LessonCompleteModal = ({
   isOpen,
@@ -20,6 +21,7 @@ export const LessonCompleteModal = ({
   onViewTranscript,
   onOpenVocab,
 }) => {
+  const { t } = useLanguage();
   if (!isOpen || !lesson) return null;
 
   const totalChallenges = lesson.challenges?.length || lesson.total_challenges || 0;
@@ -50,7 +52,7 @@ export const LessonCompleteModal = ({
         >
           <button
             onClick={onClose}
-            aria-label="Đóng"
+            aria-label={t("lessonComplete.close")}
             style={{
               position: "absolute",
               top: "12px",
@@ -99,7 +101,7 @@ export const LessonCompleteModal = ({
               color: "#ffffff",
             }}
           >
-            Chúc mừng bạn đã hoàn thành bài học!
+            {t("lessonComplete.title")}
           </h2>
           <p
             style={{
@@ -115,7 +117,7 @@ export const LessonCompleteModal = ({
             }}
             title={lesson.title || ""}
           >
-            {lesson.title || "Bài luyện nghe Dictation"}
+            {lesson.title || t("lessonComplete.fallbackTitle")}
           </p>
         </div>
 
@@ -144,7 +146,7 @@ export const LessonCompleteModal = ({
               <div style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--text-primary, #0f172a)" }}>
                 {totalChallenges} / {totalChallenges}
               </div>
-              <div style={{ fontSize: "0.75rem", color: "var(--text-muted, #64748b)" }}>Câu hoàn thành</div>
+              <div style={{ fontSize: "0.75rem", color: "var(--text-muted, #64748b)" }}>{t("lessonComplete.completedLabel")}</div>
             </div>
 
             {/* Stat 2: Streak */}
@@ -160,9 +162,9 @@ export const LessonCompleteModal = ({
                 <Flame size={20} strokeWidth={2.5} />
               </div>
               <div style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--text-primary, #0f172a)" }}>
-                {currentStreak} ngày
+                {t("lessonComplete.streakDays", { count: currentStreak })}
               </div>
-              <div style={{ fontSize: "0.75rem", color: "var(--text-muted, #64748b)" }}>Chuỗi học tập</div>
+              <div style={{ fontSize: "0.75rem", color: "var(--text-muted, #64748b)" }}>{t("lessonComplete.streakLabel")}</div>
             </div>
 
             {/* Stat 3: Rate */}
@@ -180,7 +182,7 @@ export const LessonCompleteModal = ({
               <div style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--text-primary, #0f172a)" }}>
                 100%
               </div>
-              <div style={{ fontSize: "0.75rem", color: "var(--text-muted, #64748b)" }}>Tiến độ bài học</div>
+              <div style={{ fontSize: "0.75rem", color: "var(--text-muted, #64748b)" }}>{t("lessonComplete.progressLabel")}</div>
             </div>
           </div>
 
@@ -204,7 +206,7 @@ export const LessonCompleteModal = ({
               }}
             >
               <FileText size={17} strokeWidth={2.2} />
-              <span>Đọc toàn bộ bài nghe (Transcript & Dịch)</span>
+              <span>{t("lessonComplete.viewTranscript")}</span>
               <ArrowRight size={15} />
             </button>
 
@@ -223,7 +225,7 @@ export const LessonCompleteModal = ({
               }}
             >
               <BookOpen size={17} strokeWidth={2.2} color="#6366f1" />
-              <span>Ôn từ vựng trong Sổ tay từ mới</span>
+              <span>{t("lessonComplete.reviewVocab")}</span>
             </button>
 
             <div style={{ display: "flex", gap: "10px", marginTop: "4px" }}>
@@ -244,7 +246,7 @@ export const LessonCompleteModal = ({
                 }}
               >
                 <RotateCcw size={15} strokeWidth={2} />
-                <span>Luyện lại từ câu 1</span>
+                <span>{t("lessonComplete.restart")}</span>
               </button>
 
               <button
@@ -256,7 +258,7 @@ export const LessonCompleteModal = ({
                 }}
                 onClick={onClose}
               >
-                Đóng
+                {t("lessonComplete.close")}
               </button>
             </div>
           </div>

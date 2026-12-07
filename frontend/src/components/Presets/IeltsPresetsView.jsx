@@ -34,6 +34,7 @@ import {
   Check,
   Zap
 } from "../Icons";
+import { useLanguage } from "../../context/LanguageContext";
 
 const CAMBRIDGE_BOOKS = [
   { id: "cam12", title: "Cambridge IELTS 12", split: CAMBRIDGE_12_LESSONS, full: CAMBRIDGE_12_FULL_LESSONS },
@@ -62,6 +63,7 @@ export const IeltsPresetsView = React.memo(({
   isLoading = false,
   activeUrl = ""
 }) => {
+  const { t } = useLanguage();
   const [selectedTask, setSelectedTask] = useState("all");
 
   const activeTaskTab = useMemo(() => {
@@ -134,21 +136,21 @@ export const IeltsPresetsView = React.memo(({
             type="button"
             className="ielts-btn-transcript"
             disabled={isLoading}
-            title="Nghe toàn bộ audio bài thi kèm transcript song ngữ"
+            title={t("ieltsPresets.listenFullTitle")}
             onClick={(e) => handleSelectMode(lesson, "transcript", e)}
           >
             <Headphones size={13} />
-            <span>Nghe cả bài</span>
+            <span>{t("ieltsPresets.listenFull")}</span>
           </button>
           <button
             type="button"
             className="ielts-btn-dictation"
             disabled={isLoading}
-            title="Luyện gõ chép chính tả từng câu từ audio chính thức"
+            title={t("ieltsPresets.dictationTitle")}
             onClick={(e) => handleSelectMode(lesson, "dictation", e)}
           >
             <Edit3 size={13} />
-            <span>Chép chính tả</span>
+            <span>{t("ieltsPresets.dictation")}</span>
           </button>
         </div>
       </div>
@@ -162,16 +164,16 @@ export const IeltsPresetsView = React.memo(({
         <div className="ielts-presets-info-text">
           <Sparkles size={16} color="var(--primary)" />
           <span>
-            Luyện thi <strong>IELTS Cambridge</strong> theo từng Task 1–4 hoặc trọn bộ đề thi thực chiến (100% audio gốc).
+            {t("ieltsPresets.headerLead")}<strong>{t("ieltsPresets.headerStrong")}</strong>{t("ieltsPresets.headerTail")}
           </span>
         </div>
         <div className="ielts-presets-modes-badge">
-          <span>2 Chế độ:</span>
+          <span>{t("ieltsPresets.twoModes")}</span>
           <span className="ielts-mode-tag">
-            <Headphones size={12} /> Nghe cả bài
+            <Headphones size={12} /> {t("ieltsPresets.listenFull")}
           </span>
           <span className="ielts-mode-tag">
-            <Edit3 size={12} /> Chép chính tả
+            <Edit3 size={12} /> {t("ieltsPresets.dictation")}
           </span>
         </div>
       </div>
@@ -214,11 +216,11 @@ export const IeltsPresetsView = React.memo(({
                   <span>{book.title}</span>
                   <span className="ielts-book-badge split">
                     <Check size={12} style={{ verticalAlign: "middle", marginRight: 3 }} />
-                    Đã tách riêng 4 Task
+                    {t("ieltsPresets.splitBadge")}
                   </span>
                 </div>
                 <span className="text-xs text-muted">
-                  {book.splitItems.length} bài luyện tập
+                  {t("ieltsPresets.splitCount", { count: book.splitItems.length })}
                 </span>
               </div>
 
@@ -237,11 +239,11 @@ export const IeltsPresetsView = React.memo(({
                   <span>{book.title}</span>
                   <span className="ielts-book-badge merged">
                     <Zap size={12} style={{ verticalAlign: "middle", marginRight: 3 }} />
-                    Gộp 4 phần trong 1 test (Full 30 phút)
+                    {t("ieltsPresets.mergedBadge")}
                   </span>
                 </div>
                 <span className="text-xs text-muted">
-                  {book.fullItems.length} bài thi trọn bộ
+                  {t("ieltsPresets.mergedCount", { count: book.fullItems.length })}
                 </span>
               </div>
 

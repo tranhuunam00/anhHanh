@@ -12,6 +12,7 @@ import {
   Layers,
 } from "../Icons";
 import { exportVocabToCSV, exportVocabToAnki } from "../../utils/vocabExporter";
+import { useLanguage } from "../../context/LanguageContext";
 
 /**
  * Top toolbar for Vocabulary Notebook: Title, Search, Filter pills, and Action buttons
@@ -31,6 +32,7 @@ export const VocabToolbar = ({
   items = [],
   showToast,
 }) => {
+  const { t } = useLanguage();
   const [isExportMenuOpen, setIsExportMenuOpen] = useState(false);
   const exportMenuRef = useRef(null);
 
@@ -52,10 +54,10 @@ export const VocabToolbar = ({
       <div className="vocab-title-wrap">
         <BookOpen size={22} color="var(--primary, #6366f1)" />
         <h2 style={{ margin: 0, fontSize: "1.35rem", fontWeight: 800, color: "var(--text-primary, #0f172a)" }}>
-          Sổ Tay Từ Vựng Thông Minh
+          {t("vocab.title")}
         </h2>
         <span style={{ fontSize: "0.85rem", color: "var(--text-muted, #64748b)" }}>
-          ({total} từ đã lưu)
+          {t("vocab.savedCount", { count: total })}
         </span>
       </div>
 
@@ -65,7 +67,7 @@ export const VocabToolbar = ({
           <Search size={15} className="vocab-search-icon" />
           <input
             type="text"
-            placeholder="Tìm kiếm từ hoặc nghĩa..."
+            placeholder={t("vocab.searchPlaceholder")}
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             className="vocab-search-input"
@@ -75,10 +77,10 @@ export const VocabToolbar = ({
         {/* Filter Pills */}
         <div className="vocab-filter-group">
           {[
-            { key: "ALL", label: "Tất cả", color: null },
-            { key: "NEW", label: "Mới lưu", color: "#ef4444" },
-            { key: "LEARNING", label: "Đang học", color: "#f59e0b" },
-            { key: "MASTERED", label: "Đã thuộc", color: "#10b981" },
+            { key: "ALL", label: t("vocab.filterAll"), color: null },
+            { key: "NEW", label: t("vocab.filterNew"), color: "#ef4444" },
+            { key: "LEARNING", label: t("vocab.filterLearning"), color: "#f59e0b" },
+            { key: "MASTERED", label: t("vocab.filterMastered"), color: "#10b981" },
           ].map((f) => (
             <button
               key={f.key}
@@ -110,10 +112,10 @@ export const VocabToolbar = ({
               type="button"
               className="btn btn-secondary btn-with-icon vocab-action-btn vocab-guide-btn"
               onClick={onOpenGuide}
-              title="Xem hướng dẫn cách lưu từ & phím tắt"
+              title={t("vocab.guideTitle")}
             >
               <HelpCircle size={14} color="var(--primary, #6366f1)" />
-              <span>Hướng dẫn</span>
+              <span>{t("vocab.guideBtn")}</span>
             </button>
           )}
 
@@ -122,10 +124,10 @@ export const VocabToolbar = ({
             type="button"
             className="btn btn-primary btn-with-icon vocab-action-btn vocab-add-btn"
             onClick={onOpenAdd}
-            title="Thêm từ mới thủ công vào Sổ tay"
+            title={t("vocab.addTitle")}
           >
             <Plus size={14} strokeWidth={2.5} />
-            <span>Thêm từ mới</span>
+            <span>{t("vocab.addBtn")}</span>
           </button>
 
           {/* Batch / Bulk Text Import from Excel/TSV Button */}
@@ -134,10 +136,10 @@ export const VocabToolbar = ({
               type="button"
               className="btn btn-primary btn-with-icon vocab-action-btn vocab-batch-import-btn"
               onClick={onOpenBatchImport}
-              title="Nhập hàng loạt từ vựng dạng bảng (Excel / Google Sheets / TSV)"
+              title={t("vocab.batchTitle")}
             >
               <FileSpreadsheet size={14} />
-              <span>Import từ vựng</span>
+              <span>{t("vocab.batchBtn")}</span>
             </button>
           )}
 
@@ -146,10 +148,10 @@ export const VocabToolbar = ({
             type="button"
             className="btn btn-primary btn-with-icon vocab-action-btn vocab-ai-import-btn"
             onClick={onOpenAIImport}
-            title="AI Tự động trích xuất & chèn từ vựng từ tệp PDF/Word hoặc văn bản"
+            title={t("vocab.aiImportTitle")}
           >
             <Sparkles size={14} />
-            <span>AI Tách & Import</span>
+            <span>{t("vocab.aiImportBtn")}</span>
           </button>
 
           {/* Practice Vocabulary Button */}
@@ -157,10 +159,10 @@ export const VocabToolbar = ({
             type="button"
             className="btn btn-primary btn-with-icon vocab-action-btn vocab-practice-btn"
             onClick={onOpenPractice}
-            title="Luyện tập từ vựng chuẩn Dạng 1: Từ vựng ➔ Nghĩa tiếng Việt"
+            title={t("vocab.practiceTitle")}
           >
             <Zap size={14} fill="currentColor" />
-            <span>Luyện tập từ vựng</span>
+            <span>{t("vocab.practiceBtn")}</span>
           </button>
 
           {/* Theme Vocab Explorer Button */}
@@ -168,10 +170,10 @@ export const VocabToolbar = ({
             type="button"
             className="btn btn-primary btn-with-icon vocab-action-btn vocab-theme-btn"
             onClick={onOpenThemeExplorer}
-            title="Khám phá và thêm từ vựng theo 30 chủ đề (Tiếng Anh & Tiếng Pháp)"
+            title={t("vocab.themeTitle")}
           >
             <Layers size={14} />
-            <span>Từ vựng theo chủ đề</span>
+            <span>{t("vocab.themeBtn")}</span>
           </button>
 
           {/* Export Dropdown Menu */}
@@ -180,10 +182,10 @@ export const VocabToolbar = ({
               type="button"
               className="btn btn-secondary btn-with-icon vocab-action-btn vocab-export-btn"
               onClick={() => setIsExportMenuOpen(!isExportMenuOpen)}
-              title="Xuất file từ vựng"
+              title={t("vocab.exportTitle")}
             >
               <Download size={14} />
-              <span>Xuất từ vựng</span>
+              <span>{t("vocab.exportBtn")}</span>
               <ChevronDown size={13} />
             </button>
 
@@ -195,14 +197,14 @@ export const VocabToolbar = ({
                   onClick={() => {
                     setIsExportMenuOpen(false);
                     const ok = exportVocabToCSV(items);
-                    if (ok && showToast) showToast("Đã tải xuống file Excel/CSV thành công!", "success");
-                    else if (showToast) showToast("Chưa có từ vựng nào để xuất", "warning");
+                    if (ok && showToast) showToast(t("vocab.exportCsvOk"), "success");
+                    else if (showToast) showToast(t("vocab.exportEmpty"), "warning");
                   }}
                 >
                   <FileSpreadsheet size={16} color="#10b981" />
                   <div>
-                    <div>Xuất file Excel / CSV</div>
-                    <small style={{ color: "var(--text-muted, #64748b)", fontSize: "0.72rem" }}>UTF-8 hiển thị tiếng Việt chuẩn</small>
+                    <div>{t("vocab.exportCsvTitle")}</div>
+                    <small style={{ color: "var(--text-muted, #64748b)", fontSize: "0.72rem" }}>{t("vocab.exportCsvSub")}</small>
                   </div>
                 </button>
 
@@ -212,14 +214,14 @@ export const VocabToolbar = ({
                   onClick={() => {
                     setIsExportMenuOpen(false);
                     const ok = exportVocabToAnki(items);
-                    if (ok && showToast) showToast("Đã tải xuống file Anki Deck thành công!", "success");
-                    else if (showToast) showToast("Chưa có từ vựng nào để xuất", "warning");
+                    if (ok && showToast) showToast(t("vocab.exportAnkiOk"), "success");
+                    else if (showToast) showToast(t("vocab.exportEmpty"), "warning");
                   }}
                 >
                   <Layers size={16} color="#6366f1" />
                   <div>
-                    <div>Xuất Anki Deck (.txt)</div>
-                    <small style={{ color: "var(--text-muted, #64748b)", fontSize: "0.72rem" }}>Nhập 1 chạm vào Anki Flashcards</small>
+                    <div>{t("vocab.exportAnkiTitle")}</div>
+                    <small style={{ color: "var(--text-muted, #64748b)", fontSize: "0.72rem" }}>{t("vocab.exportAnkiSub")}</small>
                   </div>
                 </button>
               </div>

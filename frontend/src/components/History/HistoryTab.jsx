@@ -1,10 +1,12 @@
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { useAuth } from "../../context/AuthContext";
+import { useLanguage } from "../../context/LanguageContext";
 import { fetchLessonHistory, deleteLessonHistory } from "../../services/authVocabService";
 import { Clock, History, BookOpen, Trash2, Play, RotateCcw, CheckCircle2 } from "../Icons";
 
 export const HistoryTab = ({ onSelectLesson, onOpenAuth, isActive = false }) => {
   const { token, isAuthenticated, showToast } = useAuth();
+  const { language, t } = useLanguage();
   const [historyList, setHistoryList] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [filter, setFilter] = useState("all"); // 'all' | 'in_progress' | 'completed'
@@ -39,15 +41,15 @@ export const HistoryTab = ({ onSelectLesson, onOpenAuth, isActive = false }) => 
   const handleDelete = async (id, videoId, title, sourceLang, targetLang, e) => {
     e.stopPropagation();
     const langLabel = `${(sourceLang || "en").toUpperCase()} ➔ ${(targetLang || "vi").toUpperCase()}`;
-    if (!window.confirm(`Bạn có chắc muốn xóa "${title || videoId}" (${langLabel}) khỏi lịch sử học tập?`)) {
+    if (!window.confirm(t("history.confirmDelete", { title: title || videoId, pair: langLabel }))) {
       return;
     }
     const success = await deleteLessonHistory(videoId, token, sourceLang, targetLang);
     if (success) {
       setHistoryList((prev) => prev.filter((item) => item.id !== id));
-      showToast("Đã xóa bài khỏi lịch sử học tập", "info");
+      showToast(t("history.deletedToast"), "info");
     } else {
-      showToast("Không thể xóa bài học này", "error");
+      showToast(t("history.deleteFailToast"), "error");
     }
   };
 
@@ -76,7 +78,7 @@ export const HistoryTab = ({ onSelectLesson, onOpenAuth, isActive = false }) => 
   }, [historyList]);
 
   const formatTime = (isoString) => {
-    if (!isoString) return "Chưa học";
+    if (!isoString) return t("history.notStarted");
     try {
       const d = new Date(isoString);
       const now = new Date();
@@ -85,11 +87,11 @@ export const HistoryTab = ({ onSelectLesson, onOpenAuth, isActive = false }) => 
       const diffHour = Math.floor(diffMin / 60);
       const diffDay = Math.floor(diffHour / 24);
 
-      if (diffMin < 2) return "Vừa xong";
-      if (diffMin < 60) return `${diffMin} phút trước`;
-      if (diffHour < 24) return `${diffHour} giờ trước`;
-      if (diffDay < 7) return `${diffDay} ngày trước`;
-      return d.toLocaleDateString("vi-VN");
+      if (diffMin < 2) return t("history.justNow");
+      if (diffMin < 60) return t("history.minsAgo", { count: diffMin });
+      if (diffHour < 24) return t("history.hoursAgo", { count: diffHour });
+      if (diffDay < 7) return t("history.daysAgo", { count: diffDay });
+      return d.toLocaleDateString(language === "en" ? "en-US" : "vi-VN");
     } catch {
       return isoString;
     }
@@ -102,17 +104,17 @@ export const HistoryTab = ({ onSelectLesson, onOpenAuth, isActive = false }) => 
           <Clock size={48} />
         </div>
         <h2 style={{ fontSize: "1.5rem", fontWeight: 700, marginBottom: "0.75rem", color: "var(--text-primary, #0f172a)" }}>
-          Lịch Sử Học Tập & Tiến Độ Từng Bài
+          {t("history.authTitle")}
         </h2>
         <p style={{ color: "var(--text-muted, #64748b)", fontSize: "1rem", maxWidth: "520px", margin: "0 auto 1.5rem", lineHeight: 1.6 }}>
-          Đăng nhập để hệ thống tự động lưu vị trí câu bạn đang làm dở, tỷ lệ hoàn thành và đồng bộ bài học trên mọi thiết bị.
+          {t("history.authDesc")}
         </p>
         <button
           className="btn btn-primary"
           style={{ padding: "10px 24px", fontSize: "1rem", borderRadius: "10px", fontWeight: 600 }}
           onClick={onOpenAuth}
         >
-          Đăng nhập ngay
+          {t("history.loginBtn")}
         </button>
       </div>
     );
@@ -125,10 +127,10 @@ export const HistoryTab = ({ onSelectLesson, onOpenAuth, isActive = false }) => 
         <div>
           <h2 style={{ fontSize: "1.5rem", fontWeight: 800, margin: 0, color: "var(--text-primary, #0f172a)", display: "flex", alignItems: "center", gap: "0.5rem" }}>
             <History size={24} style={{ color: "var(--primary, #6366f1)" }} />
-            <span>Lịch Sử Học Tập</span>
+            <span>{t("history.title")}</span>
           </h2>
           <p style={{ margin: "4px 0 0", fontSize: "0.875rem", color: "var(--text-muted, #64748b)" }}>
-            Theo dõi tiến độ, tỷ lệ hoàn thành và tiếp tục các bài nghe đang học dở.
+            {t("history.subtitle")}
           </p>
         </div>
 
@@ -139,21 +141,21 @@ export const HistoryTab = ({ onSelectLesson, onOpenAuth, isActive = false }) => 
             style={{ padding: "6px 14px", fontSize: "0.85rem", borderRadius: "7px", border: "none" }}
             onClick={() => setFilter("all")}
           >
-            Tất cả ({stats.total})
+            {t("history.filterAll", { count: stats.total })}
           </button>
           <button
             className={`btn ${filter === "in_progress" ? "btn-primary" : "btn-secondary"}`}
             style={{ padding: "6px 14px", fontSize: "0.85rem", borderRadius: "7px", border: "none" }}
             onClick={() => setFilter("in_progress")}
           >
-            Đang học ({stats.inProgress})
+            {t("history.filterInProgress", { count: stats.inProgress })}
           </button>
           <button
             className={`btn ${filter === "completed" ? "btn-primary" : "btn-secondary"}`}
             style={{ padding: "6px 14px", fontSize: "0.85rem", borderRadius: "7px", border: "none" }}
             onClick={() => setFilter("completed")}
           >
-            Hoàn thành ({stats.completed})
+            {t("history.filterCompleted", { count: stats.completed })}
           </button>
         </div>
       </div>
@@ -164,7 +166,7 @@ export const HistoryTab = ({ onSelectLesson, onOpenAuth, isActive = false }) => 
           <input
             type="text"
             className="vocab-search-input"
-            placeholder="Tìm kiếm bài học trong lịch sử..."
+            placeholder={t("history.searchPlaceholder")}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             style={{
@@ -183,7 +185,7 @@ export const HistoryTab = ({ onSelectLesson, onOpenAuth, isActive = false }) => 
       {/* Content list */}
       {isLoading ? (
         <div style={{ textAlign: "center", padding: "3rem", color: "var(--text-muted, #64748b)" }}>
-          Đang tải lịch sử học tập...
+          {t("history.loading")}
         </div>
       ) : filteredList.length === 0 ? (
         <div style={{ textAlign: "center", padding: "3.5rem 1rem", background: "var(--surface, #ffffff)", borderRadius: "16px", border: "1px dashed var(--border, #cbd5e1)" }}>
@@ -191,12 +193,12 @@ export const HistoryTab = ({ onSelectLesson, onOpenAuth, isActive = false }) => 
             <BookOpen size={36} />
           </div>
           <h3 style={{ fontSize: "1.15rem", fontWeight: 700, margin: "0 0 0.5rem", color: "var(--text-primary, #0f172a)" }}>
-            {historyList.length === 0 ? "Chưa có lịch sử học tập" : "Không tìm thấy bài học phù hợp"}
+            {historyList.length === 0 ? t("history.emptyTitle") : t("history.emptyNoMatchTitle")}
           </h3>
           <p style={{ fontSize: "0.9rem", color: "var(--text-muted, #64748b)", margin: 0 }}>
             {historyList.length === 0
-              ? "Hãy chọn một bài nghe từ trang chủ hoặc dán link YouTube để bắt đầu bài học đầu tiên!"
-              : "Thử tìm kiếm với từ khóa khác hoặc đổi bộ lọc."}
+              ? t("history.emptyDesc")
+              : t("history.emptyNoMatchDesc")}
           </p>
         </div>
       ) : (
@@ -272,10 +274,10 @@ export const HistoryTab = ({ onSelectLesson, onOpenAuth, isActive = false }) => 
                   >
                     {item.isCompleted ? (
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                        <CheckCircle2 size={12} /> Hoàn thành
+                        <CheckCircle2 size={12} /> {t("history.badgeCompleted")}
                       </span>
                     ) : (
-                      `Câu ${item.currentPosition}/${item.totalChallenges}`
+                      t("history.badgeProgress", { current: item.currentPosition, total: item.totalChallenges })
                     )}
                   </div>
                 </div>
@@ -302,7 +304,7 @@ export const HistoryTab = ({ onSelectLesson, onOpenAuth, isActive = false }) => 
                   {/* Progress Bar */}
                   <div style={{ marginTop: "auto" }}>
                     <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.8rem", color: "var(--text-muted, #64748b)", marginBottom: "4px" }}>
-                      <span>Tiến độ</span>
+                      <span>{t("history.progressLabel")}</span>
                       <strong style={{ color: item.isCompleted ? "#16a34a" : "var(--primary, #2563eb)" }}>
                         {percent}%
                       </strong>
@@ -329,7 +331,7 @@ export const HistoryTab = ({ onSelectLesson, onOpenAuth, isActive = false }) => 
                         <button
                           className="btn btn-secondary"
                           style={{ padding: "4px 8px", fontSize: "0.8rem", color: "#ef4444", border: "none", background: "transparent", display: "inline-flex", alignItems: "center" }}
-                          title="Xóa khỏi lịch sử"
+                          title={t("history.deleteBtnTitle")}
                           onClick={(e) => handleDelete(item.id, item.videoId, item.title, item.sourceLang, item.targetLang, e)}
                         >
                           <Trash2 size={15} />
@@ -342,7 +344,7 @@ export const HistoryTab = ({ onSelectLesson, onOpenAuth, isActive = false }) => 
                             onSelectLesson(item.videoId, item.currentPosition, item.sourceLang, item.targetLang);
                           }}
                         >
-                          {item.isCompleted ? "Học lại" : "Tiếp tục"}
+                          {item.isCompleted ? t("history.retryBtn") : t("history.continueBtn")}
                         </button>
                       </div>
                     </div>

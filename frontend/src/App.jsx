@@ -36,6 +36,7 @@ import { useTheme } from "./hooks/useTheme";
 import { useSettings } from "./hooks/useSettings";
 import { useShortcuts } from "./hooks/useShortcuts";
 import { useAuth } from "./context/AuthContext";
+import { useLanguage } from "./context/LanguageContext";
 
 import { fetchLesson, fetchVideoLanguages } from "./services/api";
 import {
@@ -56,6 +57,7 @@ export default function App() {
   const { theme, toggleTheme } = useTheme();
   const { settings, updateSetting, resetSettings } = useSettings();
   const { token, user, isAuthenticated, refreshStreak, showToast, streak } = useAuth();
+  const { t } = useLanguage();
 
   // Helper to map URL path to active tab
   const getTabFromPath = () => {
@@ -976,7 +978,7 @@ export default function App() {
               className={`split-divider ${isDraggingSplit ? "active" : ""}`}
               onMouseDown={handleSplitMouseDown}
               onDoubleClick={handleResetSplitRatio}
-              title="Kéo thả để điều chỉnh tỷ lệ 2 bên (Nhấp đúp để đặt lại 50/50)"
+              title={t("player.splitDividerTitle")}
             >
               <div className="split-divider-line">
                 <div className="split-divider-handle">

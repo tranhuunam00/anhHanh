@@ -1,5 +1,7 @@
 import React from "react";
 import { Headphones, GraduationCap, MapPin, Flame, LogIn, UserPlus } from "../Icons";
+import { useLanguage } from "../../context/LanguageContext";
+import { UiLanguageToggle } from "../Header/UiLanguageToggle";
 import "./authGate.css";
 
 /**
@@ -8,9 +10,15 @@ import "./authGate.css";
  * và khuyến khích người dùng đăng nhập/đăng ký qua Google hoặc Email.
  */
 export const AuthGateScreen = ({ onOpenLogin, onOpenRegister }) => {
+  const { t } = useLanguage();
+
   return (
     <div className="auth-gate-wrapper">
       <div className="auth-gate-card">
+        <div style={{ display: "flex", justifyContent: "flex-end" }}>
+          <UiLanguageToggle variant="segmented" />
+        </div>
+
         {/* Brand Icon Header */}
         <div className="auth-gate-header">
           <div className="auth-gate-logo-badge">
@@ -21,10 +29,10 @@ export const AuthGateScreen = ({ onOpenLogin, onOpenRegister }) => {
             />
           </div>
           <h1 className="auth-gate-title">
-            Chào mừng bạn đến với <span>ShotLang</span>
+            {t("authGate.welcomePrefix")}<span>ShotLang</span>
           </h1>
           <p className="auth-gate-subtitle">
-            Học thông minh qua chép chính tả video YouTube, thi thật IELTS 4 kỹ năng và kết nối bạn học quanh đây.
+            {t("authGate.subtitle")}
           </p>
         </div>
 
@@ -35,8 +43,8 @@ export const AuthGateScreen = ({ onOpenLogin, onOpenRegister }) => {
               <Headphones size={20} />
             </div>
             <div>
-              <strong>Luyện chép chính tả YouTube</strong>
-              <span>Tự động tách câu, lặp lại mượt mà, tra cứu từ vựng tức thì.</span>
+              <strong>{t("authGate.feat1Title")}</strong>
+              <span>{t("authGate.feat1Desc")}</span>
             </div>
           </div>
 
@@ -45,8 +53,8 @@ export const AuthGateScreen = ({ onOpenLogin, onOpenRegister }) => {
               <GraduationCap size={20} />
             </div>
             <div>
-              <strong>Đề thi thật IELTS Cam 17–21</strong>
-              <span>Đầy đủ 4 kỹ năng Listening, Reading, Writing AI, Speaking AI.</span>
+              <strong>{t("authGate.feat2Title")}</strong>
+              <span>{t("authGate.feat2Desc")}</span>
             </div>
           </div>
 
@@ -55,8 +63,8 @@ export const AuthGateScreen = ({ onOpenLogin, onOpenRegister }) => {
               <MapPin size={20} />
             </div>
             <div>
-              <strong>Tìm bạn học quanh đây</strong>
-              <span>Định vị GPS thực tế, tìm bạn bè cùng trình độ để học cùng.</span>
+              <strong>{t("authGate.feat3Title")}</strong>
+              <span>{t("authGate.feat3Desc")}</span>
             </div>
           </div>
 
@@ -65,8 +73,8 @@ export const AuthGateScreen = ({ onOpenLogin, onOpenRegister }) => {
               <Flame size={20} />
             </div>
             <div>
-              <strong>Bảo lưu tiến trình & Streak</strong>
-              <span>Ghi nhận chuỗi ngày học liên tục và ôn tập từ vựng ngắt quãng SRS.</span>
+              <strong>{t("authGate.feat4Title")}</strong>
+              <span>{t("authGate.feat4Desc")}</span>
             </div>
           </div>
         </div>
@@ -79,7 +87,7 @@ export const AuthGateScreen = ({ onOpenLogin, onOpenRegister }) => {
             onClick={onOpenLogin}
           >
             <LogIn size={18} />
-            <span>Đăng nhập ngay</span>
+            <span>{t("authGate.loginNow")}</span>
           </button>
 
           <button
@@ -88,12 +96,16 @@ export const AuthGateScreen = ({ onOpenLogin, onOpenRegister }) => {
             onClick={onOpenRegister}
           >
             <UserPlus size={18} />
-            <span>Tạo tài khoản mới</span>
+            <span>{t("authGate.createAccount")}</span>
           </button>
         </div>
 
         <div className="auth-gate-footer-note">
-          <span>Hỗ trợ đăng nhập nhanh bằng tài khoản <strong>Google</strong> (1 chạm)</span>
+          <span>
+            {t("authGate.googleNotePrefix")}
+            <strong>Google</strong>
+            {t("authGate.googleNoteSuffix")}
+          </span>
         </div>
       </div>
     </div>

@@ -2,6 +2,7 @@ import React, { useCallback } from "react";
 import { GraduationCap } from "../../constants/icons";
 import { Users, Radio } from "../Icons";
 import { getTabIdFromElement } from "../../utils/tabRouting";
+import { useLanguage } from "../../context/LanguageContext";
 
 /**
  * Main tab navigation bar. Hovering/focusing a tab preloads its code chunk
@@ -16,6 +17,7 @@ export function AppTabsNav({
   onOpenSettings,
   onPreloadTab,
 }) {
+  const { t } = useLanguage();
   const handlePreloadIntent = useCallback(
     (event) => {
       if (!onPreloadTab) return;
@@ -33,13 +35,13 @@ export function AppTabsNav({
           data-tab="tab-dictation"
           aria-current={activeTab === "tab-dictation" ? "page" : undefined}
           onClick={onSelectDictation}
-          title="Luyện chép chính tả (Dictation)"
+          title={t("nav.dictationTitle")}
         >
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
             <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
           </svg>
-          <span>Chép chính tả</span>
+          <span>{t("nav.dictation")}</span>
         </button>
 
         <button
@@ -47,13 +49,13 @@ export function AppTabsNav({
           data-tab="tab-transcript"
           aria-current={activeTab === "tab-transcript" ? "page" : undefined}
           onClick={() => onSelectTab("tab-transcript")}
-          title="Toàn bộ bài nghe & Transcript"
+          title={t("nav.transcriptTitle")}
         >
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
             <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
           </svg>
-          <span>Transcript</span>
+          <span>{t("nav.transcript")}</span>
         </button>
 
         <button
@@ -61,13 +63,13 @@ export function AppTabsNav({
           data-tab="tab-vocab"
           aria-current={activeTab === "tab-vocab" ? "page" : undefined}
           onClick={() => onSelectTab("tab-vocab")}
-          title="Sổ tay từ vựng cá nhân"
+          title={t("nav.vocabTitle")}
         >
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
             <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
           </svg>
-          <span>Sổ từ vựng</span>
+          <span>{t("nav.vocab")}</span>
         </button>
 
         <button
@@ -76,7 +78,7 @@ export function AppTabsNav({
           aria-current={activeTab === "tab-reader" ? "page" : undefined}
           onClick={() => onSelectTab("tab-reader")}
           style={activeTab === "tab-reader" ? { borderColor: "#10b981" } : {}}
-          title="Đọc báo song ngữ & Ôn từ"
+          title={t("nav.readerTitle")}
         >
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
@@ -84,7 +86,7 @@ export function AppTabsNav({
             <path d="M15 18h-5" />
             <path d="M10 6h8v4h-8V6Z" />
           </svg>
-          <span>Đọc báo</span>
+          <span>{t("nav.reader")}</span>
         </button>
 
         <button
@@ -93,7 +95,7 @@ export function AppTabsNav({
           aria-current={activeTab === "tab-writing" ? "page" : undefined}
           onClick={() => onSelectTab("tab-writing")}
           style={activeTab === "tab-writing" ? { borderColor: "#8b5cf6" } : {}}
-          title="Luyện viết tiếng Anh AI (Writing Studio - Chuẩn IELTS)"
+          title={t("nav.writingTitle")}
         >
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M12 19l7-7 3 3-7 7-3-3z" />
@@ -101,7 +103,7 @@ export function AppTabsNav({
             <path d="M2 2l7.586 7.586" />
             <circle cx="11" cy="11" r="2" />
           </svg>
-          <span>Luyện viết AI</span>
+          <span>{t("nav.writing")}</span>
         </button>
 
         <button
@@ -110,14 +112,14 @@ export function AppTabsNav({
           aria-current={activeTab === "tab-destination-b2" ? "page" : undefined}
           onClick={() => onSelectTab("tab-destination-b2")}
           style={activeTab === "tab-destination-b2" ? { borderColor: "#6366f1" } : {}}
-          title="Destination B2: Grammar & Vocabulary (Unit 1 & 2)"
+          title={t("nav.destinationB2Title")}
         >
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
             <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
             <path d="M12 6v10" />
           </svg>
-          <span>Destination B2</span>
+          <span>{t("nav.destinationB2")}</span>
         </button>
 
         <button
@@ -126,13 +128,13 @@ export function AppTabsNav({
           aria-current={activeTab === "tab-visual-vocab" ? "page" : undefined}
           onClick={() => onSelectTab("tab-visual-vocab")}
           style={activeTab === "tab-visual-vocab" ? { borderColor: "#6366f1" } : {}}
-          title="Học từ vựng qua sơ đồ tranh minh họa trực quan (Visual Diagram)"
+          title={t("nav.visualVocabTitle")}
         >
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="12" cy="12" r="10" />
             <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
           </svg>
-          <span>Sơ đồ từ vựng</span>
+          <span>{t("nav.visualVocab")}</span>
         </button>
 
         <button
@@ -141,10 +143,10 @@ export function AppTabsNav({
           aria-current={activeTab === "tab-ielts-test" ? "page" : undefined}
           onClick={() => onSelectTab("tab-ielts-test")}
           style={activeTab === "tab-ielts-test" ? { borderColor: "#f59e0b" } : {}}
-          title="Đề Thi Thật IELTS (Cambridge IELTS 21 - Test 2)"
+          title={t("nav.ieltsTestTitle")}
         >
           <GraduationCap className="tab-btn-icon" />
-          <span>Đề thi thật IELTS</span>
+          <span>{t("nav.ieltsTest")}</span>
         </button>
 
         <button
@@ -153,10 +155,10 @@ export function AppTabsNav({
           aria-current={activeTab === "tab-buddy" ? "page" : undefined}
           onClick={() => onSelectTab("tab-buddy")}
           style={activeTab === "tab-buddy" ? { borderColor: "#10b981" } : {}}
-          title="Tìm bạn học quanh đây (Định vị GPS thực tế)"
+          title={t("nav.buddyTitle")}
         >
           <Users size={16} />
-          <span>Bạn học quanh đây</span>
+          <span>{t("nav.buddy")}</span>
         </button>
 
         <button
@@ -165,10 +167,10 @@ export function AppTabsNav({
           aria-current={activeTab === "tab-tiktok-live" ? "page" : undefined}
           onClick={() => onSelectTab("tab-tiktok-live")}
           style={activeTab === "tab-tiktok-live" ? { borderColor: "#ef4444" } : {}}
-          title="Phòng học tương tác TikTok LIVE (OBS & TikTok Live Studio)"
+          title={t("nav.tiktokLiveTitle")}
         >
           <Radio size={16} color="#ef4444" />
-          <span>TikTok Live</span>
+          <span>{t("nav.tiktokLive")}</span>
           <span style={{ background: "#ef4444", color: "#ffffff", fontSize: "0.68rem", fontWeight: 800, padding: "1px 5px", borderRadius: "4px", marginLeft: "4px" }}>HOT</span>
         </button>
 
@@ -179,7 +181,7 @@ export function AppTabsNav({
           aria-current={activeTab === "tab-root-words" ? "page" : undefined}
           onClick={() => onSelectTab("tab-root-words")}
           style={activeTab === "tab-root-words" ? { borderColor: "#2563eb" } : {}}
-          title="100 Gốc Từ Tiếng Anh (Word Roots & Morphemes)"
+          title={t("nav.rootWordsTitle")}
         >
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="12" cy="12" r="3" />
@@ -189,7 +191,7 @@ export function AppTabsNav({
             <circle cx="3" cy="12" r="1" />
             <circle cx="21" cy="12" r="1" />
           </svg>
-          <span>100 Gốc từ</span>
+          <span>{t("nav.rootWords")}</span>
         </button>
 
         <button
@@ -197,13 +199,13 @@ export function AppTabsNav({
           data-tab="tab-history"
           aria-current={activeTab === "tab-history" ? "page" : undefined}
           onClick={() => onSelectTab("tab-history")}
-          title="Lịch sử học tập & tiến độ"
+          title={t("nav.historyTitle")}
         >
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="12" cy="12" r="10" />
             <polyline points="12 6 12 12 16 14" />
           </svg>
-          <span>Lịch sử</span>
+          <span>{t("nav.history")}</span>
         </button>
 
         <button
@@ -212,13 +214,13 @@ export function AppTabsNav({
           aria-current={activeTab === "tab-audio-studio" ? "page" : undefined}
           onClick={() => onSelectTab("tab-audio-studio")}
           style={activeTab === "tab-audio-studio" ? { borderColor: "#0284c7" } : {}}
-          title="Audio & Phân tích nối âm AI"
+          title={t("nav.audioStudioTitle")}
         >
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
             <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
           </svg>
-          <span>Audio AI</span>
+          <span>{t("nav.audioStudio")}</span>
         </button>
 
         {(isAdmin || activeTab === "tab-admin") && (
@@ -228,13 +230,13 @@ export function AppTabsNav({
             aria-current={activeTab === "tab-admin" ? "page" : undefined}
             onClick={() => onSelectTab("tab-admin")}
             style={{ borderColor: "#38bdf8" }}
-            title="Quản trị hệ thống"
+            title={t("nav.adminTitle")}
           >
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
               <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
             </svg>
-            <span>Quản trị</span>
+            <span>{t("nav.admin")}</span>
           </button>
         )}
       </div>
@@ -243,27 +245,27 @@ export function AppTabsNav({
         <button
           className="tab-action-btn"
           onClick={() => onOpenShortcuts()}
-          title="Bảng phím tắt nhanh"
-          aria-label="Bảng phím tắt nhanh"
+          title={t("nav.shortcutsTitle")}
+          aria-label={t("nav.shortcutsTitle")}
         >
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <rect x="2" y="4" width="20" height="16" rx="2" />
             <path d="M6 8h.001M10 8h.001M14 8h.001M18 8h.001M8 12h.001M12 12h.001M16 12h.001M6 16h12" />
           </svg>
-          <span>Phím tắt</span>
+          <span>{t("nav.shortcuts")}</span>
         </button>
 
         <button
           className="tab-action-btn"
           onClick={() => onOpenSettings()}
-          title="Cài đặt hệ thống & giao diện"
-          aria-label="Cài đặt hệ thống & giao diện"
+          title={t("nav.settingsTitle")}
+          aria-label={t("nav.settingsTitle")}
         >
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <circle cx="12" cy="12" r="3" />
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
           </svg>
-          <span>Cài đặt</span>
+          <span>{t("nav.settings")}</span>
         </button>
       </div>
     </div>

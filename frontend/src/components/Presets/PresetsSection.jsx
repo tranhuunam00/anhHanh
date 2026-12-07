@@ -12,6 +12,7 @@ import {
   ArrowRight
 } from "../Icons";
 import { IeltsPresetsView } from "./IeltsPresetsView";
+import { useLanguage } from "../../context/LanguageContext";
 import "../../styles/ieltsPresets.css";
 
 function renderCategoryIcon(iconKey, size = 15) {
@@ -22,6 +23,7 @@ function renderCategoryIcon(iconKey, size = 15) {
 }
 
 export const PresetsSection = React.memo(({ activeUrl, onSelectPreset, isLoading }) => {
+  const { t } = useLanguage();
   const [selectedLang, setSelectedLang] = useState("en");
   const [selectedSubcat, setSelectedSubcat] = useState("en_general");
 
@@ -52,14 +54,14 @@ export const PresetsSection = React.memo(({ activeUrl, onSelectPreset, isLoading
       <div className="presets-section-header">
         <div className="presets-header-title">
           <PlayCircle size={22} style={{ verticalAlign: "middle", marginRight: 6 }} />
-          <span>Thử ngay – Luyện đa ngôn ngữ</span>
+          <span>{t("presets.sectionTitle")}</span>
           <span className="presets-header-badge">
-            5 Cấp độ Dễ <ArrowRight size={12} style={{ verticalAlign: "middle", margin: "0 2px" }} /> Khó
+            {t("presets.levelBadgeStart")} <ArrowRight size={12} style={{ verticalAlign: "middle", margin: "0 2px" }} /> {t("presets.levelBadgeEnd")}
           </span>
         </div>
         <p className="presets-header-subtitle">
           <Lightbulb size={16} color="var(--primary, #6366f1)" style={{ verticalAlign: "middle", marginRight: 6 }} />
-          Chọn bài tập mẫu sẵn có bên dưới, hoặc <strong>tự do dán bất kỳ link YouTube nào bạn thích</strong> vào ô tìm kiếm phía trên để bắt đầu luyện tập ngay!
+          {t("presets.sectionSubtitleBefore")}<strong>{t("presets.sectionSubtitleStrong")}</strong>{t("presets.sectionSubtitleAfter")}
         </p>
       </div>
 
@@ -125,15 +127,15 @@ export const PresetsSection = React.memo(({ activeUrl, onSelectPreset, isLoading
               <span className="presets-category-desc">{currentCategoryData.desc}</span>
             </div>
             <div className="presets-level-stepper">
-              <span className="step-tag step-1">1. Rất dễ</span>
+              <span className="step-tag step-1">{t("presets.step1")}</span>
               <span className="step-arrow"><ArrowRight size={12} /></span>
-              <span className="step-tag step-2">2. Dễ</span>
+              <span className="step-tag step-2">{t("presets.step2")}</span>
               <span className="step-arrow"><ArrowRight size={12} /></span>
-              <span className="step-tag step-3">3. Trung cấp</span>
+              <span className="step-tag step-3">{t("presets.step3")}</span>
               <span className="step-arrow"><ArrowRight size={12} /></span>
-              <span className="step-tag step-4">4. Nâng cao</span>
+              <span className="step-tag step-4">{t("presets.step4")}</span>
               <span className="step-arrow"><ArrowRight size={12} /></span>
-              <span className="step-tag step-5">5. Chuyên sâu</span>
+              <span className="step-tag step-5">{t("presets.step5")}</span>
             </div>
           </div>
 
@@ -161,7 +163,7 @@ export const PresetsSection = React.memo(({ activeUrl, onSelectPreset, isLoading
                   <div className="preset-card-topbar">
                     <div
                       className="preset-level-pill"
-                      title={`Cấp ${lesson.levelNumber}: ${lesson.badge}`}
+                      title={t("presets.levelTooltip", { num: lesson.levelNumber, badge: lesson.badge })}
                       style={{
                         backgroundColor: `${lesson.diffColor}18`,
                         color: lesson.diffColor,
@@ -172,7 +174,7 @@ export const PresetsSection = React.memo(({ activeUrl, onSelectPreset, isLoading
                         className="preset-level-dot"
                         style={{ backgroundColor: lesson.diffColor }}
                       />
-                      <span className="preset-level-text">Cấp {lesson.levelNumber}</span>
+                      <span className="preset-level-text">{t("presets.levelLabel", { num: lesson.levelNumber })}</span>
                     </div>
                     <span className="preset-card-duration">
                       <Clock size={12} style={{ verticalAlign: "middle", marginRight: 4 }} />
@@ -211,7 +213,7 @@ export const PresetsSection = React.memo(({ activeUrl, onSelectPreset, isLoading
                         onSelectPreset(lesson);
                       }}
                     >
-                      {isActive ? "Đang học" : "Luyện ngay"}
+                      {isActive ? t("presets.activeBtn") : t("presets.practiceBtn")}
                     </button>
                   </div>
                 </div>

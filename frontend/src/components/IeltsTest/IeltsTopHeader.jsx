@@ -18,6 +18,7 @@ import {
   Lock,
   Check
 } from "../../constants/icons.js";
+import { useLanguage } from "../../context/LanguageContext.jsx";
 
 /**
  * Top navigation and exam status toolbar for IELTS practice exams
@@ -36,11 +37,12 @@ export const IeltsTopHeader = ({
   onOpenModal,
   onOpenFinalReport
 }) => {
+  const { t } = useLanguage();
   return (
     <header className="ielts-top-header">
       <div className="ielts-header-left">
         <div className="ielts-test-selector-wrap">
-          <span className="ielts-test-label">Bộ đề:</span>
+          <span className="ielts-test-label">{t("ieltsTest.testSelectLabel")}</span>
           <select
             value={selectedTestId}
             onChange={(e) => onSelectTest(e.target.value)}
@@ -56,8 +58,8 @@ export const IeltsTopHeader = ({
             type="button"
             className="ielts-exam-info-btn"
             onClick={onOpenInfo}
-            title="Xem thông tin quy chế đề thi & thời gian"
-            aria-label="Xem thông tin đề thi"
+            title={t("ieltsTest.examInfoTitle")}
+            aria-label={t("ieltsTest.examInfoTitle")}
           >
             <Info size={15} />
           </button>
@@ -80,10 +82,10 @@ export const IeltsTopHeader = ({
                 disabled={!canClick && !isActiveTab}
                 title={
                   !isAccessible
-                    ? "Bạn cần hoàn thành và nộp bài kỹ năng trước để mở khóa kỹ năng này"
+                    ? t("ieltsTest.lockedTooltip")
                     : isCompleted && !isReviewMode
-                    ? "Đã nộp bài - Quy chế thi thật không cho phép quay lại chỉnh sửa"
-                    : `Chuyển sang phần thi ${sk.toUpperCase()}`
+                    ? t("ieltsTest.submittedTooltip")
+                    : t("ieltsTest.switchSkillTooltip", { skill: sk.toUpperCase() })
                 }
               >
                 {sk === "listening" && <Headphones className="w-4 h-4 mr-1 inline" />}
@@ -103,7 +105,7 @@ export const IeltsTopHeader = ({
       <div className="ielts-header-right">
         <div
           className={`ielts-header-timer ${remainingSeconds <= 300 ? "warning" : ""} ${remainingSeconds <= 60 ? "danger" : ""}`}
-          title="Thời gian làm bài còn lại"
+          title={t("ieltsTest.timerTitle")}
         >
           <Clock className="w-4 h-4 mr-1.5 inline text-primary" />
           <span>{formatCountdownTime(remainingSeconds)}</span>
@@ -117,8 +119,8 @@ export const IeltsTopHeader = ({
           >
             <CheckCircle className="w-4 h-4 mr-1.5 inline" />
             {activeSkill === "speaking"
-              ? "Nộp bài Speaking & Hoàn thành"
-              : `Nộp bài ${activeSkill.toUpperCase()} & Tiếp tục`}
+              ? t("ieltsTest.submitSpeaking")
+              : t("ieltsTest.submitSkill", { skill: activeSkill.toUpperCase() })}
           </button>
         )}
 
@@ -133,9 +135,9 @@ export const IeltsTopHeader = ({
                 onOpenModal();
               }
             }}
-            title="Xem lại điểm số"
+            title={t("ieltsTest.viewScoreTitle")}
           >
-            {isExamFullyCompleted(examSession) ? "Bảng điểm tổng kết" : "Xem điểm"}
+            {isExamFullyCompleted(examSession) ? t("ieltsTest.finalReportBtn") : t("ieltsTest.viewScoreBtn")}
           </button>
         )}
       </div>

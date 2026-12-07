@@ -15,8 +15,10 @@ import {
   Globe,
   Users,
 } from "../Icons";
-import { SOURCE_LANGUAGES, TARGET_LANGUAGES } from "../../constants/languages";
+import { SOURCE_LANGUAGES, TARGET_LANGUAGES, getLanguageOptionLabel } from "../../constants/languages";
 import { useAuth } from "../../context/AuthContext";
+import { useLanguage } from "../../context/LanguageContext";
+import { UiLanguageToggle } from "./UiLanguageToggle";
 import { fetchAdminFeedbackCount } from "../../services/adminService";
 import { fetchUnreadFeedbackCount } from "../../services/feedbackService";
 import { cleanYouTubeUrl } from "../../utils/textNormalizer";
@@ -43,6 +45,7 @@ export const Header = React.memo(({
 }) => {
 
   const { user, token, isAuthenticated, streak, unlearnedWords, logout } = useAuth();
+  const { language, t } = useLanguage();
   const isAdmin = user && user.role === "ADMIN";
   const [adminFeedbackStats, setAdminFeedbackStats] = useState({ pending: 0, in_progress: 0, unread_messages: 0, total_active: 0 });
   const [userUnreadCount, setUserUnreadCount] = useState(0);
@@ -157,7 +160,7 @@ export const Header = React.memo(({
               <input
                 type="text"
                 className="url-input"
-                placeholder="Dán link YouTube (ví dụ: https://www.youtube.com/watch?v=qe9QSCF-d88)..."
+                placeholder={t("header.urlPlaceholder")}
                 value={urlInput}
                 onChange={(e) => handleUrlChange(e.target.value)}
                 onPaste={handlePasteUrl}
@@ -167,9 +170,9 @@ export const Header = React.memo(({
 
             <div className="url-form-actions-row">
               {/* Language Selector Group */}
-              <div className="lang-selector-group" title="Chọn ngôn ngữ bài nghe và ngôn ngữ dịch">
-                <div className="lang-select-wrapper" title="Ngôn ngữ bài nghe">
-                  <span className="lang-select-label">Nghe:</span>
+              <div className="lang-selector-group" title={t("header.langGroupTitle")}>
+                <div className="lang-select-wrapper" title={t("header.sourceLangTitle")}>
+                  <span className="lang-select-label">{t("header.listenLabel")}</span>
                   <select
                     className="header-lang-select"
                     value={sourceLang}
@@ -179,8 +182,8 @@ export const Header = React.memo(({
                     {SOURCE_LANGUAGES.map((lang) => (
                       <option key={lang.code} value={lang.code}>
                         {lang.code === "auto" && autoDetectedLang
-                          ? `Tự động (${autoDetectedLang.toUpperCase()})`
-                          : lang.label}
+                          ? t("header.autoLabel", { code: autoDetectedLang.toUpperCase() })
+                          : getLanguageOptionLabel(lang, language)}
                       </option>
                     ))}
                   </select>
@@ -188,8 +191,8 @@ export const Header = React.memo(({
 
                 <ArrowRight size={13} className="lang-arrow-icon" style={{ color: "var(--text-muted, #94a3b8)", flexShrink: 0 }} />
 
-                <div className="lang-select-wrapper" title="Ngôn ngữ dịch">
-                  <span className="lang-select-label">Dịch:</span>
+                <div className="lang-select-wrapper" title={t("header.targetLangTitle")}>
+                  <span className="lang-select-label">{t("header.translateLabel")}</span>
                   <select
                     className="header-lang-select"
                     value={targetLang}
@@ -198,7 +201,7 @@ export const Header = React.memo(({
                   >
                     {TARGET_LANGUAGES.map((lang) => (
                       <option key={lang.code} value={lang.code}>
-                        {lang.label}
+                        {getLanguageOptionLabel(lang, language)}
                       </option>
                     ))}
                   </select>
@@ -209,12 +212,12 @@ export const Header = React.memo(({
                 {isLoading ? (
                   <>
                     <span className="spinner-sm"></span>
-                    <span>Đang tải...</span>
+                    <span>{t("header.loadingLesson")}</span>
                   </>
                 ) : (
                   <>
                     <Play size={15} fill="currentColor" />
-                    <span>Tải bài tập</span>
+                    <span>{t("header.loadLesson")}</span>
                   </>
                 )}
               </button>
@@ -225,15 +228,15 @@ export const Header = React.memo(({
         {/* Right Header Actions */}
         <div className="header-actions">
           {/* Daily Streak & Unlearned Vocab Badge */}
-          <div className="header-streak-badge" title="Chuỗi ngày học liên tục và số từ chưa học xong">
-            <span className="streak-fire" style={{ display: "inline-flex", alignItems: "center", gap: "4px" }} title="Chuỗi ngày học liên tục">
+          <div className="header-streak-badge" title={t("header.streakBadgeTitle")}>
+            <span className="streak-fire" style={{ display: "inline-flex", alignItems: "center", gap: "4px" }} title={t("header.streakTitle")}>
               <Flame size={14} color="#f97316" fill="#f97316" />
               <span>{streak}</span>
-              <span className="streak-label-text"> ngày</span>
+              <span className="streak-label-text">{t("header.streakDays")}</span>
             </span>
             <div
               className="header-vocab-badge"
-              title={`${unlearnedWords} từ chưa học xong trong Sổ tay (Nhấp để mở Sổ tay)`}
+              title={t("header.vocabBadgeTitle", { count: unlearnedWords })}
               onClick={() => onOpenVocabTab && onOpenVocabTab()}
               style={{
                 cursor: "pointer",
@@ -289,7 +292,7 @@ export const Header = React.memo(({
                       }}
                     >
                       <BookOpen size={15} color="#6366f1" />
-                      <span>Sổ tay từ vựng</span>
+                      <span>{t("header.menuVocab")}</span>
                     </div>
                     <div
                       className="user-dropdown-item"
@@ -300,7 +303,7 @@ export const Header = React.memo(({
                       }}
                     >
                       <Users size={15} color="#10b981" />
-                      <span>Bạn học quanh đây</span>
+                      <span>{t("header.menuBuddies")}</span>
                     </div>
                     {user.role === "ADMIN" && (
                       <div
@@ -312,7 +315,7 @@ export const Header = React.memo(({
                         }}
                       >
                         <Shield size={15} color="#0284c7" />
-                        <span>Bảng Quản trị</span>
+                        <span>{t("header.menuAdmin")}</span>
                       </div>
                     )}
                     <div className="user-dropdown-divider"></div>
@@ -325,7 +328,7 @@ export const Header = React.memo(({
                       }}
                     >
                       <LogOut size={15} color="#dc2626" />
-                      <span>Đăng xuất</span>
+                      <span>{t("header.menuLogout")}</span>
                     </div>
                   </div>
                 )}
@@ -334,10 +337,10 @@ export const Header = React.memo(({
               <button
                 className="btn btn-primary btn-with-icon btn-login-compact"
                 onClick={onOpenAuth}
-                title="Đăng nhập / Đăng ký"
+                title={t("header.loginBtnTitle")}
               >
                 <LogIn size={14} />
-                <span className="login-btn-text">Đăng nhập</span>
+                <span className="login-btn-text">{t("header.loginBtn")}</span>
               </button>
             )}
           </div>
@@ -348,18 +351,27 @@ export const Header = React.memo(({
             onClick={isAdmin ? () => (onOpenAdminTab ? onOpenAdminTab() : onOpenFeedback()) : onOpenFeedback}
             title={
               isAdmin
-                ? `Góp ý: ${adminFeedbackStats.total_active} cần xử lý (${adminFeedbackStats.pending} mới, ${adminFeedbackStats.unread_messages || 0} tin nhắn mới từ học viên, ${adminFeedbackStats.in_progress} đang xử lý)`
+                ? t("header.feedbackAdminTitle", {
+                    total: adminFeedbackStats.total_active,
+                    pending: adminFeedbackStats.pending,
+                    unread: adminFeedbackStats.unread_messages || 0,
+                    inProgress: adminFeedbackStats.in_progress,
+                  })
                 : userUnreadCount > 0
-                ? `Bạn có ${userUnreadCount} phản hồi mới từ Quản trị viên!`
-                : "Gửi góp ý & báo lỗi"
+                ? t("header.feedbackUserUnreadTitle", { count: userUnreadCount })
+                : t("header.feedbackDefaultTitle")
             }
           >
             <MessageSquarePlus size={15} />
-            <span className="feedback-btn-text">Góp ý</span>
+            <span className="feedback-btn-text">{t("header.feedbackBtn")}</span>
             {isAdmin ? (
               <span
                 className={`admin-feedback-badge ${(adminFeedbackStats.unread_messages > 0 || adminFeedbackStats.total_active > 0) ? "active-badge" : "zero-badge"}`}
-                title={`${adminFeedbackStats.pending} góp ý mới, ${adminFeedbackStats.unread_messages || 0} tin nhắn mới từ học viên, ${adminFeedbackStats.in_progress} đang xử lý`}
+                title={t("header.feedbackAdminBadgeTitle", {
+                  pending: adminFeedbackStats.pending,
+                  unread: adminFeedbackStats.unread_messages || 0,
+                  inProgress: adminFeedbackStats.in_progress,
+                })}
               >
                 {adminFeedbackStats.unread_messages > 0
                   ? `${adminFeedbackStats.total_active} (+${adminFeedbackStats.unread_messages})`
@@ -368,33 +380,36 @@ export const Header = React.memo(({
             ) : userUnreadCount > 0 ? (
               <span
                 className="user-unread-feedback-badge"
-                title={`Bạn có ${userUnreadCount} phản hồi mới từ Quản trị viên`}
+                title={t("header.feedbackUnreadBadgeTitle", { count: userUnreadCount })}
               >
                 {userUnreadCount}
               </span>
             ) : null}
           </button>
 
+          {/* UI Language Toggle */}
+          <UiLanguageToggle />
+
           {/* Theme Toggle */}
           <button
             className="btn btn-secondary btn-icon-text btn-theme-toggle"
             onClick={onToggleTheme}
-            title="Chuyển giao diện: Sáng / Tối / Cây cối"
+            title={t("header.themeTitle")}
           >
             {theme === "forest" ? (
               <>
                 <Trees size={15} style={{ color: "#f59e0b" }} />
-                <span className="theme-btn-text">Cây cối</span>
+                <span className="theme-btn-text">{t("header.themeForest")}</span>
               </>
             ) : theme === "dark" ? (
               <>
                 <Moon size={15} />
-                <span className="theme-btn-text">Tối</span>
+                <span className="theme-btn-text">{t("header.themeDark")}</span>
               </>
             ) : (
               <>
                 <Sun size={15} />
-                <span className="theme-btn-text">Sáng</span>
+                <span className="theme-btn-text">{t("header.themeLight")}</span>
               </>
             )}
           </button>

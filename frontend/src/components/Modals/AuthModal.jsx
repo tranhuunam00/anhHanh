@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useAuth } from "../../context/AuthContext";
+import { useLanguage } from "../../context/LanguageContext";
 
 export const AuthModal = ({ isOpen, onClose, initialRegister = false }) => {
   const [isRegister, setIsRegister] = useState(initialRegister);
@@ -17,6 +18,7 @@ export const AuthModal = ({ isOpen, onClose, initialRegister = false }) => {
   }, [rememberMe]);
 
   const { isAuthenticated, loginEmail, registerEmail, loginGoogle, googleClientId } = useAuth();
+  const { t } = useLanguage();
   const googleBtnRef = useRef(null);
 
   // Auto-close modal whenever user is authenticated
@@ -47,7 +49,7 @@ export const AuthModal = ({ isOpen, onClose, initialRegister = false }) => {
                 await loginGoogle(res.credential, rememberMeRef.current);
                 onClose();
               } catch (e) {
-                setError(e.message || "Đăng nhập Google thất bại");
+                setError(e.message || t("authModal.googleFail"));
               } finally {
                 setIsLoading(false);
               }
@@ -83,7 +85,7 @@ export const AuthModal = ({ isOpen, onClose, initialRegister = false }) => {
       }
       onClose();
     } catch (err) {
-      setError(err.message || "Đã xảy ra lỗi, vui lòng thử lại.");
+      setError(err.message || t("authModal.genericError"));
     } finally {
       setIsLoading(false);
     }
@@ -93,8 +95,8 @@ export const AuthModal = ({ isOpen, onClose, initialRegister = false }) => {
     <div className="preview-card-modal" onClick={(e) => e.target === e.currentTarget && onClose()}>
       <div className="preview-card-content" style={{ maxWidth: "420px", padding: "2rem" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.5rem" }}>
-          <h3 style={{ margin: 0, fontSize: "1.25rem", color: "var(--text, #0f172a)" }}>
-            {isRegister ? "Đăng Ký Tài Khoản" : "Đăng Nhập"}
+          <h3 style={{ margin: 0, fontSize: "1.25rem", color: "var(--text-primary)" }}>
+            {isRegister ? t("authModal.registerTitle") : t("authModal.loginTitle")}
           </h3>
           <button
             onClick={onClose}
@@ -125,51 +127,51 @@ export const AuthModal = ({ isOpen, onClose, initialRegister = false }) => {
           <div ref={googleBtnRef}></div>
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", gap: "12px", margin: "1.25rem 0", color: "#94a3b8", fontSize: "0.8rem" }}>
-          <hr style={{ flex: 1, border: "none", borderTop: "1px solid #e2e8f0" }} />
-          <span>HOẶC DÙNG EMAIL</span>
-          <hr style={{ flex: 1, border: "none", borderTop: "1px solid #e2e8f0" }} />
+        <div style={{ display: "flex", alignItems: "center", gap: "12px", margin: "1.25rem 0", color: "var(--text-muted)", fontSize: "0.8rem" }}>
+          <hr style={{ flex: 1, border: "none", borderTop: "1px solid var(--border-color)" }} />
+          <span>{t("authModal.orEmail")}</span>
+          <hr style={{ flex: 1, border: "none", borderTop: "1px solid var(--border-color)" }} />
         </div>
 
         <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
           {isRegister && (
             <div>
-              <label style={{ fontSize: "0.8rem", fontWeight: 600, color: "#475569" }}>Họ và Tên</label>
+              <label style={{ fontSize: "0.8rem", fontWeight: 600, color: "var(--text-secondary)" }}>{t("authModal.fullName")}</label>
               <input
                 type="text"
                 className="form-control"
-                placeholder="Nguyễn Văn A"
+                placeholder={t("authModal.namePlaceholder")}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                style={{ width: "100%", padding: "8px 12px", borderRadius: "8px", border: "1px solid #cbd5e1", marginTop: "4px" }}
+                style={{ width: "100%", padding: "8px 12px", borderRadius: "8px", border: "1px solid var(--border-color)", marginTop: "4px" }}
               />
             </div>
           )}
 
           <div>
-            <label style={{ fontSize: "0.8rem", fontWeight: 600, color: "#475569" }}>Địa chỉ Email</label>
+            <label style={{ fontSize: "0.8rem", fontWeight: 600, color: "var(--text-secondary)" }}>{t("authModal.emailLabel")}</label>
             <input
               type="email"
               required
               className="form-control"
-              placeholder="hocvien@shotlang.io"
+              placeholder={t("authModal.emailPlaceholder")}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              style={{ width: "100%", padding: "8px 12px", borderRadius: "8px", border: "1px solid #cbd5e1", marginTop: "4px" }}
+              style={{ width: "100%", padding: "8px 12px", borderRadius: "8px", border: "1px solid var(--border-color)", marginTop: "4px" }}
             />
           </div>
 
           <div>
-            <label style={{ fontSize: "0.8rem", fontWeight: 600, color: "#475569" }}>Mật khẩu</label>
+            <label style={{ fontSize: "0.8rem", fontWeight: 600, color: "var(--text-secondary)" }}>{t("authModal.passwordLabel")}</label>
             <input
               type="password"
               required
               minLength={6}
               className="form-control"
-              placeholder="Tối thiểu 6 ký tự"
+              placeholder={t("authModal.passwordPlaceholder")}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              style={{ width: "100%", padding: "8px 12px", borderRadius: "8px", border: "1px solid #cbd5e1", marginTop: "4px" }}
+              style={{ width: "100%", padding: "8px 12px", borderRadius: "8px", border: "1px solid var(--border-color)", marginTop: "4px" }}
             />
           </div>
 
@@ -193,7 +195,7 @@ export const AuthModal = ({ isOpen, onClose, initialRegister = false }) => {
                 onChange={(e) => setRememberMe(e.target.checked)}
                 style={{ width: "16px", height: "16px", cursor: "pointer", accentColor: "#2563eb" }}
               />
-              <span>Ghi nhớ đăng nhập <strong>(1 tháng)</strong></span>
+              <span>{t("authModal.rememberMe")}<strong>{t("authModal.rememberDuration")}</strong></span>
             </label>
           </div>
 
@@ -203,12 +205,12 @@ export const AuthModal = ({ isOpen, onClose, initialRegister = false }) => {
             className="btn btn-primary"
             style={{ padding: "10px", fontWeight: 700, marginTop: "4px" }}
           >
-            {isLoading ? "Đang xử lý..." : isRegister ? "Tạo Tài Khoản" : "Đăng Nhập"}
+            {isLoading ? t("authModal.processing") : isRegister ? t("authModal.submitRegister") : t("authModal.submitLogin")}
           </button>
         </form>
 
-        <div style={{ textAlign: "center", marginTop: "1rem", fontSize: "0.85rem", color: "#64748b" }}>
-          <span>{isRegister ? "Đã có tài khoản?" : "Chưa có tài khoản?"}</span>
+        <div style={{ textAlign: "center", marginTop: "1rem", fontSize: "0.85rem", color: "var(--text-muted)" }}>
+          <span>{isRegister ? t("authModal.hasAccount") : t("authModal.noAccount")}</span>
           <a
             href="#switch"
             onClick={(e) => {
@@ -216,9 +218,9 @@ export const AuthModal = ({ isOpen, onClose, initialRegister = false }) => {
               setIsRegister(!isRegister);
               setError("");
             }}
-            style={{ color: "#2563eb", fontWeight: 600, marginLeft: "4px", textDecoration: "none" }}
+            style={{ color: "var(--primary)", fontWeight: 600, marginLeft: "4px", textDecoration: "none" }}
           >
-            {isRegister ? "Đăng nhập ngay" : "Đăng ký miễn phí"}
+            {isRegister ? t("authModal.switchLogin") : t("authModal.switchRegister")}
           </a>
         </div>
       </div>

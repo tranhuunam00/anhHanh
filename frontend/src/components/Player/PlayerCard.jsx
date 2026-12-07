@@ -10,6 +10,7 @@ import {
   Repeat,
   Headphones,
 } from "../Icons";
+import { useLanguage } from "../../context/LanguageContext";
 
 export const PlayerCard = React.memo(({
   playerController,
@@ -23,6 +24,7 @@ export const PlayerCard = React.memo(({
   onSpeakSentence,
   videoUrl,
 }) => {
+  const { t } = useLanguage();
   const [playbackSpeed, setPlaybackSpeed] = useState(1.0);
 
   const handleSpeedChange = (speed) => {
@@ -52,15 +54,15 @@ export const PlayerCard = React.memo(({
         <div style={{ background: "var(--warning-bg)", border: "1px solid var(--warning)", borderRadius: "8px", padding: "12px", marginBottom: "14px" }}>
           <div style={{ fontWeight: 600, color: "var(--warning)", display: "flex", alignItems: "center", gap: "8px" }}>
             <AlertTriangle size={18} strokeWidth={2.2} />
-            <span>Chủ kênh giới hạn nhúng video trên website (Mã lỗi YouTube 150)</span>
+            <span>{t("player.embedRestricted")}</span>
           </div>
           <div style={{ marginTop: "10px", display: "flex", gap: "8px", flexWrap: "wrap" }}>
             <button className="btn btn-primary btn-with-icon" style={{ padding: "6px 12px", fontSize: "0.85rem" }} onClick={onSpeakSentence}>
               <Volume2 size={16} strokeWidth={2} />
-              <span>Nghe phát âm giọng mẫu (TTS)</span>
+              <span>{t("player.ttsPronounce")}</span>
             </button>
             <a href={youtubeTimestampUrl} target="_blank" rel="noreferrer" className="btn btn-secondary btn-with-icon" style={{ padding: "6px 12px", fontSize: "0.85rem", textDecoration: "none" }}>
-              <span>Mở YouTube tại mốc câu này</span>
+              <span>{t("player.openOnYoutube")}</span>
               <ExternalLink size={14} />
             </a>
           </div>
@@ -98,13 +100,13 @@ export const PlayerCard = React.memo(({
             }}
           >
             <Headphones size={15} />
-            <span>Cambridge IELTS Authentic Audio</span>
+            <span>{t("player.cambridgeAuthentic")}</span>
           </div>
           <div style={{ fontSize: "1.05rem", fontWeight: 600, color: "var(--text-primary)" }}>
-            File âm thanh gốc chuẩn Cambridge University Press
+            {t("player.cambridgeSubtitle")}
           </div>
           <div style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Luyện chép chính tả mượt mà • Lặp lại từng câu tự động
+            {t("player.cambridgeHint")}
           </div>
         </div>
       )}
@@ -117,11 +119,11 @@ export const PlayerCard = React.memo(({
       {/* Playback Controls & Speed */}
       <div className="playback-controls">
         <div className="controls-row">
-          <button className="btn btn-secondary btn-icon" title="Tua lùi 3 giây (←)" onClick={() => onSeekRelative && onSeekRelative(-3)}>
+          <button className="btn btn-secondary btn-icon" title={t("player.seekBackTitle")} onClick={() => onSeekRelative && onSeekRelative(-3)}>
             <RotateCcw size={16} strokeWidth={2.2} />
           </button>
 
-          <button className="btn btn-secondary btn-icon" title={isPlaying ? "Tạm dừng (Space)" : "Phát video (Space)"} onClick={onPlayPause}>
+          <button className="btn btn-secondary btn-icon" title={isPlaying ? t("player.pauseVideoTitle") : t("player.playVideoTitle")} onClick={onPlayPause}>
             {isPlaying ? (
               <Pause size={17} fill="currentColor" />
             ) : (
@@ -129,11 +131,11 @@ export const PlayerCard = React.memo(({
             )}
           </button>
 
-          <button className="btn btn-secondary btn-icon" title="Phát lại đoạn câu này (Ctrl)" onClick={onReplay}>
+          <button className="btn btn-secondary btn-icon" title={t("player.replaySegmentTitle")} onClick={onReplay}>
             <Repeat size={16} strokeWidth={2.2} />
           </button>
 
-          <button className="btn btn-secondary btn-icon" title="Tua tới 3 giây (→)" onClick={() => onSeekRelative && onSeekRelative(3)}>
+          <button className="btn btn-secondary btn-icon" title={t("player.seekForwardTitle")} onClick={() => onSeekRelative && onSeekRelative(3)}>
             <RotateCw size={16} strokeWidth={2.2} />
           </button>
 

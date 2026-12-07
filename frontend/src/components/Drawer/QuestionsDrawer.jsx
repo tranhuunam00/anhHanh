@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { ListOrdered, X, RefreshCw, ChevronLeft, ChevronRight, CornerDownLeft } from "../Icons";
+import { useLanguage } from "../../context/LanguageContext";
 
 const CHUNK_SIZE = 100;
 
@@ -14,6 +15,7 @@ export const QuestionsDrawer = React.memo(({
   onReloadSubtitles,
   onSelectQuestion,
 }) => {
+  const { t } = useLanguage();
   // If drawer is closed, don't render body at all to avoid reconciling 2000+ buttons
   const [jumpInput, setJumpInput] = useState("");
   const [activeChunkIndex, setActiveChunkIndex] = useState(() => Math.floor(currentIndex / CHUNK_SIZE));
@@ -66,7 +68,7 @@ export const QuestionsDrawer = React.memo(({
         <div className="drawer-header">
           <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
             <ListOrdered size={20} strokeWidth={2} />
-            <h3 style={{ margin: 0, fontSize: "1.05rem" }}>Danh sách câu ({totalChallenges})</h3>
+            <h3 style={{ margin: 0, fontSize: "1.05rem" }}>{t("questionsDrawer.title", { count: totalChallenges })}</h3>
           </div>
           <button className="btn btn-secondary btn-icon" onClick={onClose}>
             <X size={18} strokeWidth={2} />
@@ -89,7 +91,7 @@ export const QuestionsDrawer = React.memo(({
               type="number"
               min="1"
               max={totalChallenges}
-              placeholder={`Nhập số câu (1 - ${totalChallenges})...`}
+              placeholder={t("questionsDrawer.jumpPlaceholder", { count: totalChallenges })}
               value={jumpInput}
               onChange={(e) => setJumpInput(e.target.value)}
               className="dictation-input"
@@ -106,7 +108,7 @@ export const QuestionsDrawer = React.memo(({
               className="btn btn-primary btn-with-icon"
               style={{ padding: "6px 12px", fontSize: "0.85rem", flexShrink: 0 }}
             >
-              <span>Đến câu</span>
+              <span>{t("questionsDrawer.jumpBtn")}</span>
               <CornerDownLeft size={14} />
             </button>
           </form>
@@ -131,13 +133,13 @@ export const QuestionsDrawer = React.memo(({
                 disabled={activeChunkIndex <= 0}
                 onClick={() => setActiveChunkIndex((prev) => Math.max(0, prev - 1))}
                 style={{ padding: "4px 8px" }}
-                title="Nhóm 100 câu trước"
+                title={t("questionsDrawer.prevChunkTitle")}
               >
                 <ChevronLeft size={16} />
               </button>
 
               <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                <span>Nhóm:</span>
+                <span>{t("questionsDrawer.groupLabel")}</span>
                 <select
                   value={activeChunkIndex}
                   onChange={(e) => setActiveChunkIndex(Number(e.target.value))}
@@ -156,7 +158,7 @@ export const QuestionsDrawer = React.memo(({
                     const endNum = Math.min((idx + 1) * CHUNK_SIZE, totalChallenges);
                     return (
                       <option key={idx} value={idx}>
-                        Câu {startNum} - {endNum}
+                        {t("questionsDrawer.questionRange", { start: startNum, end: endNum })}
                       </option>
                     );
                   })}
@@ -168,7 +170,7 @@ export const QuestionsDrawer = React.memo(({
                 disabled={activeChunkIndex >= totalChunks - 1}
                 onClick={() => setActiveChunkIndex((prev) => Math.min(totalChunks - 1, prev + 1))}
                 style={{ padding: "4px 8px" }}
-                title="Nhóm 100 câu kế tiếp"
+                title={t("questionsDrawer.nextChunkTitle")}
               >
                 <ChevronRight size={16} />
               </button>
@@ -177,13 +179,13 @@ export const QuestionsDrawer = React.memo(({
 
           <div className="drawer-legend">
             <span className="legend-item">
-              <span className="legend-dot dot-success" /> Đã hoàn thành
+              <span className="legend-dot dot-success" /> {t("questionsDrawer.legendCompleted")}
             </span>
             <span className="legend-item">
-              <span className="legend-dot dot-current" /> Đang làm
+              <span className="legend-dot dot-current" /> {t("questionsDrawer.legendCurrent")}
             </span>
             <span className="legend-item">
-              <span className="legend-dot dot-default" /> Chưa làm
+              <span className="legend-dot dot-default" /> {t("questionsDrawer.legendDefault")}
             </span>
           </div>
 
@@ -206,7 +208,7 @@ export const QuestionsDrawer = React.memo(({
                     onClose();
                   }}
                 >
-                  Câu {pos}
+                  {t("questionsDrawer.questionItem", { num: pos })}
                 </button>
               );
             })}
@@ -224,7 +226,7 @@ export const QuestionsDrawer = React.memo(({
                   }}
                 >
                   <RefreshCw size={15} strokeWidth={2} />
-                  <span>Làm lại bài này từ câu số 1</span>
+                  <span>{t("questionsDrawer.restartBtn")}</span>
                 </button>
               )}
 
@@ -236,10 +238,10 @@ export const QuestionsDrawer = React.memo(({
                     onClose();
                     onReloadSubtitles();
                   }}
-                  title="Xóa cache và tải lại phụ đề chuẩn mới nhất từ YouTube"
+                  title={t("questionsDrawer.reloadSubtitlesTitle")}
                 >
                   <RefreshCw size={15} strokeWidth={2} />
-                  <span>Đồng bộ lại phụ đề YouTube</span>
+                  <span>{t("questionsDrawer.reloadSubtitlesBtn")}</span>
                 </button>
               )}
             </div>
