@@ -1,14 +1,17 @@
 import { commonTranslations } from "./commonTranslations.js";
 import { learningTranslations } from "./learningTranslations.js";
+import { ieltsSkillModeTranslations } from "./ieltsSkillModeTranslations.js";
 
 export const UI_TRANSLATIONS = Object.freeze({
   vi: {
     ...commonTranslations.vi,
     ...learningTranslations.vi,
+    ...ieltsSkillModeTranslations.vi,
   },
   en: {
     ...commonTranslations.en,
     ...learningTranslations.en,
+    ...ieltsSkillModeTranslations.en,
   },
 });
 

@@ -1,9 +1,6 @@
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { IELTS_TESTS, getDefaultIeltsTest } from "../data/ielts/index.js";
-import { IeltsListeningModule } from "../components/IeltsTest/IeltsListeningModule.jsx";
-import { IeltsReadingModule } from "../components/IeltsTest/IeltsReadingModule.jsx";
-import { IeltsWritingModule } from "../components/IeltsTest/IeltsWritingModule.jsx";
-import { IeltsSpeakingModule } from "../components/IeltsTest/IeltsSpeakingModule.jsx";
+import { IeltsSkillModuleView } from "../components/IeltsTest/IeltsSkillModuleView.jsx";
 import { IeltsResultModal } from "../components/IeltsTest/IeltsResultModal.jsx";
 import { IeltsFinalReportModal } from "../components/IeltsTest/IeltsFinalReportModal.jsx";
 import { IeltsAuthGate } from "../components/IeltsTest/IeltsAuthGate.jsx";
@@ -14,34 +11,32 @@ import {
   gradeListeningTest,
   gradeReadingTest,
   saveIeltsSubmission,
-  getIeltsSubmission,
-  clearIeltsSubmission
+  getIeltsSubmission
 } from "../utils/ieltsScoring.js";
 import {
-  IELTS_SKILL_ORDER,
-  IELTS_SKILL_DURATIONS,
-  formatCountdownTime,
   getExamSessionState,
   activateSkillTimer,
   getSkillRemainingSeconds,
   completeAndLockSkill,
   isSkillCompletedAndLocked,
-  resetExamSessionState,
-  canAccessSkill,
-  getNextSkill,
-  isExamFullyCompleted,
-  getFirstIncompleteSkill,
-  clearExamLocalArtifacts
+  resetExamSessionState
 } from "../utils/ieltsExamTimer.js";
 import {
-  BookOpen,
-  Lock
-} from "../constants/icons.js";
+  getSkillsForMode,
+  getModeStorageId,
+  getNextSkillInMode,
+  getFirstIncompleteSkillInMode,
+  resetSkillInSession,
+  clearSkillModeArtifacts,
+  loadSavedSkillMode,
+  saveSkillMode
+} from "../utils/ieltsSkillModeUtils.js";
 import "../styles/ieltsTest.css";
 
 /**
  * IELTS Real Test Practice Page
- * Features sequential per-skill progression: Listening -> Reading -> Writing -> Speaking.
+ * Features sequential per-skill progression: Listening -> Reading -> Writing -> Speaking,
+ * or a single-skill mode (only one of the 4 skills, no Overall band).
  * Per-skill submission, browser localStorage persistence, and auto-submission on timeout.
  * Prevents returning to completed skills during exam mode.
  */
@@ -59,11 +54,15 @@ export const IeltsTestPage = ({
   }, [selectedTestId]);
   const testData = currentTestMeta.data;
 
+  // Exam mode: "full" (all 4 skills, default) or a single skill. Saved work is namespaced per mode.
+  const [skillMode, setSkillMode] = useState(() => loadSavedSkillMode(getDefaultIeltsTest().id));
+  const storageId = getModeStorageId(selectedTestId, skillMode);
+
   // Active skill: 'listening' | 'reading' | 'writing' | 'speaking'
   const [activeSkill, setActiveSkill] = useState("listening");
 
   // Exam session persistence (Countdown, status per skill)
-  const [examSession, setExamSession] = useState(() => getExamSessionState(selectedTestId));
+  const [examSession, setExamSession] = useState(() => getExamSessionState(storageId));
   const [isConfirmOpen, setIsConfirmOpen] = useState(false);
   const [, setTimerTick] = useState(0);
 
@@ -84,12 +83,12 @@ export const IeltsTestPage = ({
   // Force re-mount key for child components on exam reset
   const [examResetKey, setExamResetKey] = useState(0);
 
-  // Load saved answers & session on test change
+  // Load saved answers & session on test or mode change
   useEffect(() => {
-    const sess = getExamSessionState(selectedTestId);
+    const sess = getExamSessionState(storageId);
     setExamSession(sess);
 
-    const savedL = getIeltsSubmission(selectedTestId, "listening");
+    const savedL = getIeltsSubmission(storageId, "listening");
     if (savedL?.answers) {
       setListeningAnswers(savedL.answers);
       setListeningEval(savedL.evalMap || null);
@@ -97,7 +96,7 @@ export const IeltsTestPage = ({
       setListeningAnswers({});
       setListeningEval(null);
     }
-    const savedR = getIeltsSubmission(selectedTestId, "reading");
+    const savedR = getIeltsSubmission(storageId, "reading");
     if (savedR?.answers) {
       setReadingAnswers(savedR.answers);
       setReadingEval(savedR.evalMap || null);
@@ -106,12 +105,11 @@ export const IeltsTestPage = ({
       setReadingEval(null);
     }
 
+    setActiveSkill(getFirstIncompleteSkillInMode(sess, skillMode));
     if (!sess.isConfirmed) {
       setIsConfirmOpen(true);
-    } else {
-      setActiveSkill(getFirstIncompleteSkill(sess));
     }
-  }, [selectedTestId]);
+  }, [storageId, skillMode]);
 
   // Activate timer for current skill when session is confirmed or uncompleted
   useEffect(() => {
@@ -131,7 +129,7 @@ export const IeltsTestPage = ({
     if (isCurrentSkillLocked) return;
     setListeningAnswers((prev) => {
       const next = { ...prev, [qNum]: val };
-      saveIeltsSubmission(selectedTestId, "listening", { answers: next });
+      saveIeltsSubmission(storageId, "listening", { answers: next });
       return next;
     });
   };
@@ -140,7 +138,7 @@ export const IeltsTestPage = ({
     if (isCurrentSkillLocked) return;
     setReadingAnswers((prev) => {
       const next = { ...prev, [qNum]: val };
-      saveIeltsSubmission(selectedTestId, "reading", { answers: next });
+      saveIeltsSubmission(storageId, "reading", { answers: next });
       return next;
     });
   };
@@ -154,7 +152,7 @@ export const IeltsTestPage = ({
     );
 
     setListeningEval(evalMap);
-    saveIeltsSubmission(selectedTestId, "listening", {
+    saveIeltsSubmission(storageId, "listening", {
       answers: listeningAnswers,
       evalMap,
       rawScore: correctCount,
@@ -165,7 +163,7 @@ export const IeltsTestPage = ({
       rawScore: correctCount,
       bandScore
     });
-    const nextSkill = getNextSkill("listening");
+    const nextSkill = getNextSkillInMode(skillMode, "listening");
     const nextSession = nextSkill ? activateSkillTimer(lockedSession, nextSkill) : lockedSession;
     setExamSession(nextSession);
     if (nextSkill) {
@@ -174,7 +172,7 @@ export const IeltsTestPage = ({
     setIsReviewMode(false);
     setModalData({ skill: "listening", rawScore: correctCount, bandScore });
     setIsModalOpen(true);
-  }, [testData, listeningAnswers, selectedTestId, examSession]);
+  }, [testData, listeningAnswers, storageId, examSession, skillMode]);
 
   // Grade Reading & immediately advance to Writing with timer active
   const gradeReading = useCallback(() => {
@@ -185,7 +183,7 @@ export const IeltsTestPage = ({
     );
 
     setReadingEval(evalMap);
-    saveIeltsSubmission(selectedTestId, "reading", {
+    saveIeltsSubmission(storageId, "reading", {
       answers: readingAnswers,
       evalMap,
       rawScore: correctCount,
@@ -196,7 +194,7 @@ export const IeltsTestPage = ({
       rawScore: correctCount,
       bandScore
     });
-    const nextSkill = getNextSkill("reading");
+    const nextSkill = getNextSkillInMode(skillMode, "reading");
     const nextSession = nextSkill ? activateSkillTimer(lockedSession, nextSkill) : lockedSession;
     setExamSession(nextSession);
     if (nextSkill) {
@@ -205,7 +203,7 @@ export const IeltsTestPage = ({
     setIsReviewMode(false);
     setModalData({ skill: "reading", rawScore: correctCount, bandScore });
     setIsModalOpen(true);
-  }, [testData, readingAnswers, selectedTestId, examSession]);
+  }, [testData, readingAnswers, storageId, examSession, skillMode]);
 
   // Submit current skill and advance in order: Listening -> Reading -> Writing -> Speaking
   const handleSubmitSkill = useCallback(() => {
@@ -213,27 +211,22 @@ export const IeltsTestPage = ({
       gradeListening();
     } else if (activeSkill === "reading") {
       gradeReading();
-    } else if (activeSkill === "writing") {
-      const lockedSession = completeAndLockSkill(examSession, "writing", {
+    } else if (activeSkill === "writing" || activeSkill === "speaking") {
+      const lockedSession = completeAndLockSkill(examSession, activeSkill, {
         submitted: true,
         savedAt: new Date().toISOString()
       });
-      const nextSkill = getNextSkill("writing");
+      const nextSkill = getNextSkillInMode(skillMode, activeSkill);
       const nextSession = nextSkill ? activateSkillTimer(lockedSession, nextSkill) : lockedSession;
       setExamSession(nextSession);
+      setIsReviewMode(false);
       if (nextSkill) {
         setActiveSkill(nextSkill);
+      } else {
+        setIsFinalReportOpen(true);
       }
-      setIsReviewMode(false);
-    } else if (activeSkill === "speaking") {
-      const lockedSession = completeAndLockSkill(examSession, "speaking", {
-        submitted: true,
-        savedAt: new Date().toISOString()
-      });
-      setExamSession(lockedSession);
-      setIsFinalReportOpen(true);
     }
-  }, [activeSkill, gradeListening, gradeReading, examSession]);
+  }, [activeSkill, gradeListening, gradeReading, examSession, skillMode]);
 
   // 1-second countdown interval
   useEffect(() => {
@@ -254,26 +247,22 @@ export const IeltsTestPage = ({
     }
   }, [remainingSeconds, activeSkill, examSession, handleSubmitSkill]);
 
+  const clearSkillAnswers = (skill) => {
+    if (!skill || skill === "listening") { setListeningAnswers({}); setListeningEval(null); }
+    if (!skill || skill === "reading") { setReadingAnswers({}); setReadingEval(null); }
+  };
+
+  const handleChangeSkillMode = (mode) => {
+    setSkillMode(saveSkillMode(selectedTestId, mode));
+    setIsReviewMode(false);
+  };
+
   const handleStartExamConfirm = () => {
     let sess = examSession;
     if (sess.skills?.[activeSkill]?.status === "completed") {
-      clearExamLocalArtifacts(selectedTestId, activeSkill);
-      if (activeSkill === "listening") { setListeningAnswers({}); setListeningEval(null); }
-      if (activeSkill === "reading") { setReadingAnswers({}); setReadingEval(null); }
-      sess = {
-        ...sess,
-        skills: {
-          ...sess.skills,
-          [activeSkill]: {
-            ...sess.skills[activeSkill],
-            status: "not_started",
-            remainingSeconds: IELTS_SKILL_DURATIONS[activeSkill],
-            targetEndTime: null,
-            completedAt: null,
-            result: null
-          }
-        }
-      };
+      clearSkillModeArtifacts(selectedTestId, skillMode, activeSkill);
+      clearSkillAnswers(activeSkill);
+      sess = resetSkillInSession(sess, activeSkill);
     }
     const activated = activateSkillTimer(sess, activeSkill);
     setExamSession(activated);
@@ -283,43 +272,25 @@ export const IeltsTestPage = ({
   };
 
   const handleResetExam = () => {
-    clearExamLocalArtifacts(selectedTestId);
-    const activated = activateSkillTimer(resetExamSessionState(selectedTestId), "listening");
+    const firstSkill = getSkillsForMode(skillMode)[0];
+    clearSkillModeArtifacts(selectedTestId, skillMode);
+    const activated = activateSkillTimer(resetExamSessionState(storageId), firstSkill);
     setExamSession(activated);
-    setListeningAnswers({});
-    setReadingAnswers({});
-    setListeningEval(null);
-    setReadingEval(null);
+    clearSkillAnswers(null);
     setIsReviewMode(false);
     setIsModalOpen(false);
     setIsFinalReportOpen(false);
     setIsConfirmOpen(false);
-    setActiveSkill("listening");
-    setModalData({ skill: "listening", rawScore: 0, bandScore: 1.0 });
+    setActiveSkill(firstSkill);
+    setModalData({ skill: firstSkill, rawScore: 0, bandScore: 1.0 });
     setExamResetKey((k) => k + 1);
   };
 
   const handleRetakeSkill = (skillToRetake) => {
     const targetSkill = skillToRetake || activeSkill;
-    clearExamLocalArtifacts(selectedTestId, targetSkill);
-    if (targetSkill === "listening") { setListeningAnswers({}); setListeningEval(null); }
-    if (targetSkill === "reading") { setReadingAnswers({}); setReadingEval(null); }
-
-    const updatedSkills = {
-      ...examSession.skills,
-      [targetSkill]: {
-        status: "not_started",
-        duration: IELTS_SKILL_DURATIONS[targetSkill],
-        remainingSeconds: IELTS_SKILL_DURATIONS[targetSkill],
-        targetEndTime: null,
-        completedAt: null,
-        result: null
-      }
-    };
-    const activated = activateSkillTimer(
-      { ...examSession, isFullyCompleted: false, completedAt: null, skills: updatedSkills },
-      targetSkill
-    );
+    clearSkillModeArtifacts(selectedTestId, skillMode, targetSkill);
+    clearSkillAnswers(targetSkill);
+    const activated = activateSkillTimer(resetSkillInSession(examSession, targetSkill), targetSkill);
     setExamSession(activated);
     setActiveSkill(targetSkill);
     setIsReviewMode(false);
@@ -330,11 +301,11 @@ export const IeltsTestPage = ({
   };
 
   const nextSkillForModal = useMemo(() => {
-    return getNextSkill(modalData.skill);
-  }, [modalData.skill]);
+    return getNextSkillInMode(skillMode, modalData.skill);
+  }, [modalData.skill, skillMode]);
 
   const handleGoToNextSkill = () => {
-    const nextSkill = nextSkillForModal || getNextSkill(activeSkill);
+    const nextSkill = nextSkillForModal || getNextSkillInMode(skillMode, activeSkill);
     if (nextSkill) {
       setActiveSkill(nextSkill);
       const nextActivated = activateSkillTimer(examSession, nextSkill);
@@ -347,7 +318,7 @@ export const IeltsTestPage = ({
   const handleReviewFromFinalReport = () => {
     setIsReviewMode(true);
     setIsFinalReportOpen(false);
-    setActiveSkill("listening");
+    setActiveSkill(getSkillsForMode(skillMode)[0]);
   };
 
   if (!user) {
@@ -361,6 +332,7 @@ export const IeltsTestPage = ({
         selectedTestId={selectedTestId}
         onSelectTest={(id) => {
           setSelectedTestId(id);
+          setSkillMode(loadSavedSkillMode(id));
           setIsReviewMode(false);
         }}
         onOpenInfo={() => setIsConfirmOpen(true)}
@@ -380,6 +352,7 @@ export const IeltsTestPage = ({
         onSubmitSkill={handleSubmitSkill}
         onOpenModal={() => setIsModalOpen(true)}
         onOpenFinalReport={() => setIsFinalReportOpen(true)}
+        skillMode={skillMode}
       />
 
       {/* Locked Skill Warning or Review Mode Banner with Copy All button */}
@@ -398,49 +371,24 @@ export const IeltsTestPage = ({
 
       {/* Main Skill Module View */}
       <main className="ielts-test-content-area" key={`exam_body_${examResetKey}`}>
-        {testData && (
-          <>
-            {activeSkill === "listening" && (
-              <IeltsListeningModule
-                key={`listening_${selectedTestId}_${examResetKey}`}
-                listeningData={testData.skills.listening}
-                answers={listeningAnswers}
-                onAnswerChange={handleListeningAnswerChange}
-                evaluation={listeningEval}
-                isReview={isReviewMode || isCurrentSkillLocked}
-              />
-            )}
-            {activeSkill === "reading" && (
-              <IeltsReadingModule
-                key={`reading_${selectedTestId}_${examResetKey}`}
-                readingData={testData.skills.reading}
-                answers={readingAnswers}
-                onAnswerChange={handleReadingAnswerChange}
-                evaluation={readingEval}
-                isReview={isReviewMode || isCurrentSkillLocked}
-              />
-            )}
-            {activeSkill === "writing" && (
-              <IeltsWritingModule
-                key={`writing_${selectedTestId}_${examResetKey}`}
-                writingData={testData.skills.writing}
-                user={user}
-                token={token}
-                isLocked={isCurrentSkillLocked}
-                isReview={isReviewMode || isCurrentSkillLocked}
-              />
-            )}
-            {activeSkill === "speaking" && (
-              <IeltsSpeakingModule
-                key={`speaking_${selectedTestId}_${examResetKey}`}
-                speakingData={testData.skills.speaking}
-                user={user}
-                isLocked={isCurrentSkillLocked && !isReviewMode}
-                isReview={isReviewMode || isCurrentSkillLocked}
-              />
-            )}
-          </>
-        )}
+        <IeltsSkillModuleView
+          testData={testData}
+          testId={selectedTestId}
+          skillMode={skillMode}
+          storageId={storageId}
+          resetKey={examResetKey}
+          activeSkill={activeSkill}
+          user={user}
+          token={token}
+          isReviewMode={isReviewMode}
+          isCurrentSkillLocked={isCurrentSkillLocked}
+          listeningAnswers={listeningAnswers}
+          onListeningAnswerChange={handleListeningAnswerChange}
+          listeningEval={listeningEval}
+          readingAnswers={readingAnswers}
+          onReadingAnswerChange={handleReadingAnswerChange}
+          readingEval={readingEval}
+        />
       </main>
 
       {/* Start Exam Confirmation Modal */}
@@ -451,6 +399,8 @@ export const IeltsTestPage = ({
         onStartExam={handleStartExamConfirm}
         onResumeExam={() => setIsConfirmOpen(false)}
         onResetExam={handleResetExam}
+        skillMode={skillMode}
+        onChangeSkillMode={handleChangeSkillMode}
         onClose={() => {
           if (!examSession.isConfirmed) {
             handleStartExamConfirm();
@@ -483,6 +433,7 @@ export const IeltsTestPage = ({
         onClose={() => setIsFinalReportOpen(false)}
         testTitle={currentTestMeta.title}
         session={examSession}
+        skillMode={skillMode}
         onReviewAnswers={handleReviewFromFinalReport}
         onResetExam={handleResetExam}
       />

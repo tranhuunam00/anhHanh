@@ -34,7 +34,8 @@ export const IeltsSpeakingModule = ({
   speakingData,
   user = null,
   isLocked = false,
-  isReview = false
+  isReview = false,
+  notesStorageKey = "ielts_speaking_notes_cam21_t2"
 }) => {
   const parts = useMemo(() => speakingData?.parts || [], [speakingData]);
   const [activePart, setActivePart] = useState(1);
@@ -70,7 +71,7 @@ export const IeltsSpeakingModule = ({
   // Candidate prep notes per part
   const [notes, setNotes] = useState(() => {
     try {
-      const saved = localStorage.getItem("ielts_speaking_notes_cam21_t2");
+      const saved = localStorage.getItem(notesStorageKey);
       return saved ? JSON.parse(saved) : { 1: "", 2: "", 3: "" };
     } catch {
       return { 1: "", 2: "", 3: "" };
@@ -247,7 +248,7 @@ export const IeltsSpeakingModule = ({
     setNotes((prev) => {
       const next = { ...prev, [activePart]: val };
       try {
-        localStorage.setItem("ielts_speaking_notes_cam21_t2", JSON.stringify(next));
+        localStorage.setItem(notesStorageKey, JSON.stringify(next));
       } catch {
         // ignore
       }

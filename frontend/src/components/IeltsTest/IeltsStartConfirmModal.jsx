@@ -2,6 +2,8 @@ import React from "react";
 import { CheckCircle, Clock, RotateCcw, Play, X, Check } from "../../constants/icons.js";
 import { formatCountdownTime } from "../../utils/ieltsExamTimer.js";
 import { useLanguage } from "../../context/LanguageContext.jsx";
+import { getSkillsForMode } from "../../utils/ieltsSkillModeUtils.js";
+import { IeltsSkillModeSelector } from "./IeltsSkillModeSelector.jsx";
 
 /**
  * IELTS Official Exam Start Confirmation Modal
@@ -17,7 +19,9 @@ export const IeltsStartConfirmModal = ({
   onStartExam,
   onResumeExam,
   onResetExam,
-  onClose
+  onClose,
+  skillMode = "full",
+  onChangeSkillMode
 }) => {
   const { t } = useLanguage();
   if (!isOpen) return null;
@@ -36,7 +40,7 @@ export const IeltsStartConfirmModal = ({
     { key: "reading", name: "Reading", time: t("ieltsTest.minutesUnit", { mins: 60 }), detail: t("ieltsTest.readingDetail") },
     { key: "writing", name: "Writing", time: t("ieltsTest.minutesUnit", { mins: 60 }), detail: t("ieltsTest.writingDetail") },
     { key: "speaking", name: "Speaking", time: t("ieltsTest.minutesUnit", { mins: 14 }), detail: t("ieltsTest.speakingDetail") }
-  ];
+  ].filter((sk) => getSkillsForMode(skillMode).includes(sk.key));
 
   return (
     <div className="ielts-modal-overlay">
@@ -58,7 +62,11 @@ export const IeltsStartConfirmModal = ({
             <h4 className="ielts-banner-name">{testTitle}</h4>
           </div>
 
-          {/* 4 Skills Breakdown */}
+          {onChangeSkillMode && (
+            <IeltsSkillModeSelector value={skillMode} onChange={onChangeSkillMode} />
+          )}
+
+          {/* Skills breakdown for the chosen mode */}
           <div className="ielts-skills-confirm-grid">
             {skillsSummary.map((sk) => {
               const status = session?.skills?.[sk.key]?.status || "not_started";

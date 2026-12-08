@@ -15,13 +15,14 @@ export const IeltsWritingModule = ({
   user = null,
   token = null,
   isLocked = false,
-  isReview = false
+  isReview = false,
+  storageId = null
 }) => {
   const [activeTask, setActiveTask] = useState(2); // Task 2 loaded first for essay practice
 
   const tasks = writingData?.tasks || [];
   const currentTask = tasks.find((t) => t.taskNumber === activeTask) || tasks[0];
-  const testIdKey = writingData?.testId || "cambridge-21-test-2";
+  const testIdKey = storageId || writingData?.testId || "cambridge-21-test-2";
 
   // Essays stored per task in state & localStorage
   const [essays, setEssays] = useState(() => {

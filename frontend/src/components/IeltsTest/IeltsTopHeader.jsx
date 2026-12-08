@@ -1,12 +1,16 @@
 import React from "react";
 import { IELTS_TESTS } from "../../data/ielts/index.js";
 import {
-  IELTS_SKILL_ORDER,
   formatCountdownTime,
-  canAccessSkill,
-  isSkillCompletedAndLocked,
-  isExamFullyCompleted
+  isSkillCompletedAndLocked
 } from "../../utils/ieltsExamTimer.js";
+import {
+  getSkillsForMode,
+  canAccessSkillInMode,
+  isModeCompleted,
+  isFullExamMode,
+  getNextSkillInMode
+} from "../../utils/ieltsSkillModeUtils.js";
 import {
   Headphones,
   BookOpen,
@@ -35,9 +39,17 @@ export const IeltsTopHeader = ({
   isCurrentSkillLocked,
   onSubmitSkill,
   onOpenModal,
-  onOpenFinalReport
+  onOpenFinalReport,
+  skillMode = "full"
 }) => {
   const { t } = useLanguage();
+  const isModeDone = isModeCompleted(examSession, skillMode);
+  const skillLabel = activeSkill.charAt(0).toUpperCase() + activeSkill.slice(1);
+  const submitLabel = getNextSkillInMode(skillMode, activeSkill)
+    ? t("ieltsTest.submitSkill", { skill: activeSkill.toUpperCase() })
+    : activeSkill === "speaking"
+    ? t("ieltsTest.submitSpeaking")
+    : t("ieltsSkillMode.submitFinish", { skill: skillLabel });
   return (
     <header className="ielts-top-header">
       <div className="ielts-header-left">
@@ -65,10 +77,16 @@ export const IeltsTopHeader = ({
           </button>
         </div>
 
-        {/* Sequential Skill Selector Tabs */}
+        {!isFullExamMode(skillMode) && (
+          <span className="ielts-skill-mode-badge">
+            {t("ieltsSkillMode.soloBadge", { skill: skillLabel })}
+          </span>
+        )}
+
+        {/* Sequential Skill Selector Tabs (only the skills of the chosen mode) */}
         <div className="ielts-skill-nav-group">
-          {IELTS_SKILL_ORDER.map((sk) => {
-            const isAccessible = canAccessSkill(examSession, sk);
+          {getSkillsForMode(skillMode).map((sk) => {
+            const isAccessible = canAccessSkillInMode(examSession, skillMode, sk);
             const isCompleted = isSkillCompletedAndLocked(examSession, sk);
             const isActiveTab = activeSkill === sk;
             const canClick = isReviewMode ? true : isAccessible && !isCompleted;
@@ -118,9 +136,7 @@ export const IeltsTopHeader = ({
             onClick={onSubmitSkill}
           >
             <CheckCircle className="w-4 h-4 mr-1.5 inline" />
-            {activeSkill === "speaking"
-              ? t("ieltsTest.submitSpeaking")
-              : t("ieltsTest.submitSkill", { skill: activeSkill.toUpperCase() })}
+            {submitLabel}
           </button>
         )}
 
@@ -129,7 +145,7 @@ export const IeltsTopHeader = ({
             type="button"
             className="ielts-retake-btn"
             onClick={() => {
-              if (isExamFullyCompleted(examSession)) {
+              if (isModeDone) {
                 onOpenFinalReport();
               } else if (activeSkill === "listening" || activeSkill === "reading") {
                 onOpenModal();
@@ -137,7 +153,7 @@ export const IeltsTopHeader = ({
             }}
             title={t("ieltsTest.viewScoreTitle")}
           >
-            {isExamFullyCompleted(examSession) ? t("ieltsTest.finalReportBtn") : t("ieltsTest.viewScoreBtn")}
+            {isModeDone ? t("ieltsTest.finalReportBtn") : t("ieltsTest.viewScoreBtn")}
           </button>
         )}
       </div>

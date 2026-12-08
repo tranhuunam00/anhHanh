@@ -6,40 +6,85 @@ import {
   BookOpen,
   PenTool,
   Mic,
-  Clock,
   Sparkles,
   X,
-  Check
+  Check,
+  Clock
 } from "../../constants/icons.js";
-import { computeOverallBand } from "../../utils/ieltsExamTimer.js";
+import { buildModeResultSummary } from "../../utils/ieltsSkillModeUtils.js";
+import { useLanguage } from "../../context/LanguageContext.jsx";
+
+const SKILL_META = {
+  listening: { label: "Listening", Icon: Headphones },
+  reading: { label: "Reading", Icon: BookOpen },
+  writing: { label: "Writing", Icon: PenTool, line: "Task 1 & Task 2", detail: "Đã lưu bài viết" },
+  speaking: { label: "Speaking", Icon: Mic, line: "Part 1, 2, 3", detail: "Đã nộp bài nói" }
+};
+
+const getOverallComment = (band) => {
+  if (band >= 8.5) return "Đạt trình độ Chuyên gia (Expert User). Năng lực tiếng Anh xuất sắc!";
+  if (band >= 7.5) return "Đạt trình độ Rất tốt (Very Good User). Đáp ứng chuẩn đầu ra đại học hàng đầu thế giới!";
+  if (band >= 6.5) return "Đạt trình độ Khá (Competent User). Nắm vững ngôn ngữ, sử dụng hiệu quả.";
+  if (band >= 5.5) return "Đạt trình độ Trung bình khá (Modest User). Có thể giao tiếp trong hầu hết ngữ cảnh.";
+  return "Cần tiếp tục trau dồi và làm quen thêm với cấu trúc đề thi IELTS.";
+};
+
+const SkillCard = ({ item, notSubmittedLabel }) => {
+  const meta = SKILL_META[item.skill];
+  const { Icon } = meta;
+  const isScored = item.skill === "listening" || item.skill === "reading";
+  return (
+    <div className="ielts-final-skill-card">
+      <div className="ielts-final-card-header">
+        <span className={`ielts-final-card-icon ${item.skill}`}>
+          <Icon className="w-4 h-4" />
+        </span>
+        <span className="ielts-final-skill-name">{meta.label}</span>
+      </div>
+      <div className="ielts-final-score-row">
+        <strong className="ielts-final-band">
+          {isScored ? `Band ${(item.bandScore ?? 1).toFixed(1)}` : meta.line}
+        </strong>
+        <span className="ielts-final-raw-score">
+          {isScored ? `${item.rawScore ?? 0} / 40 câu` : meta.detail}
+        </span>
+      </div>
+      {item.isCompleted ? (
+        <span className="ielts-final-status-badge success">
+          <Check className="w-3 h-3 inline mr-1" />
+          Đã nộp bài
+        </span>
+      ) : (
+        <span className="ielts-final-status-badge">
+          <Clock className="w-3 h-3 inline mr-1" />
+          {notSubmittedLabel}
+        </span>
+      )}
+    </div>
+  );
+};
 
 /**
- * IELTS Overall Exam Completion & Final Band Report Modal
- * Triggered after candidate completes and submits the Speaking module (final skill).
- * Summarizes results across all 4 skills and provides actions to enter Review Mode
- * or start a fresh test session.
+ * IELTS Exam Completion Report Modal
+ * Full mode: summarizes all 4 skills with the Overall band.
+ * Single-skill mode: shows only that skill; no Overall band is calculated.
  */
 export const IeltsFinalReportModal = ({
   isOpen,
   onClose,
   testTitle = "Cambridge IELTS 21 - Test 2",
   session = null,
+  skillMode = "full",
   onReviewAnswers,
   onResetExam
 }) => {
+  const { t } = useLanguage();
   if (!isOpen || !session) return null;
 
-  const overallBand = computeOverallBand(session);
-  const lResult = session.skills?.listening?.result || {};
-  const rResult = session.skills?.reading?.result || {};
-
-  const getOverallComment = (band) => {
-    if (band >= 8.5) return "Đạt trình độ Chuyên gia (Expert User). Năng lực tiếng Anh xuất sắc!";
-    if (band >= 7.5) return "Đạt trình độ Rất tốt (Very Good User). Đáp ứng chuẩn đầu ra đại học hàng đầu thế giới!";
-    if (band >= 6.5) return "Đạt trình độ Khá (Competent User). Nắm vững ngôn ngữ, sử dụng hiệu quả.";
-    if (band >= 5.5) return "Đạt trình độ Trung bình khá (Modest User). Có thể giao tiếp trong hầu hết ngữ cảnh.";
-    return "Cần tiếp tục trau dồi và làm quen thêm với cấu trúc đề thi IELTS.";
-  };
+  const summary = buildModeResultSummary(session, skillMode);
+  const soloItem = summary.isFullExam ? null : summary.skills[0];
+  const soloLabel = soloItem ? SKILL_META[soloItem.skill].label : "";
+  const heroBand = summary.overallBand ?? soloItem?.bandScore ?? null;
 
   return (
     <div className="ielts-modal-overlay">
@@ -49,9 +94,15 @@ export const IeltsFinalReportModal = ({
           <div className="ielts-final-title-wrap">
             <span className="ielts-final-badge">
               <Sparkles className="w-4 h-4 mr-1 text-primary inline" />
-              HOÀN THÀNH TOÀN BỘ 4 KỸ NĂNG
+              {soloItem
+                ? t("ieltsSkillMode.soloReportBadge", { skill: soloLabel.toUpperCase() })
+                : "HOÀN THÀNH TOÀN BỘ 4 KỸ NĂNG"}
             </span>
-            <h3 className="ielts-modal-title">Báo Cáo Tổng Kết Bài Thi IELTS</h3>
+            <h3 className="ielts-modal-title">
+              {soloItem
+                ? t("ieltsSkillMode.soloReportTitle", { skill: soloLabel })
+                : "Báo Cáo Tổng Kết Bài Thi IELTS"}
+            </h3>
             <p className="ielts-modal-subtitle">{testTitle}</p>
           </div>
           <button
@@ -65,98 +116,36 @@ export const IeltsFinalReportModal = ({
         </header>
 
         <div className="ielts-final-report-body">
-          {/* Big Overall Band Hero Card */}
+          {/* Hero card: Overall band (full exam) or the single skill's band */}
           <div className="ielts-overall-band-card">
-            <span className="ielts-overall-label">OVERALL ESTIMATED BAND</span>
-            <div className="ielts-overall-band-number">{overallBand.toFixed(1)}</div>
-            <p className="ielts-overall-comment">{getOverallComment(overallBand)}</p>
+            <span className="ielts-overall-label">
+              {soloItem
+                ? t("ieltsSkillMode.soloHeroLabel", { skill: soloLabel.toUpperCase() })
+                : "OVERALL ESTIMATED BAND"}
+            </span>
+            {heroBand !== null ? (
+              <>
+                <div className="ielts-overall-band-number">{heroBand.toFixed(1)}</div>
+                <p className="ielts-overall-comment">{getOverallComment(heroBand)}</p>
+              </>
+            ) : (
+              <div className="ielts-overall-band-number">
+                <CheckCircle className="w-8 h-8 text-success inline" />
+              </div>
+            )}
             <div className="ielts-completion-tag">
               <CheckCircle className="w-4 h-4 mr-1.5 text-success inline" />
-              Đã nộp bài đầy đủ 4/4 kỹ năng theo đúng chuẩn thời gian thi thật
+              {soloItem
+                ? t("ieltsSkillMode.soloSubmitted")
+                : "Đã nộp bài đầy đủ 4/4 kỹ năng theo đúng chuẩn thời gian thi thật"}
             </div>
+            {soloItem && <p className="ielts-no-overall-note">{t("ieltsSkillMode.noOverallNote")}</p>}
           </div>
 
-          {/* 4-Skill Performance Grid */}
           <div className="ielts-final-skills-grid">
-            {/* Listening */}
-            <div className="ielts-final-skill-card">
-              <div className="ielts-final-card-header">
-                <span className="ielts-final-card-icon listening">
-                  <Headphones className="w-4 h-4" />
-                </span>
-                <span className="ielts-final-skill-name">Listening</span>
-              </div>
-              <div className="ielts-final-score-row">
-                <strong className="ielts-final-band">
-                  Band {lResult.bandScore ? lResult.bandScore.toFixed(1) : "1.0"}
-                </strong>
-                <span className="ielts-final-raw-score">
-                  {lResult.rawScore ?? 0} / 40 câu
-                </span>
-              </div>
-              <span className="ielts-final-status-badge success">
-                <Check className="w-3 h-3 inline mr-1" />
-                Đã nộp bài
-              </span>
-            </div>
-
-            {/* Reading */}
-            <div className="ielts-final-skill-card">
-              <div className="ielts-final-card-header">
-                <span className="ielts-final-card-icon reading">
-                  <BookOpen className="w-4 h-4" />
-                </span>
-                <span className="ielts-final-skill-name">Reading</span>
-              </div>
-              <div className="ielts-final-score-row">
-                <strong className="ielts-final-band">
-                  Band {rResult.bandScore ? rResult.bandScore.toFixed(1) : "1.0"}
-                </strong>
-                <span className="ielts-final-raw-score">
-                  {rResult.rawScore ?? 0} / 40 câu
-                </span>
-              </div>
-              <span className="ielts-final-status-badge success">
-                <Check className="w-3 h-3 inline mr-1" />
-                Đã nộp bài
-              </span>
-            </div>
-
-            {/* Writing */}
-            <div className="ielts-final-skill-card">
-              <div className="ielts-final-card-header">
-                <span className="ielts-final-card-icon writing">
-                  <PenTool className="w-4 h-4" />
-                </span>
-                <span className="ielts-final-skill-name">Writing</span>
-              </div>
-              <div className="ielts-final-score-row">
-                <strong className="ielts-final-band">Task 1 & Task 2</strong>
-                <span className="ielts-final-raw-score">Đã lưu bài viết</span>
-              </div>
-              <span className="ielts-final-status-badge success">
-                <Check className="w-3 h-3 inline mr-1" />
-                Đã nộp bài
-              </span>
-            </div>
-
-            {/* Speaking */}
-            <div className="ielts-final-skill-card">
-              <div className="ielts-final-card-header">
-                <span className="ielts-final-card-icon speaking">
-                  <Mic className="w-4 h-4" />
-                </span>
-                <span className="ielts-final-skill-name">Speaking</span>
-              </div>
-              <div className="ielts-final-score-row">
-                <strong className="ielts-final-band">Part 1, 2, 3</strong>
-                <span className="ielts-final-raw-score">Đã nộp bài nói</span>
-              </div>
-              <span className="ielts-final-status-badge success">
-                <Check className="w-3 h-3 inline mr-1" />
-                Đã nộp bài
-              </span>
-            </div>
+            {summary.skills.map((item) => (
+              <SkillCard key={item.skill} item={item} notSubmittedLabel={t("ieltsSkillMode.notSubmitted")} />
+            ))}
           </div>
         </div>
 
@@ -175,7 +164,7 @@ export const IeltsFinalReportModal = ({
             type="button"
             className="ielts-btn ielts-btn-primary"
             onClick={onReviewAnswers}
-            title="Mở khóa chế độ xem lại đáp án và bài làm của tất cả các kỹ năng"
+            title="Mở khóa chế độ xem lại đáp án và bài làm của các kỹ năng đã làm"
           >
             <CheckCircle className="w-4 h-4 mr-1.5 inline" />
             Xem lại bài làm (Review Mode)
@@ -185,4 +174,3 @@ export const IeltsFinalReportModal = ({
     </div>
   );
 };
-
