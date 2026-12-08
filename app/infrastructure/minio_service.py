@@ -122,13 +122,29 @@ def upload_feedback_image(file_data: bytes, original_filename: str, content_type
     return f"/api/feedback/images/{object_name}"
 
 
+_EXT_TO_IMAGE_TYPE = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".gif": "image/gif", ".webp": "image/webp"}
+
+
+def resolve_safe_image_content_type(stored_type: Optional[str], object_name: str) -> str:
+    """Return an image MIME type that is safe to serve from the app origin.
+
+    Never trust the content-type stored in MinIO: an object written with text/html or
+    image/svg+xml would otherwise be rendered as a same-origin page (stored XSS).
+    """
+    base_type = (stored_type or "").split(";")[0].strip().lower()
+    if base_type in ALLOWED_IMAGE_TYPES:
+        return base_type
+    ext = os.path.splitext(object_name or "")[1].lower()
+    return _EXT_TO_IMAGE_TYPE.get(ext, "application/octet-stream")
+
+
 def get_feedback_image(object_name: str) -> Tuple[bytes, str]:
     """Retrieve image file bytes and content type from MinIO bucket."""
     client = get_minio_client()
     try:
         response = client.get_object(MINIO_BUCKET_NAME, object_name)
         data = response.read()
-        content_type = response.headers.get("content-type", "image/jpeg")
+        content_type = resolve_safe_image_content_type(response.headers.get("content-type"), object_name)
         response.close()
         response.release_conn()
         return data, content_type

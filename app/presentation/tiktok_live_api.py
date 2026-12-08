@@ -2,7 +2,7 @@
 import asyncio
 import logging
 from typing import Optional
-from fastapi import APIRouter, WebSocket, WebSocketDisconnect, HTTPException
+from fastapi import APIRouter, Depends, WebSocket, WebSocketDisconnect, HTTPException
 from pydantic import BaseModel, Field
 
 from app.application.tiktok_live_service import (
@@ -10,6 +10,8 @@ from app.application.tiktok_live_service import (
     normalize_answer_input
 )
 from app.application.tiktok_live_question_bank import LIVE_QUESTION_TOPICS
+from app.application.auth_service import require_admin
+from app.infrastructure.database.models import User
 
 logger = logging.getLogger(__name__)
 
@@ -51,7 +53,7 @@ async def get_live_snapshot():
 
 
 @router.post("/connect")
-async def connect_tiktok_room(payload: ConnectRequest):
+async def connect_tiktok_room(payload: ConnectRequest, _admin: User = Depends(require_admin)):
     """Start listening to real TikTok LIVE room in the background."""
     unique_id = payload.unique_id.strip().lstrip("@")
     if not unique_id:
@@ -73,35 +75,35 @@ async def connect_tiktok_room(payload: ConnectRequest):
 
 
 @router.post("/disconnect")
-async def disconnect_tiktok_room():
+async def disconnect_tiktok_room(_admin: User = Depends(require_admin)):
     """Disconnect active TikTok LIVE listener."""
     await active_live_session.disconnect_tiktok()
     return {"status": "disconnected", "message": "Đã ngắt kết nối TikTok LIVE."}
 
 
 @router.post("/start-round")
-async def start_question_round():
+async def start_question_round(_admin: User = Depends(require_admin)):
     """Start or restart current question countdown."""
     event = active_live_session.start_round()
     return {"status": "started", "event": event}
 
 
 @router.post("/end-round")
-async def end_question_round():
+async def end_question_round(_admin: User = Depends(require_admin)):
     """End current question round and show correct answer."""
     event = active_live_session.end_round()
     return {"status": "ended", "event": event}
 
 
 @router.post("/next-question")
-async def next_question():
+async def next_question(_admin: User = Depends(require_admin)):
     """Advance to the next question in the deck."""
     event = active_live_session.next_question()
     return {"status": "next", "event": event}
 
 
 @router.post("/prev-question")
-async def prev_question():
+async def prev_question(_admin: User = Depends(require_admin)):
     """Go back to previous question in the deck."""
     event = active_live_session.prev_question()
     return {"status": "prev", "event": event}
@@ -117,21 +119,21 @@ async def get_live_topics():
 
 
 @router.post("/set-topic")
-async def set_live_topic(payload: SetTopicRequest):
+async def set_live_topic(payload: SetTopicRequest, _admin: User = Depends(require_admin)):
     """Switch active question deck to a specific topic."""
     event = active_live_session.set_topic(payload.topic_id)
     return {"status": "success", "event": event}
 
 
 @router.post("/set-timer")
-async def set_question_timer(payload: SetTimerRequest):
+async def set_question_timer(payload: SetTimerRequest, _admin: User = Depends(require_admin)):
     """Set countdown duration for questions."""
     event = active_live_session.set_timer_duration(payload.timer_seconds)
     return {"status": "success", "event": event}
 
 
 @router.post("/simulate")
-async def simulate_event(payload: SimulateEventRequest):
+async def simulate_event(payload: SimulateEventRequest, _admin: User = Depends(require_admin)):
     """Simulate a comment, like, or gift for instant offline testing."""
     if payload.event_type == "comment":
         res = active_live_session.process_comment(
@@ -179,21 +181,10 @@ async def websocket_tiktok_live(websocket: WebSocket):
                 await websocket.send_json(data)
 
         async def command_receiver():
+            # The studio socket is read-only for every client: control actions must go through the
+            # admin-protected HTTP endpoints. Incoming messages are only drained (to detect disconnect).
             while True:
-                msg = await websocket.receive_json()
-                action = msg.get("action")
-                if action == "START_ROUND":
-                    active_live_session.start_round()
-                elif action == "END_ROUND":
-                    active_live_session.end_round()
-                elif action == "NEXT_QUESTION":
-                    active_live_session.next_question()
-                elif action == "SIMULATE_COMMENT":
-                    active_live_session.process_comment(
-                        user_id=msg.get("user_id", "sim_user"),
-                        nickname=msg.get("nickname", "Khán Giả"),
-                        comment=msg.get("comment", "A")
-                    )
+                await websocket.receive_text()
 
         sender_task = asyncio.create_task(event_sender())
         receiver_task = asyncio.create_task(command_receiver())

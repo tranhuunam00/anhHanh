@@ -43,9 +43,7 @@ _ROUTE_LIMITS = [
     ('/api/writing/generate-prompt',   10,   60),   # 10 req / min  (Gemini Prompt Gen guard)
     ('/api/writing/suggest-structures',15,   60),   # 15 req / min  (Gemini Suggestions guard)
     ('/api/writing',                   30,   60),   # 30 req / min  (general writing routes)
-    ('/api/vocab/ai-extract-file',      5,   60),   # 5  req / min  (Gemini Vision/File OCR guard)
     ('/api/vocab/ai-extract',          10,   60),   # 10 req / min  (Gemini Text AI extraction guard)
-    ('/api/vocab/extract-text',        15,   60),   # 15 req / min  (Doc parser/extraction guard)
     ('/api/vocab',                    120,   60),   # 120 req / min
     ('/api/lesson/preview',            20,   60),   # 20 req / min
     ('/api/lesson/start',              15,   60),   # 15 req / min

@@ -6,6 +6,7 @@ import { ReaderPasteSection } from "../components/Reader/ReaderPasteSection";
 import { PdfPageNavigation } from "../components/Reader/PdfPageNavigation";
 import { SAMPLE_ARTICLE, sanitizePastedHtml } from "../utils/readerUtils";
 import { processReaderArticle } from "../utils/readerHtmlProcessor";
+import { escapeHtml } from "../utils/pdfReaderUtils";
 import { useReaderSpeech } from "../hooks/useReaderSpeech";
 import { usePdfReader } from "../hooks/usePdfReader";
 import { stopEdgeAudio } from "../services/edgeTtsService";
@@ -99,7 +100,7 @@ export function SmartReaderPage({ isActive = true }) {
     if (!clean.includes("<p>") && !clean.includes("<div>") && !clean.includes("<h")) {
       clean = clean
         .split(/\n\s*\n/)
-        .map((p) => `<p>${p.trim().replace(/\n/g, "<br> ")}</p>`)
+        .map((p) => `<p>${escapeHtml(p.trim()).replace(/\n/g, "<br> ")}</p>`)
         .join("");
     } else {
       clean = sanitizePastedHtml(clean);

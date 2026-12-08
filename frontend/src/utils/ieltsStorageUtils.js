@@ -16,7 +16,6 @@ export const canUseIeltsAiGrading = (user) => {
     return true;
   }
   const email = (user.email || "").toLowerCase().trim();
-  const handle = email.split("@")[0];
 
   const allowedEmails = [
     "itdaogroup@gmail.com",
@@ -24,14 +23,8 @@ export const canUseIeltsAiGrading = (user) => {
     "vuthiquynhtrangbl6d@gmail.com",
     "vuthiquynhtrang@gmail.com"
   ];
-  const allowedHandles = [
-    "itdaogroup",
-    "tranhuunam23022000",
-    "vuthiquynhtrang",
-    "vuthiquynhtrangbl6d"
-  ];
-
-  return allowedEmails.includes(email) || allowedHandles.includes(handle);
+  // Full address only: matching the part before "@" would accept e.g. itdaogroup@any-domain.com
+  return allowedEmails.includes(email);
 };
 
 /**

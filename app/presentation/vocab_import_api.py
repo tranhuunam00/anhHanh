@@ -1,7 +1,6 @@
 """Vocabulary AI Extraction and Batch Import API Endpoints."""
 import logging
-from typing import Optional, List
-from fastapi import APIRouter, Depends, HTTPException, status, UploadFile, File, Form
+from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, func
 
@@ -19,12 +18,6 @@ from app.presentation.vocab_schemas import (
 from app.application.vocab_import_service import (
     check_vocabulary_duplicates_data,
     plan_batch_import,
-)
-from app.application.vocab_file_service import (
-    validate_file_extension,
-    prepare_file_for_ai_extraction,
-    MAX_FILE_BYTES,
-    ALLOWED_EXTENSIONS,
 )
 
 logger = logging.getLogger(__name__)
@@ -56,147 +49,6 @@ async def ai_extract_vocabulary_from_text(
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=f"Lỗi AI trích xuất từ vựng: {str(e)}"
-        )
-
-
-@router.post('/extract-text')
-async def extract_text_from_file_endpoint(
-    file: UploadFile = File(...),
-    start_page: Optional[int] = Form(None),
-    end_page: Optional[int] = Form(None),
-    current_user: User = Depends(require_ai_import_permission)
-):
-    """Extract raw text from document without invoking AI."""
-    filename = file.filename or "uploaded_document"
-    if not validate_file_extension(filename):
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail=f"Định dạng tệp không được hỗ trợ. Vui lòng tải lên tệp: {', '.join(ALLOWED_EXTENSIONS)}"
-        )
-
-    try:
-        content_bytes = await file.read()
-        is_image_file = any(filename.lower().endswith(ext) for ext in (".png", ".jpg", ".jpeg", ".webp"))
-        if is_image_file:
-            return {
-                'success': True,
-                'filename': filename,
-                'is_image': True,
-                'is_scanned': False,
-                'text': '',
-                'word_count': 0,
-                'char_count': 0,
-                'message': 'Tệp hình ảnh - sẽ dùng Gemini Vision OCR khi bấm phân tích AI.'
-            }
-
-        extracted_text = AIVocabService.extract_text_from_file(
-            content_bytes,
-            filename,
-            start_page=start_page,
-            end_page=end_page
-        )
-        words = extracted_text.split() if extracted_text else []
-        return {
-            'success': True,
-            'filename': filename,
-            'is_image': False,
-            'is_scanned': False,
-            'text': extracted_text or "",
-            'word_count': len(words),
-            'char_count': len(extracted_text) if extracted_text else 0
-        }
-    except RuntimeError as re_err:
-        err_msg = str(re_err)
-        if "không chứa lớp văn bản" in err_msg or "scan" in err_msg.lower():
-            return {
-                'success': True,
-                'filename': filename,
-                'is_image': False,
-                'is_scanned': True,
-                'text': "",
-                'word_count': 0,
-                'char_count': 0,
-                'message': err_msg
-            }
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=err_msg)
-    except Exception as e:
-        logger.error(f"Error in extract_text_from_file_endpoint: {e}")
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail=f"Không thể đọc trích xuất tệp: {str(e)}"
-        )
-
-
-@router.post('/ai-extract-file')
-async def ai_extract_vocabulary_from_file(
-    file: UploadFile = File(...),
-    start_page: Optional[int] = Form(None),
-    end_page: Optional[int] = Form(None),
-    source_lang: Optional[str] = Form("en"),
-    target_lang: Optional[str] = Form("vi"),
-    vocab_level: Optional[str] = Form("intermediate"),
-    current_user: User = Depends(require_ai_import_permission)
-):
-    """AI Vocabulary Extraction from file with Gemini Vision OCR support."""
-    filename = file.filename or "uploaded_document"
-    if not validate_file_extension(filename):
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail=f"Định dạng tệp không được hỗ trợ. Vui lòng tải lên tệp: {', '.join(ALLOWED_EXTENSIONS)}"
-        )
-
-    try:
-        content_bytes = await file.read()
-        if len(content_bytes) > MAX_FILE_BYTES:
-            raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail="Kích thước tệp gửi lên máy chủ vượt quá giới hạn 5MB."
-            )
-
-        extracted_text, images = prepare_file_for_ai_extraction(
-            content_bytes,
-            filename,
-            start_page=start_page,
-            end_page=end_page
-        )
-
-        if not extracted_text and not images:
-            raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail="Không thể đọc nội dung văn bản từ tệp này."
-            )
-
-        # Security guard: limit extracted text length and images count to prevent token exhaustion / DoS
-        safe_text = (extracted_text or "")[:50000]
-        safe_images = images[:10] if images else None
-
-        items = await AIVocabService.extract_vocabulary(
-            text=safe_text,
-            source_lang=source_lang or "en",
-            target_lang=target_lang or "vi",
-            mode="auto",
-            vocab_level=vocab_level or "intermediate",
-            images=safe_images
-        )
-
-        return {
-            'success': True,
-            'filename': filename,
-            'source_lang': source_lang or "en",
-            'vocab_level': vocab_level or "intermediate",
-            'raw_text_length': len(extracted_text) if extracted_text else 0,
-            'vision_ocr_used': bool(images),
-            'items': items,
-            'total': len(items),
-            'operator': current_user.email
-        }
-    except HTTPException:
-        raise
-    except Exception as e:
-        logger.error(f"AI file extraction error on '{filename}': {e}")
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Lỗi khi xử lý tệp '{filename}': {str(e)}"
         )
 
 

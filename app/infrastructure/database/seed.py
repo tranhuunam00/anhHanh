@@ -66,7 +66,8 @@ async def seed_super_admin(session: AsyncSession) -> None:
             continue
         res = await session.execute(select(User).where(User.email == email_addr))
         u = res.scalar_one_or_none()
-        if u and u.role != 'ADMIN':
+        # Only promote accounts whose ownership is proven: linked to Google, or the env-seeded admin.
+        if u and u.role != 'ADMIN' and (u.google_id or email_addr == admin_email):
             u.role = 'ADMIN'
             await session.commit()
             logger.info(f'Promoted {email_addr} to ADMIN role.')

@@ -25,12 +25,37 @@ ADMIN_EMAILS = {
     'tranhuunam23022000@gmail.com',
     'vuthiquynhtrangbl6d@gmail.com'
 }
-JWT_SECRET = os.getenv('JWT_SECRET')
-if not JWT_SECRET:
-    if os.getenv('NODE_ENV') == 'production':
-        raise RuntimeError("CRITICAL SECURITY ERROR: JWT_SECRET must be configured in environment variables for production!")
-    JWT_SECRET = 'dev_secret_key_daily_dictation_insecure_fallback_2026'
-    logger.warning("JWT_SECRET environment variable not configured. Using temporary dev fallback secret.")
+# Privileged accounts (ADMIN role / AI features) may only be claimed through a verified
+# identity (Google sign-in) — never by typing the address into the password register form.
+PRIVILEGED_EMAILS = ADMIN_EMAILS | {'vuthiquynhtrang@gmail.com'}
+
+_DEV_JWT_FALLBACK_SECRET = 'dev_secret_key_daily_dictation_insecure_fallback_2026'
+_PLACEHOLDER_JWT_SECRETS = {'your_secure_256bit_jwt_secret_key_here', 'changeme', 'secret'}
+MIN_JWT_SECRET_LENGTH = 32
+
+
+def resolve_jwt_secret(secret: Optional[str], node_env: Optional[str]) -> str:
+    """Return the JWT signing secret, failing closed outside explicit development/test environments.
+
+    A missing, placeholder or short secret is only tolerated when NODE_ENV is explicitly
+    'development' or 'test'; any other value (including unset) raises RuntimeError so a
+    misconfigured production deploy can never sign tokens with a public fallback key.
+    """
+    env = (node_env or '').strip().lower()
+    value = (secret or '').strip()
+    is_weak = (not value) or value in _PLACEHOLDER_JWT_SECRETS or len(value) < MIN_JWT_SECRET_LENGTH
+    if not is_weak:
+        return value
+    if env in ('development', 'test'):
+        logger.warning("JWT_SECRET missing or weak. Using insecure dev fallback secret (development/test only).")
+        return value or _DEV_JWT_FALLBACK_SECRET
+    raise RuntimeError(
+        "CRITICAL SECURITY ERROR: JWT_SECRET must be set to a strong random value "
+        f"(>= {MIN_JWT_SECRET_LENGTH} chars). Set NODE_ENV=development to use the dev fallback locally."
+    )
+
+
+JWT_SECRET = resolve_jwt_secret(os.getenv('JWT_SECRET'), os.getenv('NODE_ENV'))
 
 JWT_ALGORITHM = 'HS256'
 # Mặc định thời hạn token lưu trữ là 30 ngày (720 giờ = 1 tháng)
@@ -97,16 +122,22 @@ async def register_user_account(
     if len(password) < 6:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail='Mật khẩu phải có ít nhất 6 ký tự')
 
+    if cleaned_email in PRIVILEGED_EMAILS:
+        # Email ownership is not verified on password sign-up, so reserved addresses must use Google.
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail='Email này chỉ được đăng nhập bằng Google.'
+        )
+
     result = await db.execute(select(User).where(User.email == cleaned_email))
     if result.scalar_one_or_none():
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail='Email này đã được đăng ký')
 
-    role = 'ADMIN' if cleaned_email in ADMIN_EMAILS else 'USER'
     new_user = User(
         email=cleaned_email,
         password_hash=hash_password(password),
         name=name.strip() or cleaned_email.split('@')[0],
-        role=role
+        role='USER'
     )
     db.add(new_user)
     await db.flush()
@@ -132,6 +163,18 @@ async def authenticate_user_email(db: AsyncSession, email: str, password: str) -
     return user
 
 
+def is_google_email_verified(id_info: dict) -> bool:
+    """Return True only when the Google ID token explicitly marks the email as verified."""
+    if not isinstance(id_info, dict):
+        return False
+    value = id_info.get('email_verified')
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, str):
+        return value.strip().lower() == 'true'
+    return False
+
+
 async def authenticate_google_user(db: AsyncSession, credential: str) -> User:
     id_info = await verify_google_credential(credential)
     google_id = id_info.get('sub')
@@ -141,6 +184,8 @@ async def authenticate_google_user(db: AsyncSession, credential: str) -> User:
 
     if not email or not google_id:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail='Invalid Google token payload')
+    if not is_google_email_verified(id_info):
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail='Email Google chưa được xác minh')
 
     result = await db.execute(select(User).where((User.google_id == google_id) | (User.email == email)))
     user = result.scalar_one_or_none()
@@ -148,6 +193,10 @@ async def authenticate_google_user(db: AsyncSession, credential: str) -> User:
     if user:
         if not user.google_id:
             user.google_id = google_id
+            # Anti pre-account-takeover: anyone could have registered this email with a password
+            # before its real owner signed in with Google. Google has now proven ownership, so
+            # drop the unverified password so a squatter can no longer log in.
+            user.password_hash = None
         if picture and not user.avatar_url:
             user.avatar_url = picture
         if email in ADMIN_EMAILS and user.role != 'ADMIN':

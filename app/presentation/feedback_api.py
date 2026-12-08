@@ -102,6 +102,8 @@ async def get_image(filename: str):
             media_type=content_type,
             headers={
                 "Cache-Control": "public, max-age=86400",
+                "X-Content-Type-Options": "nosniff",
+                "Content-Security-Policy": "default-src 'none'; img-src 'self'; sandbox",
             },
         )
     except FileNotFoundError:

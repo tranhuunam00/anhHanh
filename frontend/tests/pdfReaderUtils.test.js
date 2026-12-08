@@ -5,6 +5,7 @@ import {
   cleanPdfText,
   formatPdfPageToHtml,
   formatFileSize,
+  escapeHtml,
 } from "../src/utils/pdfReaderUtils.js";
 
 describe("pdfReaderUtils Unit Tests", () => {
@@ -89,6 +90,42 @@ describe("pdfReaderUtils Unit Tests", () => {
     test("handles null and undefined safely without throwing", () => {
       const htmlNull = formatPdfPageToHtml(null);
       assert.ok(htmlNull.includes("không có văn bản"));
+    });
+  });
+
+  describe("escapeHtml", () => {
+    test("escapes all HTML special characters (happy path)", () => {
+      assert.equal(escapeHtml(`<a href="x">Tom & Jerry's</a>`), "&lt;a href=&quot;x&quot;&gt;Tom &amp; Jerry&#39;s&lt;/a&gt;");
+    });
+
+    test("returns plain text unchanged and ampersand escaped first (no double escaping of input)", () => {
+      assert.equal(escapeHtml("Hello world"), "Hello world");
+      assert.equal(escapeHtml("&lt;"), "&amp;lt;");
+    });
+
+    test("handles empty, null, undefined and non-string input", () => {
+      assert.equal(escapeHtml(""), "");
+      assert.equal(escapeHtml(null), "");
+      assert.equal(escapeHtml(undefined), "");
+      assert.equal(escapeHtml(42), "42");
+      assert.equal(typeof escapeHtml(0), "string");
+    });
+  });
+
+  describe("formatPdfPageToHtml XSS safety", () => {
+    test("escapes markup embedded in PDF text so it cannot execute", () => {
+      const html = formatPdfPageToHtml(`<img src=x onerror="alert(1)">
+
+Safe paragraph.`, 1, 1);
+      assert.ok(!html.includes("<img"));
+      assert.ok(html.includes("&lt;img src=x onerror=&quot;alert(1)&quot;&gt;"));
+      assert.ok(html.includes("<p>Safe paragraph.</p>"));
+    });
+
+    test("escapes markup in the single-paragraph fallback path", () => {
+      const html = formatPdfPageToHtml("<script>alert(1)</script>", null, null);
+      assert.ok(!html.includes("<script>"));
+      assert.ok(html.startsWith("<p>&lt;script&gt;"));
     });
   });
 

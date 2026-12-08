@@ -1,4 +1,4 @@
-import { getWordVariants, groupBlockIntoSentences, splitTextIntoSentences, isSilentOrDivider } from "./readerUtils.js";
+import { getWordVariants, groupBlockIntoSentences, splitTextIntoSentences, isSilentOrDivider, sanitizePastedHtml } from "./readerUtils.js";
 
 /**
  * Parses article HTML, marks saved vocabulary words, and segments into sentences with timing metadata.
@@ -34,7 +34,7 @@ export function processReaderArticle(articleHtml, savedVocabMap = {}) {
       return { index: idx, text: s, wordCount, duration, startTime, endTime };
     });
     return {
-      processedHtml: articleHtml,
+      processedHtml: sanitizePastedHtml(articleHtml),
       matchedWords: [],
       totalWordsCount: words.length,
       sentencesList,
@@ -43,7 +43,9 @@ export function processReaderArticle(articleHtml, savedVocabMap = {}) {
 
   try {
     const parser = new DOMParser();
-    const doc = parser.parseFromString(articleHtml, "text/html");
+    // Defense in depth: article HTML may come from PDFs, pasted content or localStorage, so strip
+    // scripts, event handlers and javascript: URLs before it is rendered via dangerouslySetInnerHTML.
+    const doc = parser.parseFromString(sanitizePastedHtml(articleHtml), "text/html");
     const matchedSet = new Map();
     let totalWordCount = 0;
 
@@ -245,6 +247,6 @@ export function processReaderArticle(articleHtml, savedVocabMap = {}) {
     };
   } catch (e) {
     console.error("Error processing reader HTML:", e);
-    return { processedHtml: articleHtml, matchedWords: [], totalWordsCount: 0, sentencesList: [] };
+    return { processedHtml: sanitizePastedHtml(articleHtml), matchedWords: [], totalWordsCount: 0, sentencesList: [] };
   }
 }

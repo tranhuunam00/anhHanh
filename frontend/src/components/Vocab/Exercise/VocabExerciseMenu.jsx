@@ -43,14 +43,8 @@ export const VocabExerciseMenu = ({
   onClose,
   user = null,
 }) => {
-  const isAIAuthorized = Boolean(
-    user?.can_use_ai_import ||
-      user?.can_use_ai_writing ||
-      (user?.email &&
-        ["tranhuunam23022000", "vuthiquynhtrang", "vuthiquynhtrangbl6d"].includes(
-          user.email.toLowerCase().split("@")[0]
-        ))
-  );
+  // Permission is decided by the backend (full-email allowlist)
+  const isAIAuthorized = Boolean(user?.can_use_ai_import || user?.can_use_ai_writing);
 
   const getFormatLabel = () => {
     switch (selectedFormat) {

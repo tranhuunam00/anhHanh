@@ -90,5 +90,34 @@ describe("readerHtmlProcessor Unit Tests", () => {
       globalThis.Node = oldNode;
     }
   });
-});
 
+  it("DOM mode: strips event handlers and scripts from article HTML before rendering", async () => {
+    const { JSDOM } = await import("jsdom");
+    const dom = new JSDOM();
+    const oldWindow = globalThis.window;
+    const oldDOMParser = globalThis.DOMParser;
+    const oldNodeFilter = globalThis.NodeFilter;
+    const oldNode = globalThis.Node;
+    try {
+      globalThis.window = dom.window;
+      globalThis.DOMParser = dom.window.DOMParser;
+      globalThis.NodeFilter = dom.window.NodeFilter;
+      globalThis.Node = dom.window.Node;
+      const html = `<p>Read this sentence.</p><img src=x onerror="steal()"><script>steal()</script>`;
+      const result = processReaderArticle(html, {});
+      assert.ok(!/onerror/i.test(result.processedHtml));
+      assert.ok(!/<script/i.test(result.processedHtml));
+      assert.ok(result.processedHtml.includes("Read this sentence."));
+    } finally {
+      globalThis.window = oldWindow;
+      globalThis.DOMParser = oldDOMParser;
+      globalThis.NodeFilter = oldNodeFilter;
+      globalThis.Node = oldNode;
+    }
+  });
+
+  it("fallback mode: sanitizes processedHtml when DOMParser is unavailable", () => {
+    const result = processReaderArticle(`<p onclick="steal()">Hi there.</p>`, {});
+    assert.ok(!/onclick/i.test(result.processedHtml));
+  });
+});

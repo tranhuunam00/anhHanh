@@ -24,6 +24,15 @@ def generate_uuid() -> str:
     return str(uuid.uuid4())
 
 
+
+# Accounts allowed to use paid Gemini AI features (vocab import, writing coach).
+AI_ALLOWED_EMAILS = frozenset({
+    'itdaogroup@gmail.com',
+    'tranhuunam23022000@gmail.com',
+    'vuthiquynhtrang@gmail.com',
+    'vuthiquynhtrangbl6d@gmail.com',
+})
+
 class User(Base):
     __tablename__ = 'users'
 
@@ -53,14 +62,9 @@ class User(Base):
     def can_use_ai_import(self) -> bool:
         if not self.email:
             return False
-        em = self.email.strip().lower()
-        handle = em.split('@')[0]
-        # Strictly allow only 3 designated accounts:
-        # 1. itdaogroup@gmail.com
-        # 2. tranhuunam23022000@gmail.com
-        # 3. vuthiquynhtrangbl6d@gmail.com (and alias vuthiquynhtrang@gmail.com)
-        allowed_handles = {'itdaogroup', 'tranhuunam23022000', 'vuthiquynhtrang', 'vuthiquynhtrangbl6d'}
-        return handle in allowed_handles
+        # Compare the FULL address: matching only the part before "@" let anyone register
+        # e.g. itdaogroup@attacker.com and unlock the paid AI features.
+        return self.email.strip().lower() in AI_ALLOWED_EMAILS
 
 
     @property

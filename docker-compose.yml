@@ -8,7 +8,9 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
       POSTGRES_DB: ${POSTGRES_DB:-dailydictation}
     ports:
-      - "${DB_PORT:-5444}:5432"
+      # Bound to loopback only: the DB must never be reachable from the internet
+      # (Docker-published ports bypass UFW). Override DB_BIND_HOST only behind a firewall.
+      - "${DB_BIND_HOST:-127.0.0.1}:${DB_PORT:-5444}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -23,8 +25,10 @@ services:
     restart: always
     command: server /data --address ":9100" --console-address ":9101"
     ports:
-      - "${MINIO_PORT:-9100}:9100"
-      - "${MINIO_CONSOLE_PORT:-9101}:9101"
+      # Loopback only: images are served through /api/feedback/images, so neither the S3 API
+      # nor the admin console needs public exposure.
+      - "${MINIO_BIND_HOST:-127.0.0.1}:${MINIO_PORT:-9100}:9100"
+      - "${MINIO_BIND_HOST:-127.0.0.1}:${MINIO_CONSOLE_PORT:-9101}:9101"
     environment:
       MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
       MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin123}

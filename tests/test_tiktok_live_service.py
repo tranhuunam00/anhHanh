@@ -131,9 +131,15 @@ class TestTikTokLiveApiEndpoints:
 
     @pytest.fixture(autouse=True)
     def setup_client(self):
+        from types import SimpleNamespace
         from starlette.testclient import TestClient
         from server import app
+        from app.application.auth_service import require_admin
+        # Control endpoints are admin-only; simulate an authenticated admin operator here.
+        app.dependency_overrides[require_admin] = lambda: SimpleNamespace(id="admin-test", role="ADMIN")
         self.client = TestClient(app)
+        yield
+        app.dependency_overrides.pop(require_admin, None)
 
     def test_get_snapshot_success(self):
         res = self.client.get("/api/tiktok-live/snapshot")
@@ -295,14 +301,67 @@ class TestTikTokLiveTimerConfiguration:
 
     def test_set_timer_api(self):
         from starlette.testclient import TestClient
+        from types import SimpleNamespace
         from server import app
-        client = TestClient(app)
-        res = client.post("/api/tiktok-live/set-timer", json={"timer_seconds": 30})
+        from app.application.auth_service import require_admin
+        app.dependency_overrides[require_admin] = lambda: SimpleNamespace(id="admin-test", role="ADMIN")
+        try:
+            client = TestClient(app)
+            res = client.post("/api/tiktok-live/set-timer", json={"timer_seconds": 30})
+        finally:
+            app.dependency_overrides.pop(require_admin, None)
         assert res.status_code == 200
         data = res.json()
         assert data["status"] == "success"
         assert data["event"]["custom_timer_seconds"] == 30
 
 
+class TestTikTokLiveApiAuthorization:
+    """Control endpoints must reject anonymous and non-admin callers; read endpoints stay public."""
 
+    @pytest.fixture(autouse=True)
+    def setup_client(self):
+        from starlette.testclient import TestClient
+        from server import app
+        self.app = app
+        self.client = TestClient(app)
+
+    @pytest.mark.parametrize("path,body", [
+        ("/api/tiktok-live/connect", {"unique_id": "someone"}),
+        ("/api/tiktok-live/disconnect", None),
+        ("/api/tiktok-live/start-round", None),
+        ("/api/tiktok-live/end-round", None),
+        ("/api/tiktok-live/next-question", None),
+        ("/api/tiktok-live/prev-question", None),
+        ("/api/tiktok-live/set-topic", {"topic_id": "all"}),
+        ("/api/tiktok-live/set-timer", {"timer_seconds": 20}),
+        ("/api/tiktok-live/simulate", {"event_type": "gift", "diamond_count": 999}),
+    ])
+    def test_anonymous_control_is_rejected(self, path, body):
+        res = self.client.post(path, json=body) if body is not None else self.client.post(path)
+        assert res.status_code == 401
+
+    def test_non_admin_control_is_forbidden(self):
+        from types import SimpleNamespace
+        from app.application.auth_service import get_current_user
+        self.app.dependency_overrides[get_current_user] = lambda: SimpleNamespace(id="u1", role="USER")
+        try:
+            res = self.client.post("/api/tiktok-live/start-round")
+            assert res.status_code == 403
+        finally:
+            self.app.dependency_overrides.pop(get_current_user, None)
+
+    def test_public_read_endpoints_need_no_auth(self):
+        assert self.client.get("/api/tiktok-live/snapshot").status_code == 200
+        assert self.client.get("/api/tiktok-live/topics").status_code == 200
+
+    def test_websocket_ignores_control_commands(self):
+        from app.application.tiktok_live_service import active_live_session
+        before = (active_live_session.current_question_index, dict(active_live_session.leaderboard))
+        with self.client.websocket_connect("/api/tiktok-live/ws") as ws:
+            assert ws.receive_json()["type"] == "SNAPSHOT"
+            ws.send_json({"action": "NEXT_QUESTION"})
+            ws.send_json({"action": "SIMULATE_COMMENT", "user_id": "x", "comment": "A"})
+        after = (active_live_session.current_question_index, dict(active_live_session.leaderboard))
+        assert before == after
 

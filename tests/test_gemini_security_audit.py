@@ -112,19 +112,6 @@ class TestAIRouteRateLimiting:
         assert limited is True
         assert "Gioi han: 10 lan / 60s" in detail
 
-    def test_vocab_ai_extract_file_rate_limit_5_per_minute(self):
-        ip = "192.168.1.20"
-        path = "/api/vocab/ai-extract-file"
-
-        for i in range(5):
-            limited, detail = _is_rate_limited(ip, path, "POST")
-            assert limited is False, f"Request {i+1} should be permitted"
-
-        # 6th request must be blocked
-        limited, detail = _is_rate_limited(ip, path, "POST")
-        assert limited is True
-        assert "Gioi han: 5 lan / 60s" in detail
-
     def test_vocab_ai_extract_rate_limit_10_per_minute(self):
         ip = "192.168.1.30"
         path = "/api/vocab/ai-extract"
@@ -165,7 +152,7 @@ class TestPayloadGuardAndHeaders:
         scope = {
             "type": "http",
             "method": "POST",
-            "path": "/api/vocab/ai-extract-file",
+            "path": "/api/vocab/ai-extract",
             "headers": [(b"content-length", str(6 * 1024 * 1024).encode())],
         }
         req = Request(scope)

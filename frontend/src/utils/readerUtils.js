@@ -16,6 +16,28 @@ export const SAMPLE_ARTICLE = `
 <p>The meteorological agency advised local residents to stay alert against potential flash floods, landslides, and high winds during the extreme weather interval.</p>
 `;
 
+const URL_ATTRS = new Set(["href", "src", "xlink:href", "action", "formaction", "srcset", "poster", "background"]);
+
+/**
+ * Checks whether a URL attribute value is safe to keep in reader HTML.
+ * Blocks javascript:/vbscript: schemes and any data: URL except inline images on <img src>.
+ * @param {string} value Attribute value
+ * @param {string} tagName Lower-case tag name
+ * @param {string} attrName Lower-case attribute name
+ * @returns {boolean}
+ */
+export function isSafeUrlValue(value, tagName = "", attrName = "") {
+  if (value === null || value === undefined) return true;
+  // Browsers ignore control chars & whitespace inside a scheme (e.g. "java\tscript:"), so strip them first
+  // eslint-disable-next-line no-control-regex
+  const normalized = String(value).replace(/[\u0000- \u007f-\u009f]/g, "").toLowerCase();
+  if (normalized.startsWith("javascript:") || normalized.startsWith("vbscript:")) return false;
+  if (normalized.startsWith("data:")) {
+    return tagName === "img" && attrName === "src" && /^data:image\/(png|jpe?g|gif|webp|avif|bmp)[;,]/.test(normalized);
+  }
+  return true;
+}
+
 /**
  * Clean & sanitize pasted HTML safely using DOMParser
  * @param {string} rawHtml
@@ -28,7 +50,9 @@ export function sanitizePastedHtml(rawHtml) {
     return rawHtml
       .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, "")
       .replace(/<style\b[^<]*(?:(?!<\/style>)<[^<]*)*<\/style>/gi, "")
-      .replace(/<iframe\b[^<]*(?:(?!<\/iframe>)<[^<]*)*<\/iframe>/gi, "");
+      .replace(/<iframe\b[^<]*(?:(?!<\/iframe>)<[^<]*)*<\/iframe>/gi, "")
+      .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "")
+      .replace(/\s(href|src|xlink:href|action|formaction)\s*=\s*("\s*(javascript|vbscript):[^"]*"|'\s*(javascript|vbscript):[^']*'|(javascript|vbscript):[^\s>]*)/gi, "");
   }
 
   try {
@@ -36,7 +60,9 @@ export function sanitizePastedHtml(rawHtml) {
     const doc = parser.parseFromString(rawHtml, "text/html");
 
     // Remove unsafe or noisy tags
-    const unsafeTags = doc.querySelectorAll("script, style, iframe, object, embed, form, input, button, textarea, meta, link");
+    const unsafeTags = doc.querySelectorAll(
+      "script, style, iframe, frame, frameset, object, embed, applet, form, input, button, textarea, select, meta, link, base, svg, math, template, noscript"
+    );
     unsafeTags.forEach((el) => el.remove());
 
     // Handle lazy loaded images from news sites (data-src, data-original, srcset)
@@ -59,6 +85,10 @@ export function sanitizePastedHtml(rawHtml) {
         const name = attr.name.toLowerCase();
         if (name.startsWith("on")) {
           el.removeAttribute(attr.name);
+          return;
+        }
+        if (URL_ATTRS.has(name) && !isSafeUrlValue(attr.value, el.tagName.toLowerCase(), name)) {
+          el.removeAttribute(attr.name);
         }
       });
 
@@ -80,7 +110,7 @@ export function sanitizePastedHtml(rawHtml) {
     return doc.body.innerHTML || "";
   } catch (err) {
     console.error("Sanitizing HTML error:", err);
-    return rawHtml;
+    return "";
   }
 }
 

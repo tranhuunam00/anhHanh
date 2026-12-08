@@ -18,6 +18,22 @@ export function validatePageNumber(page, totalPages = 1) {
 }
 
 /**
+ * Escapes HTML special characters so untrusted plain text (PDF text, pasted text)
+ * can be safely embedded inside an HTML string without being parsed as markup.
+ * @param {string} text
+ * @returns {string}
+ */
+export function escapeHtml(text) {
+  if (text === null || text === undefined) return "";
+  return String(text)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+/**
  * Cleans PDF text anomalies such as hyphenated line-breaks and excessive spaces
  * @param {string} rawText
  * @returns {string}
@@ -60,11 +76,11 @@ export function formatPdfPageToHtml(rawText, pageNumber = null, totalPages = nul
     .map((p) => {
       // Replace single newlines within paragraph with spaces to preserve flow
       const unifiedLine = p.replace(/\n+/g, " ");
-      return `<p>${unifiedLine}</p>`;
+      return `<p>${escapeHtml(unifiedLine)}</p>`;
     })
     .join("\n");
 
-  return paragraphsHtml || `<p>${cleaned}</p>`;
+  return paragraphsHtml || `<p>${escapeHtml(cleaned)}</p>`;
 }
 
 /**

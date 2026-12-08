@@ -27,6 +27,9 @@ describe("ieltsStorageUtils - canUseIeltsAiGrading", () => {
     assert.equal(canUseIeltsAiGrading(null), false);
     assert.equal(canUseIeltsAiGrading(undefined), false);
     assert.equal(canUseIeltsAiGrading({ email: "student_ielts@gmail.com" }), false);
+    // Same handle on another domain must not be granted access
+    assert.equal(canUseIeltsAiGrading({ email: "itdaogroup@attacker.com" }), false);
+    assert.equal(canUseIeltsAiGrading({ email: "tranhuunam23022000@evil.io" }), false);
   });
 });
 

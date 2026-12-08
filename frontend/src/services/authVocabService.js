@@ -19,8 +19,6 @@ export {
 // Re-export AI extraction and batch import functions for backward compatibility
 export {
   aiExtractVocabFromText,
-  extractTextFromFile,
-  aiExtractVocabFromFile,
   checkVocabDuplicates,
   batchImportVocab,
 } from "./vocabImportService.js";

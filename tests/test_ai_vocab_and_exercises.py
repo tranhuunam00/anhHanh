@@ -15,8 +15,9 @@ def test_user_can_use_ai_import_permissions():
     assert is_ai_import_allowed(user2) is True
     assert user2.can_use_ai_import is True
 
-    assert is_ai_import_allowed(user3) is True
-    assert user3.can_use_ai_import is True
+    # Same handle on a different domain must NOT be allowed (full-email allowlist)
+    assert is_ai_import_allowed(user3) is False
+    assert user3.can_use_ai_import is False
 
     # Other regular users or non-authorized admins must be False
     assert is_ai_import_allowed(user4) is False

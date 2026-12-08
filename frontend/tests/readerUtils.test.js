@@ -2,6 +2,7 @@ import test, { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import {
   sanitizePastedHtml,
+  isSafeUrlValue,
   getWordVariants,
   splitTextIntoSentences,
   formatTime,
@@ -357,6 +358,73 @@ describe("readerUtils Unit Tests", () => {
       const clean = sanitizePastedHtml(dirty);
       assert.ok(!clean.includes("<script>"));
       assert.ok(clean.includes("<p>Hello world</p>"));
+    });
+  });
+
+  describe("isSafeUrlValue", () => {
+    it("allows normal http(s), relative and anchor URLs (happy path)", () => {
+      assert.equal(isSafeUrlValue("https://example.com/a", "a", "href"), true);
+      assert.equal(isSafeUrlValue("/relative/path", "a", "href"), true);
+      assert.equal(isSafeUrlValue("#section", "a", "href"), true);
+    });
+
+    it("blocks javascript: and vbscript: including case and whitespace obfuscation", () => {
+      assert.equal(isSafeUrlValue("javascript:alert(1)", "a", "href"), false);
+      assert.equal(isSafeUrlValue("  JavaScript:alert(1)", "a", "href"), false);
+      assert.equal(isSafeUrlValue("java	script:alert(1)", "a", "href"), false);
+      assert.equal(isSafeUrlValue("vbscript:msgbox(1)", "img", "src"), false);
+    });
+
+    it("allows data:image only on img src and blocks other data: URLs", () => {
+      assert.equal(isSafeUrlValue("data:image/png;base64,AAAA", "img", "src"), true);
+      assert.equal(isSafeUrlValue("data:image/svg+xml;base64,AAAA", "img", "src"), false);
+      assert.equal(isSafeUrlValue("data:text/html,<script>1</script>", "a", "href"), false);
+      assert.equal(isSafeUrlValue("data:image/png;base64,AAAA", "a", "href"), false);
+    });
+
+    it("treats null/undefined/empty as safe (attribute carries no URL)", () => {
+      assert.equal(isSafeUrlValue(null), true);
+      assert.equal(isSafeUrlValue(undefined), true);
+      assert.equal(isSafeUrlValue(""), true);
+    });
+  });
+
+  describe("sanitizePastedHtml XSS hardening", () => {
+    it("fallback (no DOMParser) strips event handlers and javascript: URLs", () => {
+      const out = sanitizePastedHtml(`<img src=x onerror="alert(1)"><a href="javascript:alert(1)">x</a><p onclick='y()'>ok</p>`);
+      assert.ok(!/onerror|onclick/i.test(out));
+      assert.ok(!/javascript:/i.test(out));
+      assert.ok(out.includes("ok"));
+    });
+
+    it("DOM mode removes handlers, dangerous tags and unsafe URLs but keeps safe content", async () => {
+      const { JSDOM } = await import("jsdom");
+      const dom = new JSDOM();
+      const oldWindow = globalThis.window;
+      const oldDOMParser = globalThis.DOMParser;
+      try {
+        globalThis.window = dom.window;
+        globalThis.DOMParser = dom.window.DOMParser;
+        const dirty = [
+          `<p onmouseover="steal()">Hello</p>`,
+          `<img src="x" onerror="steal()">`,
+          `<a href="javascript:steal()">bad</a>`,
+          `<a href="https://ok.example">good</a>`,
+          `<svg><script>steal()</script></svg>`,
+          `<iframe src="https://evil"></iframe>`,
+          `<base href="https://evil/">`,
+        ].join("");
+        const out = sanitizePastedHtml(dirty);
+        assert.ok(!/on(mouseover|error)=/i.test(out));
+        assert.ok(!/javascript:/i.test(out));
+        assert.ok(!/<svg|<iframe|<base|<script/i.test(out));
+        assert.ok(out.includes("Hello"));
+        assert.ok(out.includes('href="https://ok.example"'));
+        assert.ok(out.includes('rel="noopener noreferrer"'));
+      } finally {
+        globalThis.window = oldWindow;
+        globalThis.DOMParser = oldDOMParser;
+      }
     });
   });
 

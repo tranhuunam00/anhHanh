@@ -13,10 +13,6 @@ from app.application.vocab_import_service import (
     check_vocabulary_duplicates_data,
     plan_batch_import,
 )
-from app.application.vocab_file_service import (
-    validate_file_extension,
-    prepare_file_for_ai_extraction,
-)
 from app.presentation.vocab_api_helpers import (
     format_definition_as_context,
     fetch_dictionary_example_sentence,
@@ -210,32 +206,6 @@ def test_plan_batch_import_auto_phonetic_enrichment():
     )
     assert plan["added_count"] == 1
     assert plan["to_add"][0]["phonetic"] == "/ˈel.ə.kwənt/"
-
-
-# ============================================================================
-# 4. File Validation and Preprocessing Unit Tests
-# ============================================================================
-
-def test_validate_file_extension():
-    """Test allowed and disallowed file extension recognition."""
-    assert validate_file_extension("document.pdf") is True
-    assert validate_file_extension("notes.DOCX") is True
-    assert validate_file_extension("list.txt") is True
-    assert validate_file_extension("scan.PNG") is True
-    assert validate_file_extension("data.csv") is True
-
-    assert validate_file_extension("script.exe") is False
-    assert validate_file_extension("archive.zip") is False
-    assert validate_file_extension("audio.mp3") is False
-
-
-def test_prepare_file_for_ai_extraction_image_bytes():
-    """Test image file returns raw bytes for Gemini Vision OCR."""
-    fake_img = b"\x89PNG\r\n\x1a\n\x00fake"
-    text, imgs = prepare_file_for_ai_extraction(fake_img, "test.png")
-    assert text is None
-    assert len(imgs) == 1
-    assert imgs[0] == fake_img
 
 
 # ============================================================================

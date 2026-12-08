@@ -3,7 +3,7 @@ import math
 import logging
 from datetime import datetime, timezone
 from typing import List, Dict, Any, Optional
-from sqlalchemy import select, or_, and_, delete
+from sqlalchemy import select, or_, and_, delete, func
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.infrastructure.database.models import User, UserStreak
 from app.infrastructure.database.study_buddy_models import Friendship
@@ -38,6 +38,40 @@ def format_distance_display(distance_km: float) -> str:
         meters = max(10, int(round(distance_km * 1000)))
         return f"Cách {meters} m"
     return f"Cách {distance_km:.1f} km"
+
+
+# Privacy guards: stored/compared coordinates are snapped to a ~1.1 km grid and distances are only
+# exposed as coarse buckets, so other users cannot trilaterate someone's precise home/school location.
+LOCATION_GRID_DECIMALS = 2
+
+
+def coarsen_coordinate(value: Optional[float], decimals: int = LOCATION_GRID_DECIMALS) -> Optional[float]:
+    """Snap a latitude/longitude value to a coarse grid (2 decimals ~ 1.1 km). Returns None for invalid input."""
+    if value is None:
+        return None
+    try:
+        num = float(value)
+    except (TypeError, ValueError):
+        return None
+    if math.isnan(num) or math.isinf(num):
+        return None
+    return round(num, max(0, int(decimals)))
+
+
+def bucket_distance_km(distance_km: Optional[float]) -> Dict[str, Any]:
+    """Convert an exact distance into a coarse, privacy-preserving bucket and Vietnamese label."""
+    if distance_km is None or distance_km < 0 or math.isnan(distance_km):
+        return {"distance_km": None, "distance_label": "Không xác định"}
+    if distance_km < 1.0:
+        return {"distance_km": 1.0, "distance_label": "Dưới 1 km"}
+    if distance_km < 10.0:
+        step = 1.0
+    elif distance_km < 50.0:
+        step = 5.0
+    else:
+        step = 10.0
+    bucket = math.ceil(distance_km / step) * step
+    return {"distance_km": float(bucket), "distance_label": f"Khoảng {int(bucket)} km"}
 
 
 def compute_online_status(last_active_at: Optional[datetime]) -> Dict[str, Any]:
@@ -82,8 +116,8 @@ async def update_user_location(
         return None
 
     now_utc = datetime.now(timezone.utc)
-    user.latitude = float(latitude)
-    user.longitude = float(longitude)
+    user.latitude = coarsen_coordinate(latitude)
+    user.longitude = coarsen_coordinate(longitude)
     user.location_updated_at = now_utc
     user.last_active_at = now_utc
     if study_target is not None:
@@ -140,17 +174,22 @@ async def get_nearby_study_buddies(
             else:
                 rel_map[other_id] = ("PENDING_RECEIVED", f.id)
 
+    origin_lat = coarsen_coordinate(current_lat)
+    origin_lon = coarsen_coordinate(current_lon)
     buddies = []
     for user, streak in rows:
-        dist = calculate_haversine_distance_km(current_lat, current_lon, user.latitude, user.longitude)
+        dist = calculate_haversine_distance_km(
+            origin_lat, origin_lon, coarsen_coordinate(user.latitude), coarsen_coordinate(user.longitude)
+        )
         if dist <= radius_km:
             rel_status, friendship_id = rel_map.get(user.id, ("NONE", None))
+            bucket = bucket_distance_km(dist)
             buddies.append({
                 "id": user.id,
                 "name": user.name,
                 "avatar_url": user.avatar_url,
-                "distance_km": dist,
-                "distance_label": format_distance_display(dist),
+                "distance_km": bucket["distance_km"],
+                "distance_label": bucket["distance_label"],
                 "study_target": user.study_target or "Luyện nghe & Chép chính tả",
                 "bio": user.bio or "",
                 "streak": streak.current_streak if streak else 0,
@@ -299,6 +338,13 @@ async def get_user_friendships_list(db: AsyncSession, user_id: str) -> Dict[str,
     return {"friends": friends, "incoming_requests": requests}
 
 
+def escape_like_pattern(value: Optional[str]) -> str:
+    """Escape SQL LIKE wildcards (%, _) and the escape char itself so user input matches literally."""
+    if not value:
+        return ""
+    return str(value).replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+
+
 async def search_study_buddies_by_query(
     db: AsyncSession,
     current_user_id: str,
@@ -315,12 +361,13 @@ async def search_study_buddies_by_query(
     if is_exact_id:
         filter_cond = and_(User.id == clean_q, User.id != current_user_id)
     else:
+        # Emails are only matched exactly (no prefix search) so the user list cannot be harvested;
+        # LIKE wildcards in the name query are escaped so "%%" does not match everyone.
         filter_cond = and_(
             User.id != current_user_id,
             or_(
-                User.email.ilike(f"{clean_q}%"),
-                User.email == clean_q,
-                User.name.ilike(f"%{clean_q}%"),
+                func.lower(User.email) == clean_q.lower(),
+                User.name.ilike(f"%{escape_like_pattern(clean_q)}%", escape="\\"),
             ),
         )
 
@@ -357,7 +404,8 @@ async def search_study_buddies_by_query(
         results.append({
             "id": user.id,
             "name": user.name,
-            "email": user.email,
+            # Only echo back an email the searcher already typed in full; never leak other users' emails
+            "email": user.email if (user.email or "").lower() == clean_q.lower() else None,
             "avatar_url": user.avatar_url,
             "study_target": user.study_target or "Luyện nghe & Chép chính tả",
             "bio": user.bio or "",
