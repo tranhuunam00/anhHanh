@@ -7,7 +7,8 @@ import {
   Headphones,
   BookOpen,
   PenTool,
-  Mic
+  Mic,
+  Check
 } from "../../constants/icons.js";
 import { IELTS_SKILL_ORDER } from "../../utils/ieltsExamTimer.js";
 import {
@@ -47,47 +48,47 @@ const TestCard = ({ test, tone, progress, onPick, t }) => {
       onClick={() => onPick?.(test.id)}
       aria-label={`${test.title} — ${t(STATUS_KEYS[status])}`}
     >
-      <span className="ielts-pk-banner">
-        <span className="ielts-pk-banner-top">
-          <span className="ielts-pk-book">{test.book}</span>
-          {status !== "not_started" && (
-            <span className="ielts-pk-pill">
-              {status === "completed" ? <CheckCircle size={12} /> : <Clock size={12} />}
-              {t(STATUS_KEYS[status])}
-            </span>
-          )}
+      <span className="ielts-pk-head">
+        <span className="ielts-pk-badge">{String(test.testNumber).padStart(2, "0")}</span>
+        <span className="ielts-pk-heading">
+          <span className="ielts-pk-test">{t("ieltsTestPicker.testLabel", { num: test.testNumber })}</span>
+          <span className="ielts-pk-pages">{formatPageRange(test.pages)}</span>
         </span>
-        <span className="ielts-pk-test">{t("ieltsTestPicker.testLabel", { num: test.testNumber })}</span>
-        <span className="ielts-pk-bignum" aria-hidden="true">{String(test.testNumber).padStart(2, "0")}</span>
+        {status !== "not_started" && (
+          <span className={`ielts-pk-pill is-${status}`}>
+            {status === "completed" ? <CheckCircle size={12} /> : <Clock size={12} />}
+            {t(STATUS_KEYS[status])}
+          </span>
+        )}
       </span>
 
-      <span className="ielts-pk-body">
-        <span className="ielts-pk-skills">
-          {IELTS_SKILL_ORDER.map((sk) => {
-            const Icon = SKILL_ICONS[sk];
-            const skStatus = skills[sk] || "not_started";
-            return (
-              <span key={sk} className={`ielts-pk-skill is-${skStatus}`} title={`${t(`ieltsSkillMode.${sk}`)} · ${t(STATUS_KEYS[skStatus])}`}>
-                <Icon size={14} />
-                <span className="ielts-pk-skill-name">{t(`ieltsSkillMode.${sk}`)}</span>
+      <span className="ielts-pk-skills">
+        {IELTS_SKILL_ORDER.map((sk) => {
+          const Icon = SKILL_ICONS[sk];
+          const skStatus = skills[sk] || "not_started";
+          return (
+            <span
+              key={sk}
+              className={`ielts-pk-skill is-${skStatus}`}
+              title={`${t(`ieltsSkillMode.${sk}`)} · ${t(STATUS_KEYS[skStatus])}`}
+            >
+              <span className="ielts-pk-skill-dot">
+                <Icon size={15} />
+                {skStatus === "completed" && (
+                  <span className="ielts-pk-skill-check"><Check size={9} /></span>
+                )}
               </span>
-            );
-          })}
-        </span>
+              <span className="ielts-pk-skill-name">{t(`ieltsSkillMode.${sk}`)}</span>
+            </span>
+          );
+        })}
+      </span>
 
-        <span className="ielts-pk-progress-row">
-          <span className="ielts-pk-progress" aria-hidden="true">
-            <span className="ielts-pk-progress-fill" style={{ width: `${(done / 4) * 100}%` }} />
-          </span>
-          <span className="ielts-pk-progress-text">{t("ieltsTestPicker.skillsDone", { done })}</span>
-        </span>
-
-        <span className="ielts-pk-foot">
-          <span className="ielts-pk-pages">{formatPageRange(test.pages)}</span>
-          <span className="ielts-pk-cta">
-            {t(CTA_KEYS[status])}
-            <ChevronRight size={14} />
-          </span>
+      <span className="ielts-pk-foot">
+        <span className="ielts-pk-progress-text">{t("ieltsTestPicker.skillsDone", { done })}</span>
+        <span className="ielts-pk-cta">
+          {t(CTA_KEYS[status])}
+          <ChevronRight size={14} />
         </span>
       </span>
     </button>

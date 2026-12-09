@@ -63,6 +63,7 @@
   margin: 0 -4px 8px;
   padding: 8px 4px;
   background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
   scrollbar-width: none;
 }
 

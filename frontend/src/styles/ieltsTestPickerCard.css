@@ -1,5 +1,6 @@
 /* ==========================================================================
-   IELTS Mock Exam picker: test cards (gradient banner + skill progress)
+   IELTS Mock Exam picker: test cards
+   Clean white card, gradient number badge, skill dots, accent top line.
    Theme variables only: works in light / dark.
    ========================================================================== */
 
@@ -26,14 +27,17 @@
 .ielts-pk-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 16px;
+  gap: 14px;
 }
 
+/* ---------- Card ---------- */
 .ielts-pk-card {
+  position: relative;
   display: flex;
   flex-direction: column;
+  gap: 14px;
   min-width: 0;
-  padding: 0;
+  padding: 16px 16px 12px;
   overflow: hidden;
   border-radius: 16px;
   border: 1px solid var(--border-color);
@@ -45,10 +49,20 @@
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
+/* thin accent line on top */
+.ielts-pk-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--pk-accent, var(--primary));
+  opacity: 0.85;
+}
+
 .ielts-pk-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-lg);
-  border-color: var(--pk-accent, var(--primary));
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: color-mix(in srgb, var(--pk-accent, var(--primary)) 45%, var(--border-color));
 }
 
 .ielts-pk-card:focus-visible {
@@ -56,170 +70,155 @@
   outline-offset: 2px;
 }
 
-/* ---------- Banner ---------- */
-.ielts-pk-banner {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-height: 92px;
-  padding: 12px 14px;
-  overflow: hidden;
-  color: var(--bg-primary);
-  background: var(--pk-accent);
-  background: linear-gradient(
-    135deg,
-    var(--pk-accent) 0%,
-    color-mix(in srgb, var(--pk-accent) 62%, var(--bg-primary)) 100%
-  );
-}
-
-.ielts-pk-banner::after {
-  content: "";
-  position: absolute;
-  right: -30px;
-  bottom: -40px;
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--bg-primary) 14%, transparent);
-  pointer-events: none;
-}
-
-.ielts-pk-banner-top {
-  position: relative;
-  z-index: 1;
+/* ---------- Head: number badge + title + status ---------- */
+.ielts-pk-head {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 6px;
+  gap: 12px;
+  min-width: 0;
 }
 
-.ielts-pk-book {
-  font-size: 0.68rem;
+.ielts-pk-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  font-size: 1rem;
   font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  opacity: 0.9;
+  letter-spacing: -0.02em;
+  color: var(--pk-accent, var(--primary));
+  background: color-mix(in srgb, var(--pk-accent, var(--primary)) 12%, var(--bg-card));
+  border: 1px solid color-mix(in srgb, var(--pk-accent, var(--primary)) 22%, transparent);
+}
+
+.ielts-pk-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
   min-width: 0;
+}
+
+.ielts-pk-test {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.ielts-pk-pages {
+  font-size: 0.74rem;
+  color: var(--text-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .ielts-pk-pill {
+  align-self: flex-start;
   display: inline-flex;
   align-items: center;
   gap: 4px;
   flex-shrink: 0;
   padding: 2px 8px;
   border-radius: 999px;
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 700;
-  color: var(--pk-accent);
-  background: var(--bg-primary);
+  white-space: nowrap;
 }
 
-.ielts-pk-test {
-  position: relative;
-  z-index: 1;
-  margin-top: auto;
-  font-size: 1.35rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
+.ielts-pk-pill.is-completed {
+  color: var(--success);
+  background: var(--success-bg);
 }
 
-.ielts-pk-bignum {
-  position: absolute;
-  right: 12px;
-  bottom: -10px;
-  z-index: 0;
-  font-size: 4.2rem;
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  opacity: 0.18;
-  pointer-events: none;
+.ielts-pk-pill.is-in_progress {
+  color: var(--primary);
+  background: var(--primary-light);
 }
 
-/* ---------- Body ---------- */
-.ielts-pk-body {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 12px 14px 14px;
-  flex: 1;
-}
-
+/* ---------- Skill dots ---------- */
 .ielts-pk-skills {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
 }
 
 .ielts-pk-skill {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   min-width: 0;
-  padding: 5px 8px;
-  border-radius: 8px;
-  font-size: 0.74rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  background: var(--bg-secondary);
 }
 
-.ielts-pk-skill svg {
-  flex-shrink: 0;
+.ielts-pk-skill-dot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: var(--text-muted);
+  background: var(--bg-secondary);
+  border: 1px solid transparent;
+  transition: transform 0.2s ease;
+}
+
+.ielts-pk-card:hover .ielts-pk-skill-dot {
+  transform: scale(1.04);
+}
+
+.ielts-pk-skill.is-in_progress .ielts-pk-skill-dot {
+  color: var(--primary);
+  background: var(--primary-light);
+  border-color: var(--primary-border);
+}
+
+.ielts-pk-skill.is-completed .ielts-pk-skill-dot {
+  color: var(--success);
+  background: var(--success-bg);
+  border-color: var(--success-border);
+}
+
+.ielts-pk-skill-check {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  color: var(--bg-primary);
+  background: var(--success);
+  border: 2px solid var(--bg-primary);
 }
 
 .ielts-pk-skill-name {
+  max-width: 100%;
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: var(--text-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.ielts-pk-skill.is-in_progress {
-  color: var(--primary);
-  background: var(--primary-light);
-}
-
-.ielts-pk-skill.is-completed {
+.ielts-pk-skill.is-completed .ielts-pk-skill-name {
   color: var(--success);
-  background: var(--success-bg);
 }
 
-.ielts-pk-progress-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.ielts-pk-skill.is-in_progress .ielts-pk-skill-name {
+  color: var(--primary);
 }
 
-.ielts-pk-progress {
-  flex: 1;
-  height: 6px;
-  border-radius: 999px;
-  overflow: hidden;
-  background: var(--bg-secondary);
-}
-
-.ielts-pk-progress-fill {
-  display: block;
-  height: 100%;
-  border-radius: 999px;
-  background: var(--success);
-  transition: width 0.3s ease;
-}
-
-.ielts-pk-progress-text {
-  flex-shrink: 0;
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: var(--text-muted);
-}
-
+/* ---------- Footer ---------- */
 .ielts-pk-foot {
   display: flex;
   align-items: center;
@@ -227,11 +226,12 @@
   gap: 8px;
   margin-top: auto;
   padding-top: 10px;
-  border-top: 1px dashed var(--border-color);
+  border-top: 1px solid var(--border-color);
 }
 
-.ielts-pk-pages {
-  font-size: 0.74rem;
+.ielts-pk-progress-text {
+  font-size: 0.72rem;
+  font-weight: 600;
   color: var(--text-muted);
   white-space: nowrap;
 }
@@ -240,19 +240,15 @@
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 0.76rem;
+  font-size: 0.8rem;
   font-weight: 700;
   white-space: nowrap;
   color: var(--pk-accent, var(--primary));
-  background: color-mix(in srgb, var(--pk-accent, var(--primary)) 12%, transparent);
-  transition: background 0.2s ease, color 0.2s ease;
+  transition: gap 0.2s ease;
 }
 
 .ielts-pk-card:hover .ielts-pk-cta {
-  color: var(--bg-primary);
-  background: var(--pk-accent, var(--primary));
+  gap: 6px;
 }
 
 @media (max-width: 600px) {
@@ -262,6 +258,8 @@
   }
 
   .ielts-pk-card {
+    gap: 10px;
+    padding: 12px 10px 10px;
     border-radius: 12px;
   }
 
@@ -269,40 +267,31 @@
     transform: none;
   }
 
-  .ielts-pk-banner {
-    min-height: 72px;
-    padding: 8px 10px;
-    gap: 4px;
+  .ielts-pk-head {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .ielts-pk-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+  }
+
+  .ielts-pk-test {
+    font-size: 0.92rem;
   }
 
   .ielts-pk-pill {
+    order: 3;
     padding: 1px 6px;
     font-size: 0.62rem;
   }
 
-  .ielts-pk-test {
-    font-size: 1.1rem;
-  }
-
-  .ielts-pk-bignum {
-    font-size: 3rem;
-    right: 8px;
-  }
-
-  .ielts-pk-body {
-    gap: 8px;
-    padding: 8px 10px 10px;
-  }
-
-  /* Phones: skills as an icon row */
-  .ielts-pk-skills {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 4px;
-  }
-
-  .ielts-pk-skill {
-    justify-content: center;
-    padding: 6px 4px;
+  .ielts-pk-skill-dot {
+    width: 28px;
+    height: 28px;
   }
 
   .ielts-pk-skill-name {
@@ -313,12 +302,8 @@
     padding-top: 8px;
   }
 
-  .ielts-pk-pages {
-    font-size: 0.68rem;
-  }
-
+  .ielts-pk-progress-text,
   .ielts-pk-cta {
-    padding: 4px 8px;
     font-size: 0.7rem;
   }
 }
