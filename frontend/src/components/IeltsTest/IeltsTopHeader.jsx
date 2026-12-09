@@ -20,7 +20,8 @@ import {
   Clock,
   Info,
   Lock,
-  Check
+  Check,
+  ArrowLeft
 } from "../../constants/icons.js";
 import { useLanguage } from "../../context/LanguageContext.jsx";
 
@@ -40,6 +41,7 @@ export const IeltsTopHeader = ({
   onSubmitSkill,
   onOpenModal,
   onOpenFinalReport,
+  onBackToList,
   skillMode = "full"
 }) => {
   const { t } = useLanguage();
@@ -53,6 +55,17 @@ export const IeltsTopHeader = ({
   return (
     <header className="ielts-top-header">
       <div className="ielts-header-left">
+        {onBackToList && (
+          <button
+            type="button"
+            className="ielts-back-to-list-btn"
+            onClick={onBackToList}
+            title={t("ieltsTestPicker.backToList")}
+          >
+            <ArrowLeft size={14} />
+            <span>{t("ieltsTestPicker.backToList")}</span>
+          </button>
+        )}
         <div className="ielts-test-selector-wrap">
           <span className="ielts-test-label">{t("ieltsTest.testSelectLabel")}</span>
           <select

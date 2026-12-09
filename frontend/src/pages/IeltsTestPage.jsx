@@ -7,6 +7,7 @@ import { IeltsAuthGate } from "../components/IeltsTest/IeltsAuthGate.jsx";
 import { IeltsStartConfirmModal } from "../components/IeltsTest/IeltsStartConfirmModal.jsx";
 import { IeltsTopHeader } from "../components/IeltsTest/IeltsTopHeader.jsx";
 import { IeltsReviewBanner } from "../components/IeltsTest/IeltsReviewBanner.jsx";
+import { IeltsTestPicker } from "../components/IeltsTest/IeltsTestPicker.jsx";
 import {
   gradeListeningTest,
   gradeReadingTest,
@@ -64,6 +65,9 @@ export const IeltsTestPage = ({
   // Exam session persistence (Countdown, status per skill)
   const [examSession, setExamSession] = useState(() => getExamSessionState(storageId));
   const [isConfirmOpen, setIsConfirmOpen] = useState(false);
+  // "picker": card list of tests (landing); "exam": taking the chosen test
+  const [view, setView] = useState("picker");
+  const [pickerRefreshKey, setPickerRefreshKey] = useState(0);
   const [, setTimerTick] = useState(0);
 
   // Answers state for Listening & Reading: { [questionNumber]: answerValue }
@@ -106,21 +110,18 @@ export const IeltsTestPage = ({
     }
 
     setActiveSkill(getFirstIncompleteSkillInMode(sess, skillMode));
-    if (!sess.isConfirmed) {
-      setIsConfirmOpen(true);
-    }
   }, [storageId, skillMode]);
 
   // Activate timer for current skill when session is confirmed or uncompleted
   useEffect(() => {
-    if (isConfirmOpen) return;
+    if (isConfirmOpen || view !== "exam") return;
     if (!isSkillCompletedAndLocked(examSession, activeSkill)) {
       if (examSession.skills[activeSkill]?.status !== "in_progress") {
         const next = activateSkillTimer(examSession, activeSkill);
         setExamSession(next);
       }
     }
-  }, [activeSkill, examSession, isConfirmOpen]);
+  }, [activeSkill, examSession, isConfirmOpen, view]);
 
   const remainingSeconds = getSkillRemainingSeconds(examSession, activeSkill);
   const isCurrentSkillLocked = isSkillCompletedAndLocked(examSession, activeSkill);
@@ -240,16 +241,37 @@ export const IeltsTestPage = ({
   // Auto-submit on timeout
   useEffect(() => {
     if (
+      view === "exam" &&
       examSession.skills?.[activeSkill]?.status === "in_progress" &&
       remainingSeconds <= 0
     ) {
       handleSubmitSkill();
     }
-  }, [remainingSeconds, activeSkill, examSession, handleSubmitSkill]);
+  }, [remainingSeconds, activeSkill, examSession, handleSubmitSkill, view]);
 
   const clearSkillAnswers = (skill) => {
     if (!skill || skill === "listening") { setListeningAnswers({}); setListeningEval(null); }
     if (!skill || skill === "reading") { setReadingAnswers({}); setReadingEval(null); }
+  };
+
+  // Picking a test (card list or header dropdown) opens the mode picker / start modal
+  const handlePickTest = (id) => {
+    setSelectedTestId(id);
+    setSkillMode(loadSavedSkillMode(id));
+    setIsReviewMode(false);
+    setIsModalOpen(false);
+    setIsFinalReportOpen(false);
+    setView("exam");
+    setIsConfirmOpen(true);
+  };
+
+  const handleBackToList = () => {
+    setIsConfirmOpen(false);
+    setIsModalOpen(false);
+    setIsFinalReportOpen(false);
+    setIsReviewMode(false);
+    setPickerRefreshKey((k) => k + 1);
+    setView("picker");
   };
 
   const handleChangeSkillMode = (mode) => {
@@ -325,16 +347,21 @@ export const IeltsTestPage = ({
     return <IeltsAuthGate onOpenAuth={onOpenAuth} />;
   }
 
+  if (view === "picker") {
+    return (
+      <div className="ielts-test-page-container">
+        <IeltsTestPicker tests={IELTS_TESTS} onPickTest={handlePickTest} refreshKey={pickerRefreshKey} />
+      </div>
+    );
+  }
+
   return (
     <div className="ielts-test-page-container">
       {/* Top Header */}
       <IeltsTopHeader
         selectedTestId={selectedTestId}
-        onSelectTest={(id) => {
-          setSelectedTestId(id);
-          setSkillMode(loadSavedSkillMode(id));
-          setIsReviewMode(false);
-        }}
+        onSelectTest={handlePickTest}
+        onBackToList={handleBackToList}
         onOpenInfo={() => setIsConfirmOpen(true)}
         activeSkill={activeSkill}
         onSelectSkill={(sk) => {
@@ -403,7 +430,7 @@ export const IeltsTestPage = ({
         onChangeSkillMode={handleChangeSkillMode}
         onClose={() => {
           if (!examSession.isConfirmed) {
-            handleStartExamConfirm();
+            handleBackToList();
           } else {
             setIsConfirmOpen(false);
           }

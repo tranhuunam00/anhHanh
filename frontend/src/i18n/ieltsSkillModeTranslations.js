@@ -22,6 +22,17 @@ export const ieltsSkillModeTranslations = {
       noOverallNote: "Overall band chỉ được tính khi làm đủ 4 kỹ năng.",
       notSubmitted: "Chưa nộp",
     },
+    ieltsTestPicker: {
+      title: "Chọn đề thi IELTS",
+      subtitle: "{{count}} đề Cambridge 12–21. Chọn đề, sau đó chọn làm cả 4 kỹ năng hoặc 1 kỹ năng.",
+      allBooks: "Tất cả",
+      testLabel: "Test {{num}}",
+      statusNew: "Chưa làm",
+      statusInProgress: "Đang làm",
+      statusCompleted: "Đã xong",
+      startBtn: "Chọn đề",
+      backToList: "Danh sách đề",
+    },
   },
   en: {
     ieltsSkillMode: {
@@ -42,6 +53,17 @@ export const ieltsSkillModeTranslations = {
       soloSubmitted: "Submitted",
       noOverallNote: "Overall band is only calculated when all 4 skills are taken.",
       notSubmitted: "Not submitted",
+    },
+    ieltsTestPicker: {
+      title: "Choose an IELTS test",
+      subtitle: "{{count}} Cambridge 12–21 tests. Pick a test, then take all 4 skills or a single skill.",
+      allBooks: "All",
+      testLabel: "Test {{num}}",
+      statusNew: "Not started",
+      statusInProgress: "In progress",
+      statusCompleted: "Done",
+      startBtn: "Choose",
+      backToList: "Test list",
     },
   },
 };

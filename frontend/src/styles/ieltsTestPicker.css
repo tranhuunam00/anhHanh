@@ -1,0 +1,272 @@
+/* ==========================================================================
+   IELTS Mock Exam: test picker (card list grouped by Cambridge book)
+   Theme variables only: works in light / dark.
+   ========================================================================== */
+
+.ielts-picker {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.ielts-picker-head {
+  padding: 20px 24px 12px;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-card);
+}
+
+.ielts-picker-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.ielts-picker-title svg {
+  color: var(--primary);
+}
+
+.ielts-picker-subtitle {
+  margin: 4px 0 12px;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.ielts-picker-books {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.ielts-picker-books::-webkit-scrollbar {
+  display: none;
+}
+
+.ielts-picker-book-chip {
+  flex-shrink: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ielts-picker-book-chip:hover {
+  color: var(--text-primary);
+  border-color: var(--primary);
+}
+
+.ielts-picker-book-chip.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--bg-card);
+}
+
+.ielts-picker-body {
+  padding: 16px 24px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ielts-picker-group-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 10px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.ielts-picker-group-title svg {
+  color: var(--primary);
+}
+
+.ielts-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.ielts-picker-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ielts-picker-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.ielts-picker-card:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.ielts-picker-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.ielts-picker-card-book {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ielts-picker-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+}
+
+.ielts-picker-status.status-in_progress {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.ielts-picker-status.status-completed {
+  border-color: var(--success, var(--primary));
+  color: var(--success, var(--primary));
+}
+
+.ielts-picker-card-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.ielts-picker-card-meta {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.ielts-picker-mode-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.ielts-picker-mode-chip {
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.ielts-picker-mode-chip.status-completed {
+  color: var(--success, var(--primary));
+}
+
+.ielts-picker-card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-top: auto;
+  padding-top: 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* "Back to test list" button in the exam header */
+.ielts-back-to-list-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ielts-back-to-list-btn:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+@media (max-width: 600px) {
+  .ielts-picker-head {
+    padding: 12px 8px 8px;
+  }
+
+  .ielts-picker-title {
+    font-size: 1.05rem;
+  }
+
+  .ielts-picker-subtitle {
+    margin: 4px 0 8px;
+    font-size: 0.8rem;
+  }
+
+  .ielts-picker-body {
+    padding: 12px 8px 24px;
+    gap: 12px;
+  }
+
+  .ielts-picker-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .ielts-picker-card {
+    padding: 10px;
+    gap: 4px;
+  }
+
+  .ielts-picker-card-title {
+    font-size: 0.95rem;
+  }
+
+  .ielts-back-to-list-btn {
+    padding: 4px 8px;
+  }
+}
