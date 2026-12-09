@@ -6,7 +6,11 @@ import {
   groupIeltsTestsByBook,
   filterBookGroups,
   getModeProgressStatus,
-  getTestProgressSummary
+  getTestProgressSummary,
+  countBookProgress,
+  formatPageRange,
+  getTestSkillProgress,
+  countCompletedSkills
 } from "../src/utils/ieltsTestPickerUtils.js";
 import { createDefaultSession, saveExamSessionState } from "../src/utils/ieltsExamTimer.js";
 import { IELTS_TESTS } from "../src/data/ielts/index.js";
@@ -136,5 +140,74 @@ describe("getTestProgressSummary", () => {
     [undefined, null, "", "  ", 5].forEach((v) => {
       assert.deepEqual(getTestProgressSummary(v), { status: "not_started", modes: [] });
     });
+  });
+});
+
+describe("countBookProgress", () => {
+  const tests = [{ id: "a" }, { id: "b" }, { id: "c" }];
+  it("counts completed tests only", () => {
+    const map = { a: { status: "completed" }, b: { status: "in_progress" } };
+    assert.deepEqual(countBookProgress(tests, map), { done: 1, total: 3 });
+  });
+  it("zero done with empty or missing progress map", () => {
+    assert.deepEqual(countBookProgress(tests, {}), { done: 0, total: 3 });
+    assert.deepEqual(countBookProgress(tests, null), { done: 0, total: 3 });
+  });
+  it("ignores invalid tests and non-array input", () => {
+    assert.deepEqual(countBookProgress([null, {}, { id: "a" }], { a: { status: "completed" } }), { done: 1, total: 1 });
+    assert.deepEqual(countBookProgress(undefined, {}), { done: 0, total: 0 });
+  });
+});
+
+describe("formatPageRange", () => {
+  it("tightens the range with an en dash", () => {
+    assert.equal(formatPageRange("Trang 10 - 31"), "Trang 10–31");
+    assert.equal(formatPageRange("  Trang 75-96 "), "Trang 75–96");
+  });
+  it("returns plain text unchanged and empty for non-strings", () => {
+    assert.equal(formatPageRange("Trang 10"), "Trang 10");
+    assert.equal(formatPageRange(""), "");
+    assert.equal(formatPageRange(null), "");
+    assert.equal(formatPageRange(12), "");
+  });
+});
+
+describe("getTestSkillProgress", () => {
+  beforeEach(() => localStorage.clear());
+  it("all not_started for a fresh test or invalid id", () => {
+    const fresh = { listening: "not_started", reading: "not_started", writing: "not_started", speaking: "not_started" };
+    assert.deepEqual(getTestSkillProgress("t1"), fresh);
+    assert.deepEqual(getTestSkillProgress(""), fresh);
+    assert.deepEqual(getTestSkillProgress(null), fresh);
+  });
+  it("merges full and single-skill modes, completed wins over in_progress", () => {
+    saveExamSessionState("t1", sessionWith("t1", { listening: "completed", reading: "in_progress" }));
+    saveExamSessionState("t1__only_reading", sessionWith("t1__only_reading", { reading: "completed" }));
+    saveExamSessionState("t1__only_speaking", sessionWith("t1__only_speaking", { speaking: "in_progress" }));
+    assert.deepEqual(getTestSkillProgress("t1"), {
+      listening: "completed",
+      reading: "completed",
+      writing: "not_started",
+      speaking: "in_progress"
+    });
+  });
+  it("ignores skills outside a single-skill mode's own skill", () => {
+    saveExamSessionState("t1__only_reading", sessionWith("t1__only_reading", { listening: "completed" }));
+    assert.equal(getTestSkillProgress("t1").listening, "not_started");
+  });
+  it("survives a throwing loader", () => {
+    const res = getTestSkillProgress("t1", () => { throw new Error("x"); });
+    assert.equal(res.reading, "not_started");
+  });
+});
+
+describe("countCompletedSkills", () => {
+  it("counts completed skills only", () => {
+    assert.equal(countCompletedSkills({ listening: "completed", reading: "in_progress", writing: "completed" }), 2);
+  });
+  it("0 for empty / invalid input", () => {
+    assert.equal(countCompletedSkills({}), 0);
+    assert.equal(countCompletedSkills(null), 0);
+    assert.equal(countCompletedSkills("x"), 0);
   });
 });

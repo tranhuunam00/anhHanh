@@ -32,6 +32,11 @@ export const ieltsSkillModeTranslations = {
       statusCompleted: "Đã xong",
       startBtn: "Chọn đề",
       backToList: "Danh sách đề",
+      bookProgress: "{{done}}/{{total}} đề đã xong",
+      ctaStart: "Làm bài",
+      ctaContinue: "Làm tiếp",
+      ctaReview: "Xem lại",
+      skillsDone: "{{done}}/4 kỹ năng",
     },
   },
   en: {
@@ -64,6 +69,11 @@ export const ieltsSkillModeTranslations = {
       statusCompleted: "Done",
       startBtn: "Choose",
       backToList: "Test list",
+      bookProgress: "{{done}}/{{total}} done",
+      ctaStart: "Start",
+      ctaContinue: "Continue",
+      ctaReview: "Review",
+      skillsDone: "{{done}}/4 skills",
     },
   },
 };

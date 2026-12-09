@@ -1,0 +1,324 @@
+/* ==========================================================================
+   IELTS Mock Exam picker: test cards (gradient banner + skill progress)
+   Theme variables only: works in light / dark.
+   ========================================================================== */
+
+/* Each Cambridge book gets an accent tone taken from the theme palette */
+.tone-0 { --pk-accent: var(--primary); }
+.tone-1 { --pk-accent: var(--success); }
+.tone-2 { --pk-accent: var(--warning); }
+.tone-3 { --pk-accent: var(--primary-hover); }
+
+.ielts-pk-group-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ielts-pk-group-title::before {
+  content: "";
+  width: 4px;
+  height: 16px;
+  border-radius: 2px;
+  background: var(--pk-accent, var(--primary));
+}
+
+.ielts-pk-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.ielts-pk-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.ielts-pk-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--pk-accent, var(--primary));
+}
+
+.ielts-pk-card:focus-visible {
+  outline: 2px solid var(--pk-accent, var(--primary));
+  outline-offset: 2px;
+}
+
+/* ---------- Banner ---------- */
+.ielts-pk-banner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 92px;
+  padding: 12px 14px;
+  overflow: hidden;
+  color: var(--bg-primary);
+  background: var(--pk-accent);
+  background: linear-gradient(
+    135deg,
+    var(--pk-accent) 0%,
+    color-mix(in srgb, var(--pk-accent) 62%, var(--bg-primary)) 100%
+  );
+}
+
+.ielts-pk-banner::after {
+  content: "";
+  position: absolute;
+  right: -30px;
+  bottom: -40px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--bg-primary) 14%, transparent);
+  pointer-events: none;
+}
+
+.ielts-pk-banner-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.ielts-pk-book {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.9;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ielts-pk-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--pk-accent);
+  background: var(--bg-primary);
+}
+
+.ielts-pk-test {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.ielts-pk-bignum {
+  position: absolute;
+  right: 12px;
+  bottom: -10px;
+  z-index: 0;
+  font-size: 4.2rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  opacity: 0.18;
+  pointer-events: none;
+}
+
+/* ---------- Body ---------- */
+.ielts-pk-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px 14px;
+  flex: 1;
+}
+
+.ielts-pk-skills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.ielts-pk-skill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 5px 8px;
+  border-radius: 8px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg-secondary);
+}
+
+.ielts-pk-skill svg {
+  flex-shrink: 0;
+}
+
+.ielts-pk-skill-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ielts-pk-skill.is-in_progress {
+  color: var(--primary);
+  background: var(--primary-light);
+}
+
+.ielts-pk-skill.is-completed {
+  color: var(--success);
+  background: var(--success-bg);
+}
+
+.ielts-pk-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ielts-pk-progress {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--bg-secondary);
+}
+
+.ielts-pk-progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--success);
+  transition: width 0.3s ease;
+}
+
+.ielts-pk-progress-text {
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.ielts-pk-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-color);
+}
+
+.ielts-pk-pages {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.ielts-pk-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--pk-accent, var(--primary));
+  background: color-mix(in srgb, var(--pk-accent, var(--primary)) 12%, transparent);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.ielts-pk-card:hover .ielts-pk-cta {
+  color: var(--bg-primary);
+  background: var(--pk-accent, var(--primary));
+}
+
+@media (max-width: 600px) {
+  .ielts-pk-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .ielts-pk-card {
+    border-radius: 12px;
+  }
+
+  .ielts-pk-card:hover {
+    transform: none;
+  }
+
+  .ielts-pk-banner {
+    min-height: 72px;
+    padding: 8px 10px;
+    gap: 4px;
+  }
+
+  .ielts-pk-pill {
+    padding: 1px 6px;
+    font-size: 0.62rem;
+  }
+
+  .ielts-pk-test {
+    font-size: 1.1rem;
+  }
+
+  .ielts-pk-bignum {
+    font-size: 3rem;
+    right: 8px;
+  }
+
+  .ielts-pk-body {
+    gap: 8px;
+    padding: 8px 10px 10px;
+  }
+
+  /* Phones: skills as an icon row */
+  .ielts-pk-skills {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .ielts-pk-skill {
+    justify-content: center;
+    padding: 6px 4px;
+  }
+
+  .ielts-pk-skill-name {
+    display: none;
+  }
+
+  .ielts-pk-foot {
+    padding-top: 8px;
+  }
+
+  .ielts-pk-pages {
+    font-size: 0.68rem;
+  }
+
+  .ielts-pk-cta {
+    padding: 4px 8px;
+    font-size: 0.7rem;
+  }
+}
