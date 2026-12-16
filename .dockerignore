@@ -1,8 +1,22 @@
 node_modules
 frontend/node_modules
+frontend/dist
 __pycache__
 *.pyc
 .git
 .pytest_cache
+.claude
+.agents
+scratch
 data/*.db
+data/cache
 .env
+/audio
+*.pdf
+frontend/public/audio/cambrid11/
+frontend/public/audio/cambridge12/Cambridge IELTS 12/
+frontend/public/audio/cambrid13/
+frontend/public/audio/cambridge 14/
+frontend/public/audio/cambridge15/Cam 15/
+frontend/public/audio/cambridge19/IELTS 19 Audio/
+frontend/public/audio/cambridge20/剑桥20/

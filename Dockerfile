@@ -3,16 +3,20 @@
 # -------------------------------------------------------------
 # Stage 1: Build React Frontend Bundle
 # -------------------------------------------------------------
-FROM node:20-alpine AS frontend-builder
+FROM node:22-alpine AS frontend-builder
 WORKDIR /app/frontend
 
 # Install dependencies
 COPY frontend/package*.json ./
 RUN npm install
 
-# Build static assets
-COPY frontend/ ./
-RUN npm run build
+# Copy source & lightweight static assets (exclude 2GB+ public/audio from Vite copy)
+COPY frontend/index.html frontend/vite.config.js ./
+COPY frontend/src/ ./src/
+COPY frontend/public/images/ ./public/images/
+COPY frontend/public/roots/ ./public/roots/
+COPY frontend/public/*.svg frontend/public/*.jpg frontend/public/*.png frontend/public/*.js ./public/
+RUN NODE_OPTIONS="--max-old-space-size=2048" npm run build
 
 # -------------------------------------------------------------
 # Stage 2: Python Backend & Production Web Server
@@ -23,6 +27,9 @@ WORKDIR /app
 # Install Python requirements
 COPY requirements.txt ./
 RUN pip install -r requirements.txt
+
+# Copy static audio once into final image (cached across code-only deploys; mounted at /audio by server.py)
+COPY frontend/public/audio/ ./frontend/public/audio/
 
 # Copy backend code, static documentation, and scripts
 COPY app/ ./app/
