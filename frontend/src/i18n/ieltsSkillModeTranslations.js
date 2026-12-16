@@ -24,7 +24,7 @@ export const ieltsSkillModeTranslations = {
     },
     ieltsTestPicker: {
       title: "Chọn đề thi IELTS",
-      subtitle: "{{count}} đề Cambridge 12–21. Chọn đề, sau đó chọn làm cả 4 kỹ năng hoặc 1 kỹ năng.",
+      subtitle: "{{count}} đề Cambridge 11–21. Chọn đề, sau đó chọn làm cả 4 kỹ năng hoặc 1 kỹ năng.",
       allBooks: "Tất cả",
       testLabel: "Test {{num}}",
       statusNew: "Chưa làm",
@@ -61,7 +61,7 @@ export const ieltsSkillModeTranslations = {
     },
     ieltsTestPicker: {
       title: "Choose an IELTS test",
-      subtitle: "{{count}} Cambridge 12–21 tests. Pick a test, then take all 4 skills or a single skill.",
+      subtitle: "{{count}} Cambridge 11–21 tests. Pick a test, then take all 4 skills or a single skill.",
       allBooks: "All",
       testLabel: "Test {{num}}",
       statusNew: "Not started",

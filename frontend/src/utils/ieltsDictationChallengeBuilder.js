@@ -1,4 +1,5 @@
 import { IELTS_TESTS } from "../data/ielts/index.js";
+import { cambridge11DictationData } from "../data/ielts/cambridge11DictationData.js";
 import { cambridge12DictationData } from "../data/ielts/cambridge12DictationData.js";
 import { cambridge13DictationData } from "../data/ielts/cambridge13DictationData.js";
 import { cambridge14DictationData } from "../data/ielts/cambridge14DictationData.js";
@@ -23,6 +24,7 @@ export {
 } from "./ieltsAudioLessonCore.js";
 
 const ALL_DICTATION_DATASETS = [
+  cambridge11DictationData,
   cambridge12DictationData,
   cambridge13DictationData,
   cambridge14DictationData,

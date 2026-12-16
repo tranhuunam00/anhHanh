@@ -70,7 +70,7 @@ describe("groupIeltsTestsByBook", () => {
     assert.equal(ids.length, IELTS_TESTS.length);
     assert.equal(new Set(ids).size, IELTS_TESTS.length);
     assert.equal(groups[0].book, "Cambridge 21");
-    assert.equal(groups[groups.length - 1].book, "Cambridge 12");
+    assert.equal(groups[groups.length - 1].book, "Cambridge 11");
     groups.forEach((g) => assert.equal(g.tests.length, 4));
   });
 });

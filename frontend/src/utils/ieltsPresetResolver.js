@@ -1,3 +1,4 @@
+import { CAMBRIDGE_11_LESSONS, CAMBRIDGE_11_FULL_LESSONS } from "../constants/ieltsCambridge11Presets.js";
 import { CAMBRIDGE_12_LESSONS, CAMBRIDGE_12_FULL_LESSONS } from "../constants/ieltsCambridge12Presets.js";
 import { CAMBRIDGE_13_LESSONS, CAMBRIDGE_13_FULL_LESSONS } from "../constants/ieltsCambridge13Presets.js";
 import { CAMBRIDGE_14_LESSONS, CAMBRIDGE_14_FULL_LESSONS } from "../constants/ieltsCambridge14Presets.js";
@@ -10,6 +11,8 @@ import { CAMBRIDGE_20_LESSONS, CAMBRIDGE_20_FULL_LESSONS } from "../constants/ie
 import { CAMBRIDGE_21_LESSONS, CAMBRIDGE_21_FULL_LESSONS } from "../constants/ieltsCambridge21Presets.js";
 
 const ALL_IELTS_AUDIO_PRESETS = [
+  ...CAMBRIDGE_11_LESSONS,
+  ...CAMBRIDGE_11_FULL_LESSONS,
   ...CAMBRIDGE_12_LESSONS,
   ...CAMBRIDGE_12_FULL_LESSONS,
   ...CAMBRIDGE_13_LESSONS,

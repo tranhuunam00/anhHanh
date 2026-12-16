@@ -1,3 +1,7 @@
+import { cambridge11Test1 } from "./cambridge11Test1Data.js";
+import { cambridge11Test2 } from "./cambridge11Test2Data.js";
+import { cambridge11Test3 } from "./cambridge11Test3Data.js";
+import { cambridge11Test4 } from "./cambridge11Test4Data.js";
 import { cambridge12Test1 } from "./cambridge12Test1Data.js";
 import { cambridge12Test2 } from "./cambridge12Test2Data.js";
 import { cambridge12Test3 } from "./cambridge12Test3Data.js";
@@ -39,421 +43,101 @@ import { cambridge21Test2 } from "./cambridge21Test2Data.js";
 import { cambridge21Test3 } from "./cambridge21Test3Data.js";
 import { cambridge21Test4 } from "./cambridge21Test4Data.js";
 
-export const IELTS_TESTS = [
-  // Cambridge IELTS 12 (Đầy đủ 4 kỹ năng)
-  {
-    id: "cambridge-12-test-1",
-    title: "Cambridge IELTS 12 - Test 1",
-    badge: "Đầy đủ 4 kỹ năng",
-    book: "Cambridge 12",
-    testNumber: 1,
-    pages: "Trang 10 - 29",
-    audioAvailable: true,
-    data: cambridge12Test1
-  },
-  {
-    id: "cambridge-12-test-2",
-    title: "Cambridge IELTS 12 - Test 2",
-    badge: "Đầy đủ 4 kỹ năng",
-    book: "Cambridge 12",
-    testNumber: 2,
-    pages: "Trang 30 - 52",
-    audioAvailable: true,
-    data: cambridge12Test2
-  },
-  {
-    id: "cambridge-12-test-3",
-    title: "Cambridge IELTS 12 - Test 3",
-    badge: "Đầy đủ 4 kỹ năng",
-    book: "Cambridge 12",
-    testNumber: 3,
-    pages: "Trang 53 - 73",
-    audioAvailable: true,
-    data: cambridge12Test3
-  },
-  {
-    id: "cambridge-12-test-4",
-    title: "Cambridge IELTS 12 - Test 4",
-    badge: "Đầy đủ 4 kỹ năng",
-    book: "Cambridge 12",
-    testNumber: 4,
-    pages: "Trang 74 - 93",
-    audioAvailable: true,
-    data: cambridge12Test4
-  },
-  // Cambridge IELTS 13 (Đầy đủ 4 kỹ năng)
-  {
-    id: "cambridge-13-test-1",
-    title: "Cambridge IELTS 13 - Test 1",
-    badge: "Đầy đủ 4 kỹ năng",
-    book: "Cambridge 13",
-    testNumber: 1,
-    pages: "Trang 10 - 31",
-    audioAvailable: true,
-    data: cambridge13Test1
-  },
-  {
-    id: "cambridge-13-test-2",
-    title: "Cambridge IELTS 13 - Test 2",
-    badge: "Đầy đủ 4 kỹ năng",
-    book: "Cambridge 13",
-    testNumber: 2,
-    pages: "Trang 32 - 53",
-    audioAvailable: true,
-    data: cambridge13Test2
-  },
-  {
-    id: "cambridge-13-test-3",
-    title: "Cambridge IELTS 13 - Test 3",
-    badge: "Đầy đủ 4 kỹ năng",
-    book: "Cambridge 13",
-    testNumber: 3,
-    pages: "Trang 54 - 75",
-    audioAvailable: true,
-    data: cambridge13Test3
-  },
-  {
-    id: "cambridge-13-test-4",
-    title: "Cambridge IELTS 13 - Test 4",
-    badge: "Đầy đủ 4 kỹ năng",
-    book: "Cambridge 13",
-    testNumber: 4,
-    pages: "Trang 76 - 96",
-    audioAvailable: true,
-    data: cambridge13Test4
-  },
-  // Cambridge IELTS 14 (Đầy đủ 4 kỹ năng)
-  {
-    id: "cambridge-14-test-1",
-    title: "Cambridge IELTS 14 - Test 1",
-    badge: "Đầy đủ 4 kỹ năng",
-    book: "Cambridge 14",
-    testNumber: 1,
-    pages: "Trang 10 - 31",
-    audioAvailable: true,
-    data: cambridge14Test1
-  },
-  {
-    id: "cambridge-14-test-2",
-    title: "Cambridge IELTS 14 - Test 2",
-    badge: "Đầy đủ 4 kỹ năng",
-    book: "Cambridge 14",
-    testNumber: 2,
-    pages: "Trang 32 - 52",
-    audioAvailable: true,
-    data: cambridge14Test2
-  },
-  {
-    id: "cambridge-14-test-3",
-    title: "Cambridge IELTS 14 - Test 3",
-    badge: "Đầy đủ 4 kỹ năng",
-    book: "Cambridge 14",
-    testNumber: 3,
-    pages: "Trang 53 - 74",
-    audioAvailable: true,
-    data: cambridge14Test3
-  },
-  {
-    id: "cambridge-14-test-4",
-    title: "Cambridge IELTS 14 - Test 4",
-    badge: "Đầy đủ 4 kỹ năng",
-    book: "Cambridge 14",
-    testNumber: 4,
-    pages: "Trang 75 - 96",
-    audioAvailable: true,
-    data: cambridge14Test4
-  },
-  // Cambridge IELTS 15 (Đầy đủ 4 kỹ năng)
-  {
-    id: "cambridge-15-test-1",
-    title: "Cambridge IELTS 15 - Test 1",
-    badge: "Đầy đủ 4 kỹ năng",
-    book: "Cambridge 15",
-    testNumber: 1,
-    pages: "Trang 10 - 30",
-    audioAvailable: true,
-    data: cambridge15Test1
-  },
-  {
-    id: "cambridge-15-test-2",
-    title: "Cambridge IELTS 15 - Test 2",
-    badge: "Đầy đủ 4 kỹ năng",
-    book: "Cambridge 15",
-    testNumber: 2,
-    pages: "Trang 31 - 51",
-    audioAvailable: true,
-    data: cambridge15Test2
-  },
-  {
-    id: "cambridge-15-test-3",
-    title: "Cambridge IELTS 15 - Test 3",
-    badge: "Đầy đủ 4 kỹ năng",
-    book: "Cambridge 15",
-    testNumber: 3,
-    pages: "Trang 52 - 73",
-    audioAvailable: true,
-    data: cambridge15Test3
-  },
-  {
-    id: "cambridge-15-test-4",
-    title: "Cambridge IELTS 15 - Test 4",
-    badge: "Đầy đủ 4 kỹ năng",
-    book: "Cambridge 15",
-    testNumber: 4,
-    pages: "Trang 74 - 95",
-    audioAvailable: true,
-    data: cambridge15Test4
-  },
-  // Cambridge IELTS 16 (Đầy đủ 4 kỹ năng)
-  {
-    id: "cambridge-16-test-1",
-    title: "Cambridge IELTS 16 - Test 1",
-    badge: "Đầy đủ 4 kỹ năng",
-    book: "Cambridge 16",
-    testNumber: 1,
-    pages: "Trang 10 - 32",
-    audioAvailable: true,
-    data: cambridge16Test1
-  },
-  {
-    id: "cambridge-16-test-2",
-    title: "Cambridge IELTS 16 - Test 2",
-    badge: "Đầy đủ 4 kỹ năng",
-    book: "Cambridge 16",
-    testNumber: 2,
-    pages: "Trang 33 - 55",
-    audioAvailable: true,
-    data: cambridge16Test2
-  },
-  {
-    id: "cambridge-16-test-3",
-    title: "Cambridge IELTS 16 - Test 3",
-    badge: "Đầy đủ 4 kỹ năng",
-    book: "Cambridge 16",
-    testNumber: 3,
-    pages: "Trang 56 - 76",
-    audioAvailable: true,
-    data: cambridge16Test3
-  },
-  {
-    id: "cambridge-16-test-4",
-    title: "Cambridge IELTS 16 - Test 4",
-    badge: "Đầy đủ 4 kỹ năng",
-    book: "Cambridge 16",
-    testNumber: 4,
-    pages: "Trang 77 - 98",
-    audioAvailable: true,
-    data: cambridge16Test4
-  },
-  // Cambridge IELTS 17 (Đầy đủ 4 kỹ năng)
-  {
-    id: "cambridge-17-test-1",
-    title: "Cambridge IELTS 17 - Test 1",
-    badge: "Đầy đủ 4 kỹ năng",
-    book: "Cambridge 17",
-    testNumber: 1,
-    pages: "Trang 10 - 30",
-    audioAvailable: true,
-    data: cambridge17Test1
-  },
-  {
-    id: "cambridge-17-test-2",
-    title: "Cambridge IELTS 17 - Test 2",
-    badge: "Đầy đủ 4 kỹ năng",
-    book: "Cambridge 17",
-    testNumber: 2,
-    pages: "Trang 31 - 52",
-    audioAvailable: true,
-    data: cambridge17Test2
-  },
-  {
-    id: "cambridge-17-test-3",
-    title: "Cambridge IELTS 17 - Test 3",
-    badge: "Đầy đủ 4 kỹ năng",
-    book: "Cambridge 17",
-    testNumber: 3,
-    pages: "Trang 53 - 74",
-    audioAvailable: true,
-    data: cambridge17Test3
-  },
-  {
-    id: "cambridge-17-test-4",
-    title: "Cambridge IELTS 17 - Test 4",
-    badge: "Đầy đủ 4 kỹ năng",
-    book: "Cambridge 17",
-    testNumber: 4,
-    pages: "Trang 75 - 95",
-    audioAvailable: true,
-    data: cambridge17Test4
-  },
-
-  // Cambridge IELTS 18 (Đầy đủ 4 kỹ năng)
-  {
-    id: "cambridge-18-test-1",
-    title: "Cambridge IELTS 18 - Test 1",
-    badge: "Đầy đủ 4 kỹ năng",
-    book: "Cambridge 18",
-    testNumber: 1,
-    pages: "Trang 10 - 33",
-    audioAvailable: true,
-    data: cambridge18Test1
-  },
-  {
-    id: "cambridge-18-test-2",
-    title: "Cambridge IELTS 18 - Test 2",
-    badge: "Đầy đủ 4 kỹ năng",
-    book: "Cambridge 18",
-    testNumber: 2,
-    pages: "Trang 34 - 56",
-    audioAvailable: true,
-    data: cambridge18Test2
-  },
-  {
-    id: "cambridge-18-test-3",
-    title: "Cambridge IELTS 18 - Test 3",
-    badge: "Đầy đủ 4 kỹ năng",
-    book: "Cambridge 18",
-    testNumber: 3,
-    pages: "Trang 57 - 79",
-    audioAvailable: true,
-    data: cambridge18Test3
-  },
-  {
-    id: "cambridge-18-test-4",
-    title: "Cambridge IELTS 18 - Test 4",
-    badge: "Đầy đủ 4 kỹ năng",
-    book: "Cambridge 18",
-    testNumber: 4,
-    pages: "Trang 80 - 100",
-    audioAvailable: true,
-    data: cambridge18Test4
-  },
-
-  // Cambridge IELTS 19 (Đầy đủ 4 kỹ năng)
-  {
-    id: "cambridge-19-test-1",
-    title: "Cambridge IELTS 19 - Test 1",
-    badge: "Đầy đủ 4 kỹ năng",
-    book: "Cambridge 19",
-    testNumber: 1,
-    pages: "Trang 10 - 32",
-    audioAvailable: true,
-    data: cambridge19Test1
-  },
-  {
-    id: "cambridge-19-test-2",
-    title: "Cambridge IELTS 19 - Test 2",
-    badge: "Đầy đủ 4 kỹ năng",
-    book: "Cambridge 19",
-    testNumber: 2,
-    pages: "Trang 33 - 55",
-    audioAvailable: true,
-    data: cambridge19Test2
-  },
-  {
-    id: "cambridge-19-test-3",
-    title: "Cambridge IELTS 19 - Test 3",
-    badge: "Đầy đủ 4 kỹ năng",
-    book: "Cambridge 19",
-    testNumber: 3,
-    pages: "Trang 56 - 78",
-    audioAvailable: true,
-    data: cambridge19Test3
-  },
-  {
-    id: "cambridge-19-test-4",
-    title: "Cambridge IELTS 19 - Test 4",
-    badge: "Đầy đủ 4 kỹ năng",
-    book: "Cambridge 19",
-    testNumber: 4,
-    pages: "Trang 79 - 102",
-    audioAvailable: true,
-    data: cambridge19Test4
-  },
-
-  // Cambridge IELTS 20 (Đầy đủ 4 kỹ năng)
-  {
-    id: "cambridge-20-test-1",
-    title: "Cambridge IELTS 20 - Test 1",
-    badge: "Đầy đủ 4 kỹ năng",
-    book: "Cambridge 20",
-    testNumber: 1,
-    pages: "Trang 10 - 33",
-    audioAvailable: true,
-    data: cambridge20Test1
-  },
-  {
-    id: "cambridge-20-test-2",
-    title: "Cambridge IELTS 20 - Test 2",
-    badge: "Đầy đủ 4 kỹ năng",
-    book: "Cambridge 20",
-    testNumber: 2,
-    pages: "Trang 34 - 58",
-    audioAvailable: true,
-    data: cambridge20Test2
-  },
-  {
-    id: "cambridge-20-test-3",
-    title: "Cambridge IELTS 20 - Test 3",
-    badge: "Đầy đủ 4 kỹ năng",
-    book: "Cambridge 20",
-    testNumber: 3,
-    pages: "Trang 79 - 110",
-    audioAvailable: true,
-    data: cambridge20Test3
-  },
-  {
-    id: "cambridge-20-test-4",
-    title: "Cambridge IELTS 20 - Test 4",
-    badge: "Đầy đủ 4 kỹ năng",
-    book: "Cambridge 20",
-    testNumber: 4,
-    pages: "Trang 116 - 145",
-    audioAvailable: true,
-    data: cambridge20Test4
-  },
-
-  // Cambridge IELTS 21 (Đầy đủ 4 kỹ năng)
-  {
-    id: "cambridge-21-test-1",
-    title: "Cambridge IELTS 21 - Test 1",
-    badge: "Đầy đủ 4 kỹ năng",
-    book: "Cambridge 21",
-    testNumber: 1,
-    pages: "Trang 10 - 31",
-    audioAvailable: true,
-    data: cambridge21Test1
-  },
-  {
-    id: "cambridge-21-test-2",
-    title: "Cambridge IELTS 21 - Test 2",
-    badge: "Đầy đủ 4 kỹ năng",
-    book: "Cambridge 21",
-    testNumber: 2,
-    pages: "Trang 32 - 53",
-    audioAvailable: true,
-    data: cambridge21Test2
-  },
-  {
-    id: "cambridge-21-test-3",
-    title: "Cambridge IELTS 21 - Test 3",
-    badge: "Đầy đủ 4 kỹ năng",
-    book: "Cambridge 21",
-    testNumber: 3,
-    pages: "Trang 54 - 74",
-    audioAvailable: true,
-    data: cambridge21Test3
-  },
-  {
-    id: "cambridge-21-test-4",
-    title: "Cambridge IELTS 21 - Test 4",
-    badge: "Đầy đủ 4 kỹ năng",
-    book: "Cambridge 21",
-    testNumber: 4,
-    pages: "Trang 75 - 96",
-    audioAvailable: true,
-    data: cambridge21Test4
+/**
+ * Builds the 4 catalogue entries for a Cambridge IELTS Academic book.
+ * @param {number} bookNumber - Cambridge book number (e.g. 11..21)
+ * @param {Array<[string, object]>} entries - Array of [pages, testData] pairs for Tests 1..4
+ * @returns {Array<object>}
+ */
+export function createCambridgeBookTests(bookNumber, entries) {
+  if (!Number.isInteger(bookNumber) || bookNumber <= 0) {
+    throw new RangeError("bookNumber must be a positive integer");
   }
+  if (!Array.isArray(entries)) {
+    throw new TypeError("entries must be an array of [pages, data] tuples");
+  }
+  return entries.map(([pages, data], idx) => {
+    const testNumber = idx + 1;
+    return {
+      id: `cambridge-${bookNumber}-test-${testNumber}`,
+      title: `Cambridge IELTS ${bookNumber} - Test ${testNumber}`,
+      badge: "Đầy đủ 4 kỹ năng",
+      book: `Cambridge ${bookNumber}`,
+      testNumber,
+      pages,
+      audioAvailable: true,
+      data
+    };
+  });
+}
+
+export const IELTS_TESTS = [
+  ...createCambridgeBookTests(11, [
+    ["Trang 10 - 32", cambridge11Test1],
+    ["Trang 33 - 56", cambridge11Test2],
+    ["Trang 57 - 79", cambridge11Test3],
+    ["Trang 80 - 102", cambridge11Test4]
+  ]),
+  ...createCambridgeBookTests(12, [
+    ["Trang 10 - 29", cambridge12Test1],
+    ["Trang 30 - 52", cambridge12Test2],
+    ["Trang 53 - 73", cambridge12Test3],
+    ["Trang 74 - 93", cambridge12Test4]
+  ]),
+  ...createCambridgeBookTests(13, [
+    ["Trang 10 - 31", cambridge13Test1],
+    ["Trang 32 - 53", cambridge13Test2],
+    ["Trang 54 - 75", cambridge13Test3],
+    ["Trang 76 - 96", cambridge13Test4]
+  ]),
+  ...createCambridgeBookTests(14, [
+    ["Trang 10 - 31", cambridge14Test1],
+    ["Trang 32 - 52", cambridge14Test2],
+    ["Trang 53 - 74", cambridge14Test3],
+    ["Trang 75 - 96", cambridge14Test4]
+  ]),
+  ...createCambridgeBookTests(15, [
+    ["Trang 10 - 30", cambridge15Test1],
+    ["Trang 31 - 51", cambridge15Test2],
+    ["Trang 52 - 73", cambridge15Test3],
+    ["Trang 74 - 95", cambridge15Test4]
+  ]),
+  ...createCambridgeBookTests(16, [
+    ["Trang 10 - 32", cambridge16Test1],
+    ["Trang 33 - 55", cambridge16Test2],
+    ["Trang 56 - 76", cambridge16Test3],
+    ["Trang 77 - 98", cambridge16Test4]
+  ]),
+  ...createCambridgeBookTests(17, [
+    ["Trang 10 - 30", cambridge17Test1],
+    ["Trang 31 - 52", cambridge17Test2],
+    ["Trang 53 - 74", cambridge17Test3],
+    ["Trang 75 - 95", cambridge17Test4]
+  ]),
+  ...createCambridgeBookTests(18, [
+    ["Trang 10 - 33", cambridge18Test1],
+    ["Trang 34 - 56", cambridge18Test2],
+    ["Trang 57 - 79", cambridge18Test3],
+    ["Trang 80 - 100", cambridge18Test4]
+  ]),
+  ...createCambridgeBookTests(19, [
+    ["Trang 10 - 32", cambridge19Test1],
+    ["Trang 33 - 55", cambridge19Test2],
+    ["Trang 56 - 78", cambridge19Test3],
+    ["Trang 79 - 102", cambridge19Test4]
+  ]),
+  ...createCambridgeBookTests(20, [
+    ["Trang 10 - 33", cambridge20Test1],
+    ["Trang 34 - 58", cambridge20Test2],
+    ["Trang 79 - 110", cambridge20Test3],
+    ["Trang 116 - 145", cambridge20Test4]
+  ]),
+  ...createCambridgeBookTests(21, [
+    ["Trang 10 - 31", cambridge21Test1],
+    ["Trang 32 - 53", cambridge21Test2],
+    ["Trang 54 - 74", cambridge21Test3],
+    ["Trang 75 - 96", cambridge21Test4]
+  ])
 ];
 
 export const getDefaultIeltsTest = () => IELTS_TESTS[0];
