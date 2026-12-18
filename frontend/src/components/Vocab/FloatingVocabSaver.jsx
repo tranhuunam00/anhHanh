@@ -15,12 +15,34 @@ export const FloatingVocabSaver = ({
   const [targetRange, setTargetRange] = useState(null);
 
   useEffect(() => {
+    // Mobile: dragging selection handles fires no mouseup, only selectionchange
+    let isTouchInput = window.matchMedia?.("(pointer: coarse)")?.matches || false;
+    let selectionTimer = null;
+
     const handleMouseUp = (e) => {
       // Don't trigger if mouseup happened inside popover or input/textarea
       if (e?.target?.closest(".word-lookup-popover, input, textarea")) {
         return;
       }
+      processSelection();
+    };
 
+    const handlePointerDown = (e) => {
+      isTouchInput = e.pointerType === "touch" || e.pointerType === "pen";
+    };
+
+    const handleSelectionChange = () => {
+      if (!isTouchInput) return;
+      clearTimeout(selectionTimer);
+      selectionTimer = setTimeout(() => {
+        const anchor = window.getSelection()?.anchorNode;
+        const anchorEl = anchor?.nodeType === 3 ? anchor.parentElement : anchor;
+        if (anchorEl?.closest?.(".word-lookup-popover, input, textarea")) return;
+        processSelection();
+      }, 450);
+    };
+
+    const processSelection = () => {
       const selection = window.getSelection();
       const text = selection?.toString().trim();
 
@@ -88,10 +110,15 @@ export const FloatingVocabSaver = ({
 
     document.addEventListener("mouseup", handleMouseUp);
     document.addEventListener("mousedown", handleMouseDown);
+    document.addEventListener("pointerdown", handlePointerDown, true);
+    document.addEventListener("selectionchange", handleSelectionChange);
 
     return () => {
+      clearTimeout(selectionTimer);
       document.removeEventListener("mouseup", handleMouseUp);
       document.removeEventListener("mousedown", handleMouseDown);
+      document.removeEventListener("pointerdown", handlePointerDown, true);
+      document.removeEventListener("selectionchange", handleSelectionChange);
     };
   }, [currentSentence]);
 
